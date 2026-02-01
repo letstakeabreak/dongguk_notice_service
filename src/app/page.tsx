@@ -98,10 +98,17 @@ export default function Home() {
 
   const subscribeToPush = async () => {
     try {
+      const vapidKey = process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY;
+      if (!vapidKey) {
+        console.error('VAPID public key not configured');
+        alert('푸시 알림 설정이 완료되지 않았습니다. 관리자에게 문의하세요.');
+        return;
+      }
+
       const registration = await navigator.serviceWorker.ready;
       const subscription = await registration.pushManager.subscribe({
         userVisibleOnly: true,
-        applicationServerKey: urlBase64ToUint8Array(process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY!),
+        applicationServerKey: urlBase64ToUint8Array(vapidKey),
       });
 
       await fetch('/api/subscribe', {
@@ -113,6 +120,7 @@ export default function Home() {
       setIsSubscribed(true);
     } catch (error) {
       console.error('Push subscription error:', error);
+      alert('푸시 알림 구독 중 오류가 발생했습니다.');
     }
   };
 

@@ -83,6 +83,20 @@ body {
   margin: 0 auto;
 }
 
+/* Desktop: prevent page scroll, only allow column scroll */
+@media (min-width: 1024px) {
+  body {
+    overflow: hidden;
+  }
+
+  .dashboard-container {
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+}
+
 /* Responsive Grid */
 .dashboard-grid {
   display: flex;
@@ -115,9 +129,23 @@ body {
     align-items: start;
     gap: 3rem;
     padding-top: 2rem;
+    flex: 1;
+    overflow: hidden;
+    height: calc(100vh - 3rem);
   }
 
   .left-column {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow-y: auto;
+    overflow-x: hidden;
+  }
+
+  .right-column {
+    height: 100%;
+    overflow-y: auto;
+    overflow-x: hidden;
     display: flex;
     flex-direction: column;
   }
