@@ -192,10 +192,9 @@ export default function Home() {
           {/* Hybrid Top Widgets Row */}
           <section className="top-widgets-row animate-in">
             <div className="widget-banner">
-              <div className="banner-chip">Dongguk University</div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', marginBottom: '0.2rem' }}>
                 <GraduationCap size={24} color="#f38d00" />
-                <span style={{ fontSize: '0.9rem', fontWeight: 600, opacity: 0.6, color: 'var(--foreground)' }}>동국대학교</span>
+                <span style={{ fontSize: '0.9rem', fontWeight: 600, opacity: 0.6, color: 'var(--foreground)' }}>Dongguk University</span>
               </div>
               <h1 className="gradient-text" style={{ fontSize: '1.8rem', fontWeight: 800, lineHeight: 1.2 }}>공지사항</h1>
               <p style={{ fontSize: '0.9rem', fontWeight: 500, opacity: 0.7, color: 'var(--secondary)' }}>General Notice</p>
@@ -465,7 +464,7 @@ export default function Home() {
               </footer>
             </div>
           )}
-        </div>
+        </aside>
       </div>
 
       <button
@@ -488,6 +487,6 @@ export default function Home() {
           }
         }
       `}</style>
-    </div>
+    </main>
   );
 }
