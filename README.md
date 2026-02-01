@@ -1,36 +1,27 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Dongguk Notice Scraper & Notification Service
 
-## Getting Started
+동국대학교 일반공지를 스크래핑하여 보여주고, 푸시 알림을 제공하는 서비스입니다.
 
-First, run the development server:
+[![Vercel Deployment](https://deploy-badge.vercel.app/project/dongguk-notice-service)](https://vercel.com/letstakeabreak/dongguk-notice-service)
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## Features
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+- **Web Push Notifications**: 새로운 공지가 올라오면 실시간으로 알림을 보냅니다.
+- **Apple Style Design**: iOS/macOS 사용자를 위한 친숙하고 프리미엄한 UI.
+- **Responsive Layout**: 데스크톱(2단 컬럼)과 모바일(1단 컬럼) 모두 최적화.
+- **Calendar Integration**: 공지 일정을 캘린더에 바로 추가.
+- **Interactive Preview**: 목록 클릭 시 상세 내용을 즉시 미리보기.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Tech Stack
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- **Framework**: Next.js 14 (App Router)
+- **Language**: TypeScript
+- **Styling**: Vanilla CSS (Variables, Glassmorphism)
+- **Scraper**: Cheerio, Axios
+- **Notification**: Web Push API, Service Worker
 
-## Learn More
+## Deployment
 
-To learn more about Next.js, take a look at the following resources:
+Powered by **Vercel** with Cron Jobs (Every 5 minutes).
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+© 2026 Dongguk Notice Service
