@@ -54,6 +54,12 @@ export default function Home() {
   };
 
   const handleNoticeClick = async (notice: Notice) => {
+    // Mobile Check: Open Link Directly if screen width <= 768px
+    if (typeof window !== 'undefined' && window.innerWidth <= 768) {
+      window.open(notice.link, '_blank');
+      return;
+    }
+
     // If already has content, just switch
     if (notice.content && notice.attachments) {
       setSelectedNotice(notice);
@@ -180,82 +186,52 @@ export default function Home() {
   return (
     <div className="dashboard-container">
       <div className="dashboard-grid">
-        {/* Left Column: Title, Stats, and Preview */}
+        {/* Left Column: Top Widgets + Preview */}
         <div className="left-column">
-          <header className="dashboard-header-minimal animate-in">
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
-                <GraduationCap size={24} color="var(--primary)" />
-                <span className="text-label" style={{ fontSize: '0.8rem' }}>Dongguk University</span>
+
+          {/* Hybrid Top Widgets Row */}
+          <section className="top-widgets-row animate-in">
+            <div className="widget-banner">
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', marginBottom: '0.2rem' }}>
+                <GraduationCap size={24} color="#f38d00" />
+                <span style={{ fontSize: '0.9rem', fontWeight: 600, opacity: 0.6, color: 'var(--foreground)' }}>Dongguk University</span>
               </div>
-              {notificationPermission !== 'granted' && (
-                <button
-                  onClick={requestNotificationPermission}
-                  style={{
-                    background: 'rgba(255, 59, 48, 0.1)',
-                    color: 'var(--system-red)',
-                    border: 'none',
-                    padding: '0.5rem 0.75rem',
-                    borderRadius: '8px',
-                    cursor: 'pointer',
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: '0.4rem',
-                    fontSize: '0.75rem',
-                    fontWeight: 600
-                  }}
-                  title="알림 받기"
-                >
-                  <BellOff size={14} />
-                  알림 켜기
-                </button>
-              )}
-              {notificationPermission === 'granted' && isSubscribed && (
-                <div style={{
-                  background: 'rgba(52, 199, 89, 0.1)',
-                  color: '#34C759',
-                  padding: '0.5rem 0.75rem',
-                  borderRadius: '8px',
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '0.4rem',
-                  fontSize: '0.75rem',
-                  fontWeight: 600
-                }}>
-                  <Bell size={14} />
-                  알림 활성화
-                </div>
-              )}
+              <h1 className="gradient-text" style={{ fontSize: '1.8rem', fontWeight: 800, lineHeight: 1.2 }}>공지사항</h1>
+              <p style={{ fontSize: '0.9rem', fontWeight: 500, opacity: 0.7, color: 'var(--secondary)' }}>General Notice</p>
             </div>
-          </header>
+            <div className="widget-square">
+              <span className="stat-label">전체 공지</span>
+              <span className="stat-value">{notices.length}</span>
+            </div>
+            <div className="widget-square">
+              <span className="stat-label">오늘의 소식</span>
+              <span className="stat-value" style={{ color: newCount > 0 ? 'var(--system-red)' : 'inherit' }}>{newCount}</span>
+            </div>
+          </section>
 
-          <div className="left-content">
-            <h1 className="dashboard-title">동국공지</h1>
-            <p className="dashboard-subtitle">가장 빠른 대학 생활의 알림판</p>
-          </div>
-
-          {/* Latest Notice Preview */}
+          {/* Main Notice Preview Area */}
           {(selectedNotice || latestNotice) && (
-            <section className="animate-in" style={{ animationDelay: '0.2s', marginBottom: '3rem' }}>
-              <div className="section-title">
+            <section className="animate-in" style={{ animationDelay: '0.2s', flex: 1, display: 'flex', flexDirection: 'column' }}>
+              <div className="section-title" style={{ marginTop: '1rem' }}>
                 <Eye size={20} color="var(--primary)" />
                 <span>{selectedNotice ? '선택한 공지' : '최근 공지 미리보기'}</span>
               </div>
+
               {loadingDetail ? (
-                <div className="glass-card" style={{ padding: '3rem', textAlign: 'center' }}>
+                <div className="glass-card" style={{ padding: '3rem', textAlign: 'center', flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
                   <RefreshCw size={32} className="spinning" color="var(--primary)" />
                   <p style={{ marginTop: '1rem', color: 'var(--secondary)' }}>공지 내용을 불러오는 중...</p>
                 </div>
               ) : (
-                <div className="glass-card" style={{ overflow: 'hidden' }}>
-                  <div style={{ padding: '1.25rem', borderBottom: '1px solid var(--card-border)', display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
+                <div className="glass-card" style={{ overflow: 'hidden', flex: 1, display: 'flex', flexDirection: 'column', height: '100%' }}>
+                  <div style={{ padding: '1.5rem', borderBottom: '1px solid var(--card-border)', display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
                     <div>
                       <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.5rem', fontSize: '0.85rem', color: 'var(--secondary)' }}>
                         <Calendar size={14} />
                         <span>{(selectedNotice || latestNotice)!.date}</span>
                         {isToday((selectedNotice || latestNotice)!.date) && <span className="badge-new">NEW</span>}
                       </div>
-                      <h3 style={{ fontSize: '1.2rem', fontWeight: 700, lineHeight: 1.4 }}>{(selectedNotice || latestNotice)!.title}</h3>
+                      <h3 style={{ fontSize: '1.4rem', fontWeight: 700, lineHeight: 1.4 }}>{(selectedNotice || latestNotice)!.title}</h3>
                     </div>
 
                     {/* Calendar Integration Button */}
@@ -338,6 +314,7 @@ export default function Home() {
 
                   <div
                     className="preview-content"
+                    style={{ flex: 1, padding: '1.5rem' }}
                     dangerouslySetInnerHTML={{ __html: (selectedNotice || latestNotice)!.content || '' }}
                   />
 
@@ -390,23 +367,55 @@ export default function Home() {
           )}
         </div>
 
-        {/* Right Column: Stats + Notice List Feed */}
+        {/* Right Column: Agenda List Feed */}
         <div className="right-column">
-          {/* Stats Section - Sticky at top */}
-          <section className="dashboard-stats-right animate-in" style={{ animationDelay: '0.1s' }}>
-            <div className="glass-card stat-card">
-              <span className="stat-label">전체 공지</span>
-              <span className="stat-value">{notices.length}</span>
+          <div className="section-title animate-in" style={{ animationDelay: '0.3s', marginTop: 0, justifyContent: 'space-between' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+              <LayoutDashboard size={20} color="var(--primary)" />
+              <span>최신 피드</span>
             </div>
-            <div className="glass-card stat-card">
-              <span className="stat-label">오늘의 소식</span>
-              <span className="stat-value" style={{ color: newCount > 0 ? 'var(--system-red)' : 'inherit' }}>{newCount}</span>
-            </div>
-          </section>
 
-          <div className="section-title animate-in" style={{ animationDelay: '0.3s' }}>
-            <LayoutDashboard size={20} color="var(--primary)" />
-            <span>최신 피드</span>
+            {/* Notification Controls in Right Column Header */}
+            <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+              {notificationPermission !== 'granted' && (
+                <button
+                  onClick={requestNotificationPermission}
+                  style={{
+                    background: 'rgba(255, 59, 48, 0.1)',
+                    color: 'var(--system-red)',
+                    border: 'none',
+                    padding: '0.4rem 0.6rem',
+                    borderRadius: '8px',
+                    cursor: 'pointer',
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '0.3rem',
+                    fontSize: '0.7rem',
+                    fontWeight: 600
+                  }}
+                  title="알림 받기"
+                >
+                  <BellOff size={12} />
+                  알림
+                </button>
+              )}
+              {notificationPermission === 'granted' && isSubscribed && (
+                <div style={{
+                  background: 'rgba(52, 199, 89, 0.1)',
+                  color: '#34C759',
+                  padding: '0.4rem 0.6rem',
+                  borderRadius: '8px',
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '0.3rem',
+                  fontSize: '0.7rem',
+                  fontWeight: 600
+                }}>
+                  <Bell size={12} />
+                  ON
+                </div>
+              )}
+            </div>
           </div>
 
           {loading ? (
@@ -420,20 +429,18 @@ export default function Home() {
                 <div
                   key={`${notice.id}-${index}`}
                   onClick={() => handleNoticeClick(notice)}
-                  className={`glass-card notice-card animate-in ${selectedNotice?.id === notice.id ? 'notice-card-active' : ''}`}
+                  className={`agenda-item animate-in ${selectedNotice?.id === notice.id ? 'active' : ''}`}
                   style={{
                     animationDelay: `${0.4 + index * 0.05}s`,
-                    cursor: 'pointer'
                   }}
                 >
-                  <div className="notice-meta">
-                    <span style={{ fontWeight: 600 }}>{notice.date}</span>
-                    {isToday(notice.date) && <span className="badge-new">NEW</span>}
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '0.75rem', color: 'var(--secondary)', fontWeight: 600, textTransform: 'uppercase' }}>
+                    <span style={{ display: 'flex', alignItems: 'center', gap: '0.3rem' }}>
+                      {notice.date}
+                      {isToday(notice.date) && <span className="badge-new" style={{ fontSize: '0.6rem' }}>NEW</span>}
+                    </span>
                   </div>
-                  <h3 className="notice-title">{notice.title}</h3>
-                  <div style={{ alignSelf: 'flex-end', opacity: 0.2 }}>
-                    <ChevronRight size={16} />
-                  </div>
+                  <h3 className="notice-title" style={{ fontSize: '1rem', lineHeight: '1.3' }}>{notice.title}</h3>
                 </div>
               ))}
 

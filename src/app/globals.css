@@ -104,6 +104,92 @@ body {
   gap: 2rem;
 }
 
+/* Hybrid Layout Widgets (Global Styles) */
+.top-widgets-row {
+  display: grid;
+  grid-template-columns: 1fr 120px 120px;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+/* Square Widget (Stats) */
+.widget-square {
+  background: var(--card-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--card-border);
+  border-radius: 22px;
+  aspect-ratio: 1/1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 4px 12px var(--shadow);
+  transition: transform 0.2s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.widget-square:hover {
+  transform: translateY(-2px);
+}
+
+/* Banner Widget (Light with Gradient Text) */
+.widget-banner {
+  background: var(--card-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--accent);
+  border-radius: 22px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0 2rem;
+  color: var(--foreground);
+  box-shadow: 0 4px 12px var(--shadow);
+}
+
+.gradient-text {
+  background: linear-gradient(90deg, #D55400, #F38D00, #FFAB00);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Agenda Item (Right Column) */
+.agenda-item {
+  background: rgba(0, 0, 0, 0.03);
+  /* Soft gray */
+  padding: 1rem 1.5rem;
+  border-radius: 20px;
+  /* Pill/Rounded shape */
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.agenda-item:active {
+  transform: scale(0.98);
+  background: rgba(0, 0, 0, 0.08);
+}
+
+/* Selected Agenda Item */
+.agenda-item.active {
+  background: rgba(243, 141, 0, 0.1);
+  border: 1px solid rgba(243, 141, 0, 0.3);
+}
+
+@media (prefers-color-scheme: dark) {
+  .agenda-item {
+    background: rgba(255, 255, 255, 0.08);
+  }
+
+  .agenda-item:active {
+    background: rgba(255, 255, 255, 0.15);
+  }
+}
+
 @media (min-width: 768px) {
 
   /* iPad and larger: Only make the minimal header sticky */
@@ -146,7 +232,20 @@ body {
     /* Hide scrollbar for cleaner look */
     scrollbar-width: none;
     -ms-overflow-style: none;
+    padding-right: 1rem;
   }
+
+
+
+
+
+
+
+
+
+
+
+
 
   .left-column::-webkit-scrollbar {
     display: none;
@@ -158,6 +257,31 @@ body {
     overflow-x: hidden;
     display: flex;
     flex-direction: column;
+  }
+}
+
+/* Mobile Responsive for Widgets (Global Scope) */
+@media (max-width: 768px) {
+  .top-widgets-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+
+  .widget-banner {
+    grid-column: 1 / -1;
+    padding: 1.5rem;
+    min-height: 120px;
+  }
+
+  .widget-square {
+    padding: 1.2rem;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    aspect-ratio: auto;
+    height: 100px;
+    border-radius: 18px;
   }
 }
 
@@ -275,6 +399,30 @@ body {
   font-weight: 600;
   line-height: 1.4;
   color: var(--foreground);
+  word-break: keep-all;
+  /* Prevent character break */
+}
+
+/* Sticky Header for Right Column */
+.right-column .section-title {
+  position: sticky;
+  top: 0;
+  background: var(--background);
+  z-index: 10;
+  padding: 1rem 0 0.5rem 0;
+  margin-bottom: 0.5rem;
+}
+
+@media (min-width: 1024px) {
+
+  /* On desktop, right column has its own scroll context, so it needs to stick to that */
+  .right-column .section-title {
+    background: rgba(242, 242, 247, 0.95);
+    /* Match system background */
+    backdrop-filter: blur(10px);
+    margin-top: 0 !important;
+    padding: 1rem 0;
+  }
 }
 
 .notice-meta {
