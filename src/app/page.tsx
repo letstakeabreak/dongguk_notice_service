@@ -345,10 +345,10 @@ export default function Home() {
                     <div style={{ padding: '1.25rem', borderTop: '1px solid var(--card-border)', background: 'rgba(0,0,0,0.01)' }}>
                       <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '1rem', fontSize: '0.9rem', fontWeight: 600 }}>
                         <Download size={16} color="var(--primary)" />
-                        <span>첨부파일 ({latestNotice.attachments.length})</span>
+                        <span>첨부파일 ({(selectedNotice || latestNotice)!.attachments!.length})</span>
                       </div>
                       <div>
-                        {latestNotice.attachments.map((file, idx) => (
+                        {(selectedNotice || latestNotice)!.attachments!.map((file, idx) => (
                           <a key={idx} href={file.url} download className="attachment-item">
                             <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', overflow: 'hidden' }}>
                               <FileText size={18} color="var(--secondary)" />
