@@ -277,6 +277,25 @@ button, .agenda-item, .widget-square, .notice-card, .refresh-btn {
     z-index: 15;
     padding: 1rem 0;
   }
+
+  /* Attachment indicator in agenda items */
+  .agenda-attach {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--secondary);
+    opacity: 0.85;
+  }
+
+  .agenda-attach.has {
+    color: var(--primary);
+    opacity: 1;
+    transform: translateY(-1px);
+  }
+
+  .agenda-attach.none {
+    opacity: 0.35;
+  }
 }
 
 @media (min-width: 1024px) {
@@ -353,6 +372,26 @@ button, .agenda-item, .widget-square, .notice-card, .refresh-btn {
     aspect-ratio: auto;
     height: 100px;
     border-radius: 18px;
+  }
+
+  /* Mobile: Sticky section titles for 'Selected Notice' and 'Latest Feed' */
+  .left-column .section-title,
+  .right-column .section-title {
+    position: sticky;
+    top: calc(var(--safe-area-top) + 0.6rem);
+    z-index: 40;
+    background: linear-gradient(180deg, rgba(255,255,255,0.96), rgba(255,255,255,0.9));
+    backdrop-filter: blur(6px);
+    padding: 0.5rem 0.75rem;
+    margin: -0.5rem 0 0 0;
+    border-radius: 12px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+  }
+
+  /* Slightly smaller title text on narrow screens */
+  .left-column .section-title span,
+  .right-column .section-title span {
+    font-size: 0.98rem;
   }
 }
 
@@ -526,6 +565,18 @@ button, .agenda-item, .widget-square, .notice-card, .refresh-btn {
   color: var(--foreground);
   /* Important: Prevent scroll chaining to parent */
   overscroll-behavior: contain;
+
+  /* Word/line-breaking tuned for Korean text: prefer breaking at word boundaries and avoid splitting words */
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  line-break: strict;
+  hyphens: none;
+}
+
+.preview-content p, .preview-content td, .preview-content th {
+  /* Ensure paragraph-level elements don't break mid-word */
+  word-break: keep-all;
+  overflow-wrap: break-word;
 }
 
 /* iPad: reduce preview height for more feed visibility */
@@ -574,6 +625,61 @@ button, .agenda-item, .widget-square, .notice-card, .refresh-btn {
   text-decoration: none;
   color: inherit;
   margin-bottom: 0.5rem;
+}
+
+/* Attachment button next to date */
+.action-btn, .attach-btn {
+  background: rgba(0, 122, 255, 0.06);
+  border: none;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--system-blue);
+  transition: transform 0.12s ease, box-shadow 0.14s ease, opacity 0.12s ease;
+}
+
+.action-btn.disabled, .attach-btn.disabled {
+  opacity: 0.4;
+  color: var(--secondary);
+  cursor: default;
+  background: transparent;
+}
+
+.action-btn.active, .attach-btn.active {
+  color: var(--system-blue);
+  background: rgba(0,122,255,0.12);
+  font-weight: 700;
+  box-shadow: 0 6px 18px rgba(0,122,255,0.08);
+  transform: translateY(-2px);
+}
+
+.attach-count {
+  margin-left: 6px;
+  font-size: 0.7rem;
+  padding: 2px 6px;
+  background: rgba(0,0,0,0.06);
+  border-radius: 999px;
+}
+
+.attachments-popup {
+  max-height: 320px;
+  overflow-y: auto;
+  border-radius: 12px;
+}
+
+.attachment-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+@media (max-width: 600px) {
+  .attachments-popup { width: calc(100vw - 32px); left: 16px; right: 16px; }
 }
 
 @media (prefers-color-scheme: dark) {
