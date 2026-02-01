@@ -370,60 +370,27 @@ export default function Home() {
         {/* Left Column: Top Widgets + Preview */}
         <div className="left-column">
           <div className="left-swipe-handle" ref={leftHandleRef} aria-hidden="true" />
-          {/* Hybrid Top Widgets Row */}
-          <section className="top-widgets-row animate-in">
-            <div className="widget-banner">
-              <div
-                style={{
-                  display: "flex",
-                  alignItems: "center",
-                  gap: "0.6rem",
-                  marginBottom: "0.2rem",
-                }}
-              >
-                <GraduationCap size={24} color="#f38d00" />
-                <span
-                  style={{
-                    fontSize: "0.9rem",
-                    fontWeight: 600,
-                    opacity: 0.6,
-                    color: "var(--foreground)",
-                  }}
-                >
-                  Dongguk University
-                </span>
+          {/* Global Top Navigation (single-line) */}
+          <section className="top-nav animate-in" role="navigation" aria-label="주요 네비게이션">
+            <div className="top-nav-inner">
+              <div className="top-nav-left">
+                <GraduationCap size={20} color="#f38d00" />
+                <div className="title-group">
+                  <div className="org">Dongguk University</div>
+                  <div className="site-title">공지사항 <span className="subtitle">General Notice</span></div>
+                </div>
               </div>
-              <h1
-                className="gradient-text"
-                style={{ fontSize: "1.8rem", fontWeight: 800, lineHeight: 1.2 }}
-              >
-                공지사항
-              </h1>
-              <p
-                style={{
-                  fontSize: "0.9rem",
-                  fontWeight: 500,
-                  opacity: 0.7,
-                  color: "var(--secondary)",
-                }}
-              >
-                General Notice
-              </p>
-            </div>
-            <div className="widget-square">
-              <span className="stat-label">전체 공지</span>
-              <span className="stat-value">{notices.length}</span>
-            </div>
-            <div className="widget-square">
-              <span className="stat-label">오늘의 소식</span>
-              <span
-                className="stat-value"
-                style={{
-                  color: newCount > 0 ? "var(--system-red)" : "inherit",
-                }}
-              >
-                {newCount}
-              </span>
+
+              <div className="top-nav-right" role="region" aria-label="공지 통계">
+                <div className="stat-chip" aria-hidden="true">
+                  <span className="stat-label">전체 공지</span>
+                  <span className="stat-value">{notices.length}</span>
+                </div>
+                <div className="stat-chip" aria-hidden="true">
+                  <span className="stat-label">오늘의 소식</span>
+                  <span className="stat-value" style={{ color: newCount > 0 ? 'var(--system-red)' : 'var(--primary)' }}>{newCount}</span>
+                </div>
+              </div>
             </div>
           </section>
 
