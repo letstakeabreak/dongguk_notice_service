@@ -1,66 +1,323 @@
-import Image from "next/image";
-import styles from "./page.module.css";
+'use client';
+
+import { useEffect, useState } from 'react';
+import { Bell, ExternalLink, RefreshCw, GraduationCap, LayoutDashboard, Calendar, Eye, Download, FileText, ChevronRight, Share, CalendarPlus } from 'lucide-react';
+import { CalendarUtils } from '@/lib/CalendarUtils';
+
+interface Attachment {
+  name: string;
+  url: string;
+}
+
+interface Notice {
+  id: string;
+  title: string;
+  date: string;
+  link: string;
+  category: string;
+  content?: string;
+  attachments?: Attachment[];
+}
 
 export default function Home() {
+  const [notices, setNotices] = useState<Notice[]>([]);
+  const [latestNotice, setLatestNotice] = useState<Notice | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [refreshing, setRefreshing] = useState(false);
+  const [mounted, setMounted] = useState(false);
+  const [todayStr, setTodayStr] = useState('');
+  const [showCalendarMenu, setShowCalendarMenu] = useState(false);
+
+  const fetchNotices = async () => {
+    setRefreshing(true);
+    try {
+      const res = await fetch('/api/scrape');
+      const data = await res.json();
+      if (data.success) {
+        setNotices(data.data);
+        setLatestNotice(data.latestNotice);
+      }
+    } catch (error) {
+      console.error('Failed to fetch notices:', error);
+    } finally {
+      setLoading(false);
+      setRefreshing(false);
+    }
+  };
+
+  useEffect(() => {
+    setMounted(true);
+    setTodayStr(new Date().toISOString().split('T')[0]);
+    fetchNotices();
+  }, []);
+
+  const isToday = (dateStr: string) => {
+    if (!todayStr) return false;
+    const normalized = dateStr.replace(/\./g, '-');
+    return normalized.startsWith(todayStr);
+  };
+
+  const newCount = notices.filter(n => isToday(n.date)).length;
+
+  const handleGoogleCalendar = () => {
+    if (!latestNotice) return;
+    const url = CalendarUtils.generateGoogleCalendarUrl(latestNotice.title, latestNotice.date, latestNotice.link);
+    window.open(url, '_blank');
+    setShowCalendarMenu(false);
+  };
+
+  const handleAppleCalendar = () => {
+    if (!latestNotice) return;
+    const uri = CalendarUtils.generateIcsDataUri(latestNotice.title, latestNotice.date, latestNotice.link);
+    const link = document.createElement('a');
+    link.href = uri;
+    link.download = `dongguk-notice-${latestNotice.id}.ics`;
+    link.click();
+    setShowCalendarMenu(false);
+  };
+
+  if (!mounted) {
+    return <div style={{ background: 'var(--background)', minHeight: '100vh' }} />;
+  }
+
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className={styles.intro}>
-          <h1>To get started, edit the page.tsx file.</h1>
-          <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <div className="dashboard-container">
+      <div className="dashboard-grid">
+        {/* Left Column: Title, Stats, and Preview */}
+        <div className="left-column">
+          <header className="dashboard-header animate-in">
+            <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', marginBottom: '0.5rem' }}>
+              <GraduationCap size={24} color="var(--primary)" />
+              <span className="text-label" style={{ fontSize: '0.8rem' }}>Dongguk University</span>
+            </div>
+            <h1 className="dashboard-title">동국공지</h1>
+            <p className="dashboard-subtitle">가장 빠른 대학 생활의 알림판</p>
+          </header>
+
+          <section className="dashboard-stats animate-in" style={{ animationDelay: '0.1s' }}>
+            <div className="glass-card stat-card">
+              <span className="stat-label">전체 공지</span>
+              <span className="stat-value">{notices.length}</span>
+            </div>
+            <div className="glass-card stat-card">
+              <span className="stat-label">오늘의 소식</span>
+              <span className="stat-value" style={{ color: newCount > 0 ? 'var(--system-red)' : 'inherit' }}>{newCount}</span>
+            </div>
+          </section>
+
+          {/* Latest Notice Preview */}
+          {latestNotice && (
+            <section className="animate-in" style={{ animationDelay: '0.2s', marginBottom: '3rem' }}>
+              <div className="section-title">
+                <Eye size={20} color="var(--primary)" />
+                <span>최근 공지 미리보기</span>
+              </div>
+              <div className="glass-card" style={{ overflow: 'hidden' }}>
+                <div style={{ padding: '1.25rem', borderBottom: '1px solid var(--card-border)', display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
+                  <div>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.5rem', fontSize: '0.85rem', color: 'var(--secondary)' }}>
+                      <Calendar size={14} />
+                      <span>{latestNotice.date}</span>
+                      {isToday(latestNotice.date) && <span className="badge-new">NEW</span>}
+                    </div>
+                    <h3 style={{ fontSize: '1.2rem', fontWeight: 700, lineHeight: 1.4 }}>{latestNotice.title}</h3>
+                  </div>
+
+                  {/* Calendar Integration Button */}
+                  <div style={{ position: 'relative' }}>
+                    <button
+                      onClick={() => setShowCalendarMenu(!showCalendarMenu)}
+                      style={{
+                        background: 'rgba(0, 122, 255, 0.1)',
+                        color: 'var(--system-blue)',
+                        border: 'none',
+                        padding: '0.6rem',
+                        borderRadius: '10px',
+                        cursor: 'pointer',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center'
+                      }}
+                      title="캘린더에 추가"
+                    >
+                      <CalendarPlus size={20} />
+                    </button>
+
+                    {showCalendarMenu && (
+                      <div className="glass-card" style={{
+                        position: 'absolute',
+                        top: '100%',
+                        right: 0,
+                        marginTop: '0.5rem',
+                        width: '180px',
+                        zIndex: 10,
+                        padding: '0.5rem',
+                        boxShadow: '0 8px 24px rgba(0,0,0,0.12)'
+                      }}>
+                        <button
+                          onClick={handleGoogleCalendar}
+                          style={{
+                            width: '100%',
+                            textAlign: 'left',
+                            padding: '0.75rem',
+                            background: 'transparent',
+                            border: 'none',
+                            borderRadius: '8px',
+                            cursor: 'pointer',
+                            fontSize: '0.85rem',
+                            fontWeight: 600,
+                            display: 'flex',
+                            alignItems: 'center',
+                            gap: '0.5rem'
+                          }}
+                          className="hover-lift"
+                        >
+                          <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: '#4285F4' }}></span>
+                          Google 캘린더
+                        </button>
+                        <button
+                          onClick={handleAppleCalendar}
+                          style={{
+                            width: '100%',
+                            textAlign: 'left',
+                            padding: '0.75rem',
+                            background: 'transparent',
+                            border: 'none',
+                            borderRadius: '8px',
+                            cursor: 'pointer',
+                            fontSize: '0.85rem',
+                            fontWeight: 600,
+                            display: 'flex',
+                            alignItems: 'center',
+                            gap: '0.5rem'
+                          }}
+                          className="hover-lift"
+                        >
+                          <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: '#000' }}></span>
+                          Apple 캘린더 (.ics)
+                        </button>
+                      </div>
+                    )}
+                  </div>
+                </div>
+
+                <div
+                  className="preview-content"
+                  dangerouslySetInnerHTML={{ __html: latestNotice.content || '' }}
+                />
+
+                {latestNotice.attachments && latestNotice.attachments.length > 0 && (
+                  <div style={{ padding: '1.25rem', borderTop: '1px solid var(--card-border)', background: 'rgba(0,0,0,0.01)' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '1rem', fontSize: '0.9rem', fontWeight: 600 }}>
+                      <Download size={16} color="var(--primary)" />
+                      <span>첨부파일 ({latestNotice.attachments.length})</span>
+                    </div>
+                    <div>
+                      {latestNotice.attachments.map((file, idx) => (
+                        <a key={idx} href={file.url} download className="attachment-item">
+                          <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', overflow: 'hidden' }}>
+                            <FileText size={18} color="var(--secondary)" />
+                            <span style={{ fontSize: '0.9rem', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{file.name}</span>
+                          </div>
+                          <ChevronRight size={16} color="var(--secondary)" opacity={0.5} />
+                        </a>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                <div style={{ padding: '1.25rem', borderTop: '1px solid var(--card-border)' }}>
+                  <a
+                    href={latestNotice.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    style={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      gap: '0.5rem',
+                      padding: '1rem',
+                      borderRadius: '12px',
+                      background: 'var(--primary)',
+                      color: 'white',
+                      fontWeight: 700,
+                      fontSize: '1rem',
+                      textDecoration: 'none',
+                    }}
+                  >
+                    웹사이트에서 전체 내용 보기
+                    <ExternalLink size={16} />
+                  </a>
+                </div>
+              </div>
+            </section>
+          )}
         </div>
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+
+        {/* Right Column: Notice List Feed */}
+        <div className="right-column">
+          <div className="section-title animate-in" style={{ animationDelay: '0.3s' }}>
+            <LayoutDashboard size={20} color="var(--primary)" />
+            <span>최신 피드</span>
+          </div>
+
+          {loading ? (
+            <div style={{ textAlign: 'center', padding: '5rem', opacity: 0.5 }}>
+              <RefreshCw size={32} className="spinning" color="var(--primary)" />
+              <p style={{ marginTop: '1rem', fontWeight: 600, color: 'var(--secondary)' }}>동국대학교 소식을 가져오는 중...</p>
+            </div>
+          ) : (
+            <div className="notice-list">
+              {notices.map((notice, index) => (
+                <a
+                  key={`${notice.id}-${index}`}
+                  href={notice.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="glass-card notice-card animate-in"
+                  style={{ animationDelay: `${0.4 + index * 0.05}s` }}
+                >
+                  <div className="notice-meta">
+                    <span style={{ fontWeight: 600 }}>{notice.date}</span>
+                    {isToday(notice.date) && <span className="badge-new">NEW</span>}
+                  </div>
+                  <h3 className="notice-title">{notice.title}</h3>
+                  <div style={{ alignSelf: 'flex-end', opacity: 0.2 }}>
+                    <ChevronRight size={16} />
+                  </div>
+                </a>
+              ))}
+            </div>
+          )}
         </div>
-      </main>
+      </div>
+
+      <button
+        className={`refresh-btn ${refreshing ? 'spinning' : ''}`}
+        onClick={fetchNotices}
+        disabled={refreshing}
+        aria-label="새로고침"
+      >
+        <RefreshCw size={24} />
+      </button>
+
+      <footer style={{ marginTop: '5rem', paddingBottom: '3rem', textAlign: 'center' }}>
+        <p style={{ fontSize: '0.8rem', color: 'var(--secondary)', fontWeight: 500 }}>
+          © 2026 Dongguk Notice. Crafted for Premium Mobility.
+        </p>
+      </footer>
+
+      <style jsx global>{`
+        .hover-lift:hover {
+          background: rgba(0, 0, 0, 0.03) !important;
+          transform: translateY(-1px);
+        }
+        @media (prefers-color-scheme: dark) {
+          .hover-lift:hover {
+            background: rgba(255, 255, 255, 0.05) !important;
+          }
+        }
+      `}</style>
     </div>
   );
 }
