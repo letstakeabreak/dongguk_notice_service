@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { Bell, ExternalLink, RefreshCw, GraduationCap, LayoutDashboard, Calendar, Eye, Download, FileText, ChevronRight, Share, CalendarPlus } from 'lucide-react';
+import { Bell, BellOff, ExternalLink, RefreshCw, GraduationCap, LayoutDashboard, Calendar, Eye, Download, FileText, ChevronRight, Share, CalendarPlus } from 'lucide-react';
 import { CalendarUtils } from '@/lib/CalendarUtils';
 
 interface Attachment {
@@ -27,6 +27,8 @@ export default function Home() {
   const [mounted, setMounted] = useState(false);
   const [todayStr, setTodayStr] = useState('');
   const [showCalendarMenu, setShowCalendarMenu] = useState(false);
+  const [notificationPermission, setNotificationPermission] = useState<NotificationPermission>('default');
+  const [isSubscribed, setIsSubscribed] = useState(false);
 
   const fetchNotices = async () => {
     setRefreshing(true);
@@ -76,6 +78,61 @@ export default function Home() {
     setShowCalendarMenu(false);
   };
 
+  const requestNotificationPermission = async () => {
+    if (!('Notification' in window)) {
+      alert('이 브라우저는 알림을 지원하지 않습니다.');
+      return;
+    }
+
+    try {
+      const permission = await Notification.requestPermission();
+      setNotificationPermission(permission);
+
+      if (permission === 'granted') {
+        await subscribeToPush();
+      }
+    } catch (error) {
+      console.error('Notification permission error:', error);
+    }
+  };
+
+  const subscribeToPush = async () => {
+    try {
+      const registration = await navigator.serviceWorker.ready;
+      const subscription = await registration.pushManager.subscribe({
+        userVisibleOnly: true,
+        applicationServerKey: urlBase64ToUint8Array(process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY!),
+      });
+
+      await fetch('/api/subscribe', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(subscription.toJSON()),
+      });
+
+      setIsSubscribed(true);
+    } catch (error) {
+      console.error('Push subscription error:', error);
+    }
+  };
+
+  const urlBase64ToUint8Array = (base64String: string) => {
+    const padding = '='.repeat((4 - (base64String.length % 4)) % 4);
+    const base64 = (base64String + padding).replace(/-/g, '+').replace(/_/g, '/');
+    const rawData = window.atob(base64);
+    const outputArray = new Uint8Array(rawData.length);
+    for (let i = 0; i < rawData.length; ++i) {
+      outputArray[i] = rawData.charCodeAt(i);
+    }
+    return outputArray;
+  };
+
+  useEffect(() => {
+    if ('Notification' in window) {
+      setNotificationPermission(Notification.permission);
+    }
+  }, []);
+
   if (!mounted) {
     return <div style={{ background: 'var(--background)', minHeight: '100vh' }} />;
   }
@@ -86,9 +143,49 @@ export default function Home() {
         {/* Left Column: Title, Stats, and Preview */}
         <div className="left-column">
           <header className="dashboard-header animate-in">
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', marginBottom: '0.5rem' }}>
-              <GraduationCap size={24} color="var(--primary)" />
-              <span className="text-label" style={{ fontSize: '0.8rem' }}>Dongguk University</span>
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '0.5rem' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
+                <GraduationCap size={24} color="var(--primary)" />
+                <span className="text-label" style={{ fontSize: '0.8rem' }}>Dongguk University</span>
+              </div>
+              {notificationPermission !== 'granted' && (
+                <button
+                  onClick={requestNotificationPermission}
+                  style={{
+                    background: 'rgba(255, 59, 48, 0.1)',
+                    color: 'var(--system-red)',
+                    border: 'none',
+                    padding: '0.5rem 0.75rem',
+                    borderRadius: '8px',
+                    cursor: 'pointer',
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '0.4rem',
+                    fontSize: '0.75rem',
+                    fontWeight: 600
+                  }}
+                  title="알림 받기"
+                >
+                  <BellOff size={14} />
+                  알림 켜기
+                </button>
+              )}
+              {notificationPermission === 'granted' && isSubscribed && (
+                <div style={{
+                  background: 'rgba(52, 199, 89, 0.1)',
+                  color: '#34C759',
+                  padding: '0.5rem 0.75rem',
+                  borderRadius: '8px',
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '0.4rem',
+                  fontSize: '0.75rem',
+                  fontWeight: 600
+                }}>
+                  <Bell size={14} />
+                  알림 활성화
+                </div>
+              )}
             </div>
             <h1 className="dashboard-title">동국공지</h1>
             <p className="dashboard-subtitle">가장 빠른 대학 생활의 알림판</p>

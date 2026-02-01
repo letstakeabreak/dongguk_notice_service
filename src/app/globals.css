@@ -90,6 +90,24 @@ body {
   gap: 2rem;
 }
 
+@media (min-width: 768px) {
+
+  /* iPad and larger: Make header and stats sticky */
+  .dashboard-header,
+  .dashboard-stats {
+    position: sticky;
+    top: 0;
+    background: var(--background);
+    z-index: 10;
+    padding-bottom: 1rem;
+  }
+
+  .dashboard-stats {
+    top: 120px;
+    /* Adjust based on header height */
+  }
+}
+
 @media (min-width: 1024px) {
   .dashboard-grid {
     display: grid;
@@ -100,19 +118,8 @@ body {
   }
 
   .left-column {
-    position: sticky;
-    top: 2rem;
-    /* Prevent sticky column from being too tall and becoming unscrollable */
-    max-height: calc(100vh - 4rem);
     display: flex;
     flex-direction: column;
-    overflow-y: auto;
-    /* Hide scrollbar for the container but keep it functional */
-    scrollbar-width: none;
-  }
-
-  .left-column::-webkit-scrollbar {
-    display: none;
   }
 }
 
@@ -182,11 +189,22 @@ body {
   gap: 0.5rem;
 }
 
+/* iPad optimization: reduce spacing */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .notice-list {
+    gap: 0.35rem;
+  }
+
+  .notice-card {
+    padding: 0.85rem 1rem;
+  }
+}
+
 .notice-card {
   padding: 1rem 1.25rem;
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
+  gap: 0.4rem;
   cursor: pointer;
   text-decoration: none;
   color: inherit;
@@ -223,13 +241,20 @@ body {
 /* Content Area Fixes */
 .preview-content {
   overflow-y: auto;
-  max-height: 600px;
+  max-height: 500px;
   padding: 1.25rem;
   font-size: 0.95rem;
   line-height: 1.6;
   color: var(--foreground);
   /* Important: Prevent scroll chaining to parent */
   overscroll-behavior: contain;
+}
+
+/* iPad: reduce preview height for more feed visibility */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .preview-content {
+    max-height: 350px;
+  }
 }
 
 .preview-content img {
