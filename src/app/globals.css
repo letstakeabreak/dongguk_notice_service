@@ -395,6 +395,26 @@ button, .agenda-item, .widget-square, .notice-card, .refresh-btn {
     cursor: grabbing;
   }
 
+  /* Pull-to-refresh indicator inside left-column */
+  .pull-refresh {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--secondary);
+    font-weight: 700;
+    overflow: hidden;
+    background: transparent;
+  }
+
+  .pull-refresh svg {
+    color: var(--primary);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pull-refresh { transition: none !important; }
+  }
+
 
 
 
