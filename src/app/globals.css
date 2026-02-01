@@ -106,19 +106,22 @@ body {
 
 @media (min-width: 768px) {
 
-  /* iPad and larger: Make header and stats sticky */
-  .dashboard-header,
-  .dashboard-stats {
+  /* iPad and larger: Only make the minimal header sticky */
+  .dashboard-header-minimal {
     position: sticky;
     top: 0;
     background: var(--background);
-    z-index: 10;
-    padding-bottom: 1rem;
+    z-index: 20;
+    padding: 1rem 0;
   }
 
-  .dashboard-stats {
-    top: 120px;
-    /* Adjust based on header height */
+  /* Stats in right column - sticky */
+  .dashboard-stats-right {
+    position: sticky;
+    top: 0;
+    background: var(--background);
+    z-index: 15;
+    padding: 1rem 0;
   }
 }
 
@@ -151,6 +154,14 @@ body {
   }
 }
 
+.dashboard-header-minimal {
+  padding: 0;
+}
+
+.left-content {
+  padding: 2rem 0;
+}
+
 .dashboard-header {
   padding: 1rem 0 2rem 0;
 }
@@ -170,7 +181,8 @@ body {
 }
 
 /* Stats Section (Grid) */
-.dashboard-stats {
+.dashboard-stats,
+.dashboard-stats-right {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 1rem;

@@ -150,8 +150,8 @@ export default function Home() {
       <div className="dashboard-grid">
         {/* Left Column: Title, Stats, and Preview */}
         <div className="left-column">
-          <header className="dashboard-header animate-in">
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '0.5rem' }}>
+          <header className="dashboard-header-minimal animate-in">
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
                 <GraduationCap size={24} color="var(--primary)" />
                 <span className="text-label" style={{ fontSize: '0.8rem' }}>Dongguk University</span>
@@ -195,20 +195,12 @@ export default function Home() {
                 </div>
               )}
             </div>
-            <h1 className="dashboard-title">동국공지</h1>
-            <p className="dashboard-subtitle">가장 빠른 대학 생활의 알림판</p>
           </header>
 
-          <section className="dashboard-stats animate-in" style={{ animationDelay: '0.1s' }}>
-            <div className="glass-card stat-card">
-              <span className="stat-label">전체 공지</span>
-              <span className="stat-value">{notices.length}</span>
-            </div>
-            <div className="glass-card stat-card">
-              <span className="stat-label">오늘의 소식</span>
-              <span className="stat-value" style={{ color: newCount > 0 ? 'var(--system-red)' : 'inherit' }}>{newCount}</span>
-            </div>
-          </section>
+          <div className="left-content">
+            <h1 className="dashboard-title">동국공지</h1>
+            <p className="dashboard-subtitle">가장 빠른 대학 생활의 알림판</p>
+          </div>
 
           {/* Latest Notice Preview */}
           {latestNotice && (
@@ -359,8 +351,20 @@ export default function Home() {
           )}
         </div>
 
-        {/* Right Column: Notice List Feed */}
+        {/* Right Column: Stats + Notice List Feed */}
         <div className="right-column">
+          {/* Stats Section - Sticky at top */}
+          <section className="dashboard-stats-right animate-in" style={{ animationDelay: '0.1s' }}>
+            <div className="glass-card stat-card">
+              <span className="stat-label">전체 공지</span>
+              <span className="stat-value">{notices.length}</span>
+            </div>
+            <div className="glass-card stat-card">
+              <span className="stat-label">오늘의 소식</span>
+              <span className="stat-value" style={{ color: newCount > 0 ? 'var(--system-red)' : 'inherit' }}>{newCount}</span>
+            </div>
+          </section>
+
           <div className="section-title animate-in" style={{ animationDelay: '0.3s' }}>
             <LayoutDashboard size={20} color="var(--primary)" />
             <span>최신 피드</span>
