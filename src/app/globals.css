@@ -134,6 +134,7 @@ body {
 
 /* Banner Widget (Light with Gradient Text) */
 .widget-banner {
+  position: relative;
   background: var(--card-bg);
   backdrop-filter: var(--glass-blur);
   -webkit-backdrop-filter: var(--glass-blur);
@@ -143,9 +144,23 @@ body {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding: 0 2rem;
+  padding: 1.25rem 2rem 1.5rem 2rem;
   color: var(--foreground);
-  box-shadow: 0 4px 12px var(--shadow);
+  box-shadow: 0 6px 18px var(--shadow);
+}
+
+.banner-chip {
+  position: absolute;
+  top: -10px;
+  left: 1.25rem;
+  background: var(--background);
+  color: var(--primary);
+  border-radius: 999px;
+  padding: 6px 10px;
+  font-weight: 700;
+  font-size: 0.8rem;
+  border: 1px solid rgba(243,141,0,0.12);
+  box-shadow: 0 6px 18px rgba(243,141,0,0.06);
 }
 
 .gradient-text {
@@ -158,26 +173,59 @@ body {
 /* Agenda Item (Right Column) */
 .agenda-item {
   background: rgba(0, 0, 0, 0.03);
-  /* Soft gray */
-  padding: 1rem 1.5rem;
+  padding: 0.9rem 1rem;
   border-radius: 20px;
-  /* Pill/Rounded shape */
   display: flex;
   flex-direction: column;
-  gap: 0.25rem;
+  gap: 0.35rem;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: transform 0.14s ease, box-shadow 0.12s ease;
+  box-shadow: none;
+  border: 1px solid transparent;
+}
+
+.agenda-item:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0,0,0,0.04);
 }
 
 .agenda-item:active {
-  transform: scale(0.98);
-  background: rgba(0, 0, 0, 0.08);
+  transform: scale(0.99);
+  background: rgba(0, 0, 0, 0.06);
 }
 
-/* Selected Agenda Item */
+.agenda-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.75rem;
+  color: var(--secondary);
+  font-weight: 700;
+}
+
+.agenda-date {
+  display: inline-block;
+  background: rgba(0,0,0,0.04);
+  padding: 6px 10px;
+  border-radius: 10px;
+  font-weight: 700;
+  color: var(--secondary);
+  font-size: 0.8rem;
+}
+
+.badge-new.small {
+  background: var(--system-red);
+  color: white;
+  padding: 2px 6px;
+  border-radius: 8px;
+  font-size: 0.6rem;
+  font-weight: 800;
+}
+
 .agenda-item.active {
-  background: rgba(243, 141, 0, 0.1);
-  border: 1px solid rgba(243, 141, 0, 0.3);
+  background: rgba(243,141,0,0.12);
+  border: 1px solid rgba(243,141,0,0.28);
+  box-shadow: 0 8px 24px rgba(243, 141, 0, 0.08);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -257,6 +305,9 @@ body {
     overflow-x: hidden;
     display: flex;
     flex-direction: column;
+    padding-left: 1rem;
+    border-left: 1px solid rgba(0, 0, 0, 0.04);
+    gap: 1rem;
   }
 }
 

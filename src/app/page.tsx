@@ -192,9 +192,10 @@ export default function Home() {
           {/* Hybrid Top Widgets Row */}
           <section className="top-widgets-row animate-in">
             <div className="widget-banner">
+              <div className="banner-chip">Dongguk University</div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', marginBottom: '0.2rem' }}>
                 <GraduationCap size={24} color="#f38d00" />
-                <span style={{ fontSize: '0.9rem', fontWeight: 600, opacity: 0.6, color: 'var(--foreground)' }}>Dongguk University</span>
+                <span style={{ fontSize: '0.9rem', fontWeight: 600, opacity: 0.6, color: 'var(--foreground)' }}>동국대학교</span>
               </div>
               <h1 className="gradient-text" style={{ fontSize: '1.8rem', fontWeight: 800, lineHeight: 1.2 }}>공지사항</h1>
               <p style={{ fontSize: '0.9rem', fontWeight: 500, opacity: 0.7, color: 'var(--secondary)' }}>General Notice</p>
@@ -434,11 +435,9 @@ export default function Home() {
                     animationDelay: `${0.4 + index * 0.05}s`,
                   }}
                 >
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '0.75rem', color: 'var(--secondary)', fontWeight: 600, textTransform: 'uppercase' }}>
-                    <span style={{ display: 'flex', alignItems: 'center', gap: '0.3rem' }}>
-                      {notice.date}
-                      {isToday(notice.date) && <span className="badge-new" style={{ fontSize: '0.6rem' }}>NEW</span>}
-                    </span>
+                  <div className="agenda-meta">
+                    <time className="agenda-date">{notice.date}</time>
+                    {isToday(notice.date) && <span className="badge-new small">NEW</span>}
                   </div>
                   <h3 className="notice-title" style={{ fontSize: '1rem', lineHeight: '1.3' }}>{notice.title}</h3>
                 </div>
