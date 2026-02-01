@@ -371,45 +371,43 @@ export default function Home() {
 
   return (
     <main className="dashboard-container" role="main">
+      {/* Skip link for keyboard users */}
+      <a className="skip-link" href="#content-start">바로 본문으로 건너뛰기</a>
+
+      {/* Global Top Navigation (fixed at page top, HIG) */}
+      <section className="top-nav animate-in" role="navigation" aria-label="주요 네비게이션">
+        <div className="top-nav-inner">
+          <div className="top-nav-left">
+            <GraduationCap size={20} color="#f38d00" />
+            <div className="title-group">
+              <div className="org">동국대학교</div>
+              <div className="site-title">공지사항 <span className="subtitle">General Notice</span></div>
+            </div>
+          </div>
+
+          <div className="top-nav-right" role="region" aria-label="공지 통계">
+            <div className="stat-chip" aria-hidden="true">
+              <span className="stat-label">전체 공지</span>
+              <span className="stat-value">{notices.length}</span>
+            </div>
+            <div className="stat-chip" aria-hidden="true">
+              <span className="stat-label">오늘의 소식</span>
+              <span className="stat-value" style={{ color: newCount > 0 ? 'var(--system-red)' : 'var(--primary)' }}>{newCount}</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <div className="dashboard-grid">
         {/* Left Column: Top Widgets + Preview */}
         <div className="left-column" ref={leftColumnRef}>
           <div className="left-swipe-handle" ref={leftHandleRef} aria-hidden="true" />
 
-          {/* Pull-to-refresh indicator (height controlled by touch) */}
-          <div className="pull-refresh" style={{ height: `${pullDistance}px`, transition: isPulling ? 'none' : 'height 220ms' }} aria-hidden>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
-              {refreshing ? (
-                <RefreshCw size={18} className="spinning" />
-              ) : (
-                <svg width="18" height="18" viewBox="0 0 24 24" style={{ transform: `rotate(${Math.min(pullDistance, 60) * 2}deg)` }} xmlns="http://www.w3.org/2000/svg"><path fill="currentColor" d="M12 6V2L8 6l4 4V8c2.21 0 4 1.79 4 4 0 .34-.05.66-.12.97l1.53.36C18.89 12.31 19 11.66 19 11c0-3.31-2.69-6-6-6zM6.12 7.03L4.59 6.67C4.11 7.69 4 8.34 4 9c0 3.31 2.69 6 6 6v4l4-4-4-4v3c-2.21 0-4-1.79-4-4 0-.34.05-.66.12-.97z"/></svg>
-              )}
-              <span style={{ color: 'var(--secondary)', fontWeight: 700 }}>{refreshing ? '새로고침 중...' : pullDistance >= 60 ? '놓으면 새로고침' : '당겨서 새로고침'}</span>
-            </div>
+          {/* Pull-to-refresh indicator: visible UI removed, assistive live text kept */}
+          <div className="pull-refresh" style={{ height: `${pullDistance}px`, transition: isPulling ? 'none' : 'height 220ms' }}>
+            <span className="sr-only" aria-live="polite">{refreshing ? '새로고침 중...' : ''}</span>
           </div>
-          {/* Global Top Navigation (single-line) */}
-          <section className="top-nav animate-in" role="navigation" aria-label="주요 네비게이션">
-            <div className="top-nav-inner">
-              <div className="top-nav-left">
-                <GraduationCap size={20} color="#f38d00" />
-                <div className="title-group">
-                  <div className="org">Dongguk University</div>
-                  <div className="site-title">공지사항 <span className="subtitle">General Notice</span></div>
-                </div>
-              </div>
-
-              <div className="top-nav-right" role="region" aria-label="공지 통계">
-                <div className="stat-chip" aria-hidden="true">
-                  <span className="stat-label">전체 공지</span>
-                  <span className="stat-value">{notices.length}</span>
-                </div>
-                <div className="stat-chip" aria-hidden="true">
-                  <span className="stat-label">오늘의 소식</span>
-                  <span className="stat-value" style={{ color: newCount > 0 ? 'var(--system-red)' : 'var(--primary)' }}>{newCount}</span>
-                </div>
-              </div>
-            </div>
-          </section>
+          {/* duplicate top-nav removed (only page-top nav remains) */}
 
           {/* Main Notice Preview Area */}
           {(selectedNotice || latestNotice) && (
