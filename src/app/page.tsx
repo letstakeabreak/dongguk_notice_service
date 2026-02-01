@@ -184,7 +184,7 @@ export default function Home() {
   }
 
   return (
-    <div className="dashboard-container">
+    <main className="dashboard-container" role="main">
       <div className="dashboard-grid">
         {/* Left Column: Top Widgets + Preview */}
         <div className="left-column">
@@ -239,6 +239,9 @@ export default function Home() {
                     <div style={{ position: 'relative' }}>
                       <button
                         onClick={() => setShowCalendarMenu(!showCalendarMenu)}
+                        aria-expanded={showCalendarMenu}
+                        aria-controls="calendar-menu"
+                        aria-haspopup="menu"
                         style={{
                           background: 'rgba(0, 122, 255, 0.1)',
                           color: 'var(--system-blue)',
@@ -256,7 +259,7 @@ export default function Home() {
                       </button>
 
                       {showCalendarMenu && (
-                        <div className="glass-card" style={{
+                        <div id="calendar-menu" role="menu" className="glass-card" style={{
                           position: 'absolute',
                           top: '100%',
                           right: 0,
@@ -268,6 +271,8 @@ export default function Home() {
                         }}>
                           <button
                             onClick={handleGoogleCalendar}
+                            role="menuitem"
+                            tabIndex={0}
                             style={{
                               width: '100%',
                               textAlign: 'left',
@@ -289,6 +294,8 @@ export default function Home() {
                           </button>
                           <button
                             onClick={handleAppleCalendar}
+                            role="menuitem"
+                            tabIndex={0}
                             style={{
                               width: '100%',
                               textAlign: 'left',
@@ -309,7 +316,7 @@ export default function Home() {
                             Apple 캘린더 (.ics)
                           </button>
                         </div>
-                      )}
+                      )} 
                     </div>
                   </div>
 
@@ -369,7 +376,7 @@ export default function Home() {
         </div>
 
         {/* Right Column: Agenda List Feed */}
-        <div className="right-column">
+        <aside className="right-column" aria-label="최신 피드">
           <div className="section-title animate-in" style={{ animationDelay: '0.3s', marginTop: 0, justifyContent: 'space-between' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
               <LayoutDashboard size={20} color="var(--primary)" />
@@ -425,11 +432,19 @@ export default function Home() {
               <p style={{ marginTop: '1rem', fontWeight: 600, color: 'var(--secondary)' }}>동국대학교 소식을 가져오는 중...</p>
             </div>
           ) : (
-            <div className="notice-list">
+            <div className="notice-list" role="list">
               {notices.map((notice, index) => (
                 <div
                   key={`${notice.id}-${index}`}
+                  role="listitem"
+                  tabIndex={0}
                   onClick={() => handleNoticeClick(notice)}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      handleNoticeClick(notice);
+                    }
+                  }}
                   className={`agenda-item animate-in ${selectedNotice?.id === notice.id ? 'active' : ''}`}
                   style={{
                     animationDelay: `${0.4 + index * 0.05}s`,
@@ -437,7 +452,7 @@ export default function Home() {
                 >
                   <div className="agenda-meta">
                     <time className="agenda-date">{notice.date}</time>
-                    {isToday(notice.date) && <span className="badge-new small">NEW</span>}
+                    {isToday(notice.date) && <span className="badge-new small" aria-hidden>NEW</span>}
                   </div>
                   <h3 className="notice-title" style={{ fontSize: '1rem', lineHeight: '1.3' }}>{notice.title}</h3>
                 </div>

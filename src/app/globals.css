@@ -3,23 +3,26 @@
 :root {
   /* Apple System Colors (Light) */
   --background: #f2f2f7;
-  /* System Gray 6 */
-  --foreground: #000000;
+  /* Primary page foreground */
+  --foreground: #0b0b0b;
   /* System Label */
-  --secondary: #8e8e93;
-  /* System Gray */
-  --card-bg: rgba(255, 255, 255, 0.8);
-  --card-border: rgba(0, 0, 0, 0.05);
+  --secondary: #6b6b70;
+  /* Card surface */
+  --card-bg: rgba(255, 255, 255, 0.9);
+  --card-border: rgba(0, 0, 0, 0.06);
   --primary: #f38d00;
-  /* Dongguk Orange */
   --accent: #ff9f0a;
-  /* Apple System Orange */
   --system-red: #ff3b30;
   --system-blue: #007aff;
+
+  /* Design tokens for HIG-like adjustments */
+  --corner-radius: 14px;
+  --card-elevation: 0 8px 24px rgba(0, 0, 0, 0.06);
+  --card-elevation-subtle: 0 2px 6px rgba(0, 0, 0, 0.06);
   --shadow: rgba(0, 0, 0, 0.04);
-  --glass-blur: blur(30px);
+  --glass-blur: blur(22px);
   --safe-area-top: env(safe-area-inset-top, 0px);
-}
+} 
 
 @media (prefers-color-scheme: dark) {
   :root {
@@ -37,7 +40,25 @@
   padding: 0;
   margin: 0;
   -webkit-tap-highlight-color: transparent;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
+
+:focus-visible {
+  outline: none;
+}
+
+/* Accessible focus ring for interactive elements */
+:where(button, a, [role="button"], [role="menuitem"], .agenda-item):focus-visible {
+  box-shadow: 0 0 0 4px rgba(0, 122, 255, 0.12);
+  border-radius: var(--corner-radius);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-in, .spinning {
+    animation: none !important;
+  }
+} 
 
 body {
   color: var(--foreground);
@@ -45,11 +66,22 @@ body {
   font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, Roboto, "Helvetica Neue", "Segoe UI", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", sans-serif;
   min-height: 100vh;
   -webkit-font-smoothing: antialiased;
-  line-height: 1.5;
+  line-height: 1.6;
+  font-size: 16px;
   padding-top: var(--safe-area-top);
   /* Use smooth scrolling for the whole page */
   scroll-behavior: smooth;
 }
+
+html, body {
+  height: 100%;
+}
+
+/* Keep interactions comfortably tappable */
+button, .agenda-item, .widget-square, .notice-card, .refresh-btn {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+} 
 
 /* Premium Minimal Scrollbar */
 ::-webkit-scrollbar {
@@ -396,13 +428,25 @@ body {
 
 /* Common Card Base */
 .glass-card {
-  background: var(--card-bg);
+  background: linear-gradient(180deg, rgba(255,255,255,0.95), var(--card-bg));
+  border-radius: var(--corner-radius);
+  border: 1px solid var(--card-border);
+  box-shadow: var(--card-elevation-subtle);
+  transition: box-shadow 0.18s ease, transform 0.12s ease;
   backdrop-filter: var(--glass-blur);
   -webkit-backdrop-filter: var(--glass-blur);
-  border: 1px solid var(--card-border);
-  box-shadow: 0 4px 12px var(--shadow);
-  border-radius: 20px;
 }
+
+.glass-card:hover {
+  box-shadow: var(--card-elevation);
+  transform: translateY(-3px);
+}
+
+@media (prefers-color-scheme: dark) {
+  .glass-card:hover {
+    box-shadow: 0 6px 18px rgba(0,0,0,0.28);
+  }
+} 
 
 /* Notice List HIG-style */
 .notice-list {
@@ -587,14 +631,14 @@ body {
 
 /* Animations */
 .animate-in {
-  animation: applePop 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+  animation: applePop 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
   opacity: 0;
 }
 
 @keyframes applePop {
   from {
     opacity: 0;
-    transform: translateY(20px) scale(0.98);
+    transform: translateY(14px) scale(0.995);
   }
 
   to {
@@ -616,6 +660,13 @@ body {
     transform: rotate(360deg);
   }
 }
+
+/* Respect user's reduced-motion preference and keep interactions predictable */
+@media (prefers-reduced-motion: reduce) {
+  .animate-in, .spinning {
+    animation: none !important;
+  }
+} 
 
 /* Typography Helpers */
 .text-label {
