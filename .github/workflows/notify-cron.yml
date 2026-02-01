@@ -1,0 +1,16 @@
+name: Trigger Notification Cron
+
+on:
+  schedule:
+    # Run every 30 minutes
+    - cron: '*/30 * * * *'
+  workflow_dispatch: # Allow manual trigger
+
+jobs:
+  cron:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Call Notification API
+        run: |
+          curl -X GET https://dongguk-notice-service.vercel.app/api/notify \
+          -H "Authorization: Bearer ${{ secrets.CRON_SECRET }}"
