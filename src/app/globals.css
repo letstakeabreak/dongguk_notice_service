@@ -143,6 +143,13 @@ body {
     height: 100%;
     overflow-y: auto;
     overflow-x: hidden;
+    /* Hide scrollbar for cleaner look */
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .left-column::-webkit-scrollbar {
+    display: none;
   }
 
   .right-column {
@@ -427,4 +434,16 @@ body {
   display: flex;
   align-items: center;
   gap: 0.5rem;
+}
+
+/* Active/Selected Notice Card */
+.notice-card-active {
+  background: rgba(243, 141, 0, 0.1) !important;
+  border-color: var(--primary) !important;
+}
+
+@media (prefers-color-scheme: dark) {
+  .notice-card-active {
+    background: rgba(243, 141, 0, 0.15) !important;
+  }
 }

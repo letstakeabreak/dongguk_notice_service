@@ -22,6 +22,8 @@ interface Notice {
 export default function Home() {
   const [notices, setNotices] = useState<Notice[]>([]);
   const [latestNotice, setLatestNotice] = useState<Notice | null>(null);
+  const [selectedNotice, setSelectedNotice] = useState<Notice | null>(null);
+  const [loadingDetail, setLoadingDetail] = useState(false);
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
   const [mounted, setMounted] = useState(false);
@@ -38,12 +40,42 @@ export default function Home() {
       if (data.success) {
         setNotices(data.data);
         setLatestNotice(data.latestNotice);
+        // Set selected notice to latest if none selected
+        if (!selectedNotice) {
+          setSelectedNotice(data.latestNotice);
+        }
       }
     } catch (error) {
       console.error('Failed to fetch notices:', error);
     } finally {
       setLoading(false);
       setRefreshing(false);
+    }
+  };
+
+  const handleNoticeClick = async (notice: Notice) => {
+    // If already has content, just switch
+    if (notice.content && notice.attachments) {
+      setSelectedNotice(notice);
+      return;
+    }
+
+    // Otherwise fetch the detail
+    setLoadingDetail(true);
+    try {
+      const res = await fetch('/api/scrape');
+      const data = await res.json();
+      if (data.success) {
+        // Find the full notice data
+        const fullNotice = data.data.find((n: Notice) => n.id === notice.id);
+        if (fullNotice) {
+          setSelectedNotice(fullNotice);
+        }
+      }
+    } catch (error) {
+      console.error('Failed to fetch notice detail:', error);
+    } finally {
+      setLoadingDetail(false);
     }
   };
 
@@ -203,150 +235,157 @@ export default function Home() {
           </div>
 
           {/* Latest Notice Preview */}
-          {latestNotice && (
+          {(selectedNotice || latestNotice) && (
             <section className="animate-in" style={{ animationDelay: '0.2s', marginBottom: '3rem' }}>
               <div className="section-title">
                 <Eye size={20} color="var(--primary)" />
-                <span>최근 공지 미리보기</span>
+                <span>{selectedNotice ? '선택한 공지' : '최근 공지 미리보기'}</span>
               </div>
-              <div className="glass-card" style={{ overflow: 'hidden' }}>
-                <div style={{ padding: '1.25rem', borderBottom: '1px solid var(--card-border)', display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
-                  <div>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.5rem', fontSize: '0.85rem', color: 'var(--secondary)' }}>
-                      <Calendar size={14} />
-                      <span>{latestNotice.date}</span>
-                      {isToday(latestNotice.date) && <span className="badge-new">NEW</span>}
+              {loadingDetail ? (
+                <div className="glass-card" style={{ padding: '3rem', textAlign: 'center' }}>
+                  <RefreshCw size={32} className="spinning" color="var(--primary)" />
+                  <p style={{ marginTop: '1rem', color: 'var(--secondary)' }}>공지 내용을 불러오는 중...</p>
+                </div>
+              ) : (
+                <div className="glass-card" style={{ overflow: 'hidden' }}>
+                  <div style={{ padding: '1.25rem', borderBottom: '1px solid var(--card-border)', display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
+                    <div>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.5rem', fontSize: '0.85rem', color: 'var(--secondary)' }}>
+                        <Calendar size={14} />
+                        <span>{(selectedNotice || latestNotice)!.date}</span>
+                        {isToday((selectedNotice || latestNotice)!.date) && <span className="badge-new">NEW</span>}
+                      </div>
+                      <h3 style={{ fontSize: '1.2rem', fontWeight: 700, lineHeight: 1.4 }}>{(selectedNotice || latestNotice)!.title}</h3>
                     </div>
-                    <h3 style={{ fontSize: '1.2rem', fontWeight: 700, lineHeight: 1.4 }}>{latestNotice.title}</h3>
+
+                    {/* Calendar Integration Button */}
+                    <div style={{ position: 'relative' }}>
+                      <button
+                        onClick={() => setShowCalendarMenu(!showCalendarMenu)}
+                        style={{
+                          background: 'rgba(0, 122, 255, 0.1)',
+                          color: 'var(--system-blue)',
+                          border: 'none',
+                          padding: '0.6rem',
+                          borderRadius: '10px',
+                          cursor: 'pointer',
+                          display: 'flex',
+                          alignItems: 'center',
+                          justifyContent: 'center'
+                        }}
+                        title="캘린더에 추가"
+                      >
+                        <CalendarPlus size={20} />
+                      </button>
+
+                      {showCalendarMenu && (
+                        <div className="glass-card" style={{
+                          position: 'absolute',
+                          top: '100%',
+                          right: 0,
+                          marginTop: '0.5rem',
+                          width: '180px',
+                          zIndex: 10,
+                          padding: '0.5rem',
+                          boxShadow: '0 8px 24px rgba(0,0,0,0.12)'
+                        }}>
+                          <button
+                            onClick={handleGoogleCalendar}
+                            style={{
+                              width: '100%',
+                              textAlign: 'left',
+                              padding: '0.75rem',
+                              background: 'transparent',
+                              border: 'none',
+                              borderRadius: '8px',
+                              cursor: 'pointer',
+                              fontSize: '0.85rem',
+                              fontWeight: 600,
+                              display: 'flex',
+                              alignItems: 'center',
+                              gap: '0.5rem'
+                            }}
+                            className="hover-lift"
+                          >
+                            <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: '#4285F4' }}></span>
+                            Google 캘린더
+                          </button>
+                          <button
+                            onClick={handleAppleCalendar}
+                            style={{
+                              width: '100%',
+                              textAlign: 'left',
+                              padding: '0.75rem',
+                              background: 'transparent',
+                              border: 'none',
+                              borderRadius: '8px',
+                              cursor: 'pointer',
+                              fontSize: '0.85rem',
+                              fontWeight: 600,
+                              display: 'flex',
+                              alignItems: 'center',
+                              gap: '0.5rem'
+                            }}
+                            className="hover-lift"
+                          >
+                            <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: '#000' }}></span>
+                            Apple 캘린더 (.ics)
+                          </button>
+                        </div>
+                      )}
+                    </div>
                   </div>
 
-                  {/* Calendar Integration Button */}
-                  <div style={{ position: 'relative' }}>
-                    <button
-                      onClick={() => setShowCalendarMenu(!showCalendarMenu)}
+                  <div
+                    className="preview-content"
+                    dangerouslySetInnerHTML={{ __html: (selectedNotice || latestNotice)!.content || '' }}
+                  />
+
+                  {(selectedNotice || latestNotice)!.attachments && (selectedNotice || latestNotice)!.attachments!.length > 0 && (
+                    <div style={{ padding: '1.25rem', borderTop: '1px solid var(--card-border)', background: 'rgba(0,0,0,0.01)' }}>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '1rem', fontSize: '0.9rem', fontWeight: 600 }}>
+                        <Download size={16} color="var(--primary)" />
+                        <span>첨부파일 ({latestNotice.attachments.length})</span>
+                      </div>
+                      <div>
+                        {latestNotice.attachments.map((file, idx) => (
+                          <a key={idx} href={file.url} download className="attachment-item">
+                            <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', overflow: 'hidden' }}>
+                              <FileText size={18} color="var(--secondary)" />
+                              <span style={{ fontSize: '0.9rem', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{file.name}</span>
+                            </div>
+                            <ChevronRight size={16} color="var(--secondary)" opacity={0.5} />
+                          </a>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+
+                  <div style={{ padding: '1.25rem', borderTop: '1px solid var(--card-border)' }}>
+                    <a
+                      href={(selectedNotice || latestNotice)!.link}
+                      target="_blank"
+                      rel="noopener noreferrer"
                       style={{
-                        background: 'rgba(0, 122, 255, 0.1)',
-                        color: 'var(--system-blue)',
-                        border: 'none',
-                        padding: '0.6rem',
-                        borderRadius: '10px',
-                        cursor: 'pointer',
                         display: 'flex',
                         alignItems: 'center',
-                        justifyContent: 'center'
+                        justifyContent: 'center',
+                        gap: '0.5rem',
+                        padding: '1rem',
+                        borderRadius: '12px',
+                        background: 'var(--primary)',
+                        color: 'white',
+                        fontWeight: 700,
+                        fontSize: '1rem',
+                        textDecoration: 'none',
                       }}
-                      title="캘린더에 추가"
                     >
-                      <CalendarPlus size={20} />
-                    </button>
-
-                    {showCalendarMenu && (
-                      <div className="glass-card" style={{
-                        position: 'absolute',
-                        top: '100%',
-                        right: 0,
-                        marginTop: '0.5rem',
-                        width: '180px',
-                        zIndex: 10,
-                        padding: '0.5rem',
-                        boxShadow: '0 8px 24px rgba(0,0,0,0.12)'
-                      }}>
-                        <button
-                          onClick={handleGoogleCalendar}
-                          style={{
-                            width: '100%',
-                            textAlign: 'left',
-                            padding: '0.75rem',
-                            background: 'transparent',
-                            border: 'none',
-                            borderRadius: '8px',
-                            cursor: 'pointer',
-                            fontSize: '0.85rem',
-                            fontWeight: 600,
-                            display: 'flex',
-                            alignItems: 'center',
-                            gap: '0.5rem'
-                          }}
-                          className="hover-lift"
-                        >
-                          <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: '#4285F4' }}></span>
-                          Google 캘린더
-                        </button>
-                        <button
-                          onClick={handleAppleCalendar}
-                          style={{
-                            width: '100%',
-                            textAlign: 'left',
-                            padding: '0.75rem',
-                            background: 'transparent',
-                            border: 'none',
-                            borderRadius: '8px',
-                            cursor: 'pointer',
-                            fontSize: '0.85rem',
-                            fontWeight: 600,
-                            display: 'flex',
-                            alignItems: 'center',
-                            gap: '0.5rem'
-                          }}
-                          className="hover-lift"
-                        >
-                          <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: '#000' }}></span>
-                          Apple 캘린더 (.ics)
-                        </button>
-                      </div>
-                    )}
+                      웹사이트에서 전체 내용 보기
+                      <ExternalLink size={16} />
+                    </a>
                   </div>
                 </div>
-
-                <div
-                  className="preview-content"
-                  dangerouslySetInnerHTML={{ __html: latestNotice.content || '' }}
-                />
-
-                {latestNotice.attachments && latestNotice.attachments.length > 0 && (
-                  <div style={{ padding: '1.25rem', borderTop: '1px solid var(--card-border)', background: 'rgba(0,0,0,0.01)' }}>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '1rem', fontSize: '0.9rem', fontWeight: 600 }}>
-                      <Download size={16} color="var(--primary)" />
-                      <span>첨부파일 ({latestNotice.attachments.length})</span>
-                    </div>
-                    <div>
-                      {latestNotice.attachments.map((file, idx) => (
-                        <a key={idx} href={file.url} download className="attachment-item">
-                          <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', overflow: 'hidden' }}>
-                            <FileText size={18} color="var(--secondary)" />
-                            <span style={{ fontSize: '0.9rem', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{file.name}</span>
-                          </div>
-                          <ChevronRight size={16} color="var(--secondary)" opacity={0.5} />
-                        </a>
-                      ))}
-                    </div>
-                  </div>
-                )}
-
-                <div style={{ padding: '1.25rem', borderTop: '1px solid var(--card-border)' }}>
-                  <a
-                    href={latestNotice.link}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    style={{
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      gap: '0.5rem',
-                      padding: '1rem',
-                      borderRadius: '12px',
-                      background: 'var(--primary)',
-                      color: 'white',
-                      fontWeight: 700,
-                      fontSize: '1rem',
-                      textDecoration: 'none',
-                    }}
-                  >
-                    웹사이트에서 전체 내용 보기
-                    <ExternalLink size={16} />
-                  </a>
-                </div>
-              </div>
+              )}
             </section>
           )}
         </div>
@@ -378,13 +417,14 @@ export default function Home() {
           ) : (
             <div className="notice-list">
               {notices.map((notice, index) => (
-                <a
+                <div
                   key={`${notice.id}-${index}`}
-                  href={notice.link}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="glass-card notice-card animate-in"
-                  style={{ animationDelay: `${0.4 + index * 0.05}s` }}
+                  onClick={() => handleNoticeClick(notice)}
+                  className={`glass-card notice-card animate-in ${selectedNotice?.id === notice.id ? 'notice-card-active' : ''}`}
+                  style={{
+                    animationDelay: `${0.4 + index * 0.05}s`,
+                    cursor: 'pointer'
+                  }}
                 >
                   <div className="notice-meta">
                     <span style={{ fontWeight: 600 }}>{notice.date}</span>
@@ -394,8 +434,14 @@ export default function Home() {
                   <div style={{ alignSelf: 'flex-end', opacity: 0.2 }}>
                     <ChevronRight size={16} />
                   </div>
-                </a>
+                </div>
               ))}
+
+              <footer style={{ marginTop: '2rem', paddingBottom: '1rem', textAlign: 'center', opacity: 0.6 }}>
+                <p style={{ fontSize: '0.7rem', color: 'var(--secondary)', fontWeight: 500 }}>
+                  © 2026 Dongguk Notice. Crafted for Premium Mobility.
+                </p>
+              </footer>
             </div>
           )}
         </div>
@@ -409,12 +455,6 @@ export default function Home() {
       >
         <RefreshCw size={24} />
       </button>
-
-      <footer style={{ marginTop: '5rem', paddingBottom: '3rem', textAlign: 'center' }}>
-        <p style={{ fontSize: '0.8rem', color: 'var(--secondary)', fontWeight: 500 }}>
-          © 2026 Dongguk Notice. Crafted for Premium Mobility.
-        </p>
-      </footer>
 
       <style jsx global>{`
         .hover-lift:hover {
