@@ -52,6 +52,7 @@ export default function Home() {
 
   // Refs for UI behavior
   const attachmentsMenuRef = useRef<HTMLDivElement | null>(null);
+  const leftHandleRef = useRef<HTMLDivElement | null>(null);
 
   // Ref for right column to detect scroll-to-top for auto-refresh
   const rightColumnRef = useRef<HTMLDivElement | null>(null);
@@ -368,6 +369,7 @@ export default function Home() {
       <div className="dashboard-grid">
         {/* Left Column: Top Widgets + Preview */}
         <div className="left-column">
+          <div className="left-swipe-handle" ref={leftHandleRef} aria-hidden="true" />
           {/* Hybrid Top Widgets Row */}
           <section className="top-widgets-row animate-in">
             <div className="widget-banner">

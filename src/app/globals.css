@@ -136,32 +136,75 @@ button, .agenda-item, .widget-square, .notice-card, .refresh-btn {
   gap: 2rem;
 }
 
-/* Hybrid Layout Widgets (Global Styles) */
+/* Hybrid Layout Widgets (Global Styles) - compact top bar variant */
 .top-widgets-row {
-  display: grid;
-  grid-template-columns: 1fr 120px 120px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
   gap: 1rem;
-  margin-bottom: 2rem;
+  margin-bottom: 1.25rem;
+  padding: 0.35rem 0.2rem;
 }
 
-/* Square Widget (Stats) */
-.widget-square {
+/* Compact banner used in top-bar */
+.widget-banner.compact {
   background: var(--card-bg);
   backdrop-filter: var(--glass-blur);
   -webkit-backdrop-filter: var(--glass-blur);
   border: 1px solid var(--card-border);
-  border-radius: 22px;
-  aspect-ratio: 1/1;
+  border-radius: 14px;
+  padding: 0.6rem 1rem;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  align-items: center;
-  box-shadow: 0 4px 12px var(--shadow);
-  transition: transform 0.2s cubic-bezier(0.25, 0.8, 0.25, 1);
+  box-shadow: var(--card-elevation-subtle);
 }
 
-.widget-square:hover {
-  transform: translateY(-2px);
+/* Stat chips on the right of top bar */
+.stat-chip {
+  display: inline-flex;
+  gap: 0.65rem;
+  align-items: center;
+  padding: 0.5rem 0.9rem;
+  border-radius: 999px;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  box-shadow: var(--card-elevation-subtle);
+  cursor: default;
+}
+.stat-chip .stat-label {
+  font-size: 0.78rem;
+  color: var(--secondary);
+  font-weight: 700;
+}
+.stat-chip .stat-value {
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--primary);
+}
+
+/* legacy .widget-square still present but subdued */
+.widget-square {
+  display: none; /* hide old boxed stats */
+}
+
+@media (max-width: 768px) {
+  .top-widgets-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.6rem;
+  }
+  .top-bar-right {
+    display: flex;
+    justify-content: flex-start;
+    gap: 0.6rem;
+  }
+  .widget-banner.compact {
+    flex-direction: row;
+    align-items: center;
+    gap: 0.8rem;
+    padding: 0.75rem;
+  }
 }
 
 /* Banner Widget (Light with Gradient Text) */
@@ -311,15 +354,38 @@ button, .agenda-item, .widget-square, .notice-card, .refresh-btn {
   }
 
   .left-column {
+    position: relative;
     display: flex;
     flex-direction: column;
     height: 100%;
     overflow-y: auto;
     overflow-x: hidden;
+    /* Smooth native momentum scrolling for touch devices */
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-y;
+    /* Prevent scroll chaining to parent/viewport */
+    overscroll-behavior: contain;
+
     /* Hide scrollbar for cleaner look */
     scrollbar-width: none;
     -ms-overflow-style: none;
     padding-right: 1rem;
+  }
+
+  .left-swipe-handle {
+    position: absolute;
+    top: 0;
+    right: -28px; /* extend into the gap */
+    width: 56px;
+    height: 100%;
+    z-index: 30;
+    background: transparent;
+    touch-action: none; /* allow JS to handle touch -> scroll */
+    cursor: grab;
+  }
+
+  .left-swipe-handle:active {
+    cursor: grabbing;
   }
 
 
@@ -347,6 +413,11 @@ button, .agenda-item, .widget-square, .notice-card, .refresh-btn {
     padding-left: 1rem;
     border-left: 1px solid rgba(0, 0, 0, 0.04);
     gap: 1rem;
+
+    /* Smooth native momentum scrolling for touch devices */
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-y;
+    overscroll-behavior: contain;
   }
 }
 
