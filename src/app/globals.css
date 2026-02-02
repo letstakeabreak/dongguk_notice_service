@@ -3,6 +3,7 @@
 :root {
   /* Apple System Colors (Light) */
   --background: #f2f2f7;
+  --background-rgb: 242, 242, 247;
   /* Primary page foreground */
   --foreground: #0b0b0b;
   /* System Label */
@@ -33,6 +34,7 @@
 @media (prefers-color-scheme: dark) {
   :root {
     --background: #000000;
+    --background-rgb: 0, 0, 0;
     --foreground: #ffffff;
     --secondary: #8e8e93;
     --card-bg: rgba(28, 28, 30, 0.8);
@@ -214,6 +216,12 @@ button,
   gap: 0.75rem;
 }
 
+.top-nav-right {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
 .title-group {
   display: flex;
   flex-direction: row;
@@ -282,20 +290,30 @@ button,
 @media (max-width: 768px) {
   .top-nav-inner {
     display: flex;
-    flex-direction: column;
-    align-items: stretch;
+    flex-direction: row;
+    /* Single row */
+    align-items: center;
+    justify-content: space-between;
+    /* Spread title and stats */
     gap: 0.5rem;
     padding: 0 0.6rem;
   }
 
   .top-nav-right {
     display: flex;
-    gap: 1rem;
-    justify-content: flex-start;
+    gap: 0.6rem;
+    justify-content: flex-end;
+    /* Align to right */
   }
 
+  /* Title adjustment for smaller screens */
   .title-group .site-title {
-    font-size: 1.05rem;
+    font-size: 1.0rem;
+  }
+
+  .title-group .subtitle {
+    display: none;
+    /* Hide subtitle on very small screens if needed, or keep smaller */
   }
 
   /* Hide stat labels on mobile */
@@ -312,16 +330,53 @@ button,
   .top-nav {
     height: auto;
     min-height: calc(56px + var(--safe-area-top));
-    padding-top: calc(var(--safe-area-top) + 0.5rem);
-    /* Add dedicated top padding */
-    padding-bottom: 0.75rem;
-    align-items: flex-start;
+    padding-top: var(--safe-area-top);
+    /* Standard top padding */
+    padding-bottom: 0;
+    align-items: center;
+    /* Center vertically */
+  }
+}
+
+/* Small Screen Optimization (iPhone SE, Galaxy Mini) */
+@media (max-width: 400px) {
+  .top-nav-inner {
+    padding: 0 0.4rem;
+    /* Tighter container padding */
+    gap: 0.3rem;
+    /* Reduce gap between left/right groups */
   }
 
-  /* Increase chip padding on mobile even if text is hidden, for touch target */
+  /* Shrink text */
+  .title-group .org,
+  .title-group .site-title {
+    font-size: 0.9rem;
+  }
+
+  /* Tighter left gap */
+  .top-nav-left {
+    gap: 0.4rem;
+  }
+
+  /* Tighter right gap */
+  .top-nav-right {
+    gap: 0.4rem;
+  }
+
+  /* Compact chips */
   .stat-chip {
-    padding: 0.6rem 0.8rem;
-    gap: 0.5rem;
+    padding: 0.35rem 0.5rem;
+    gap: 0.2rem;
+  }
+
+  /* Smaller icons in chips */
+  .stat-chip svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  .stat-value {
+    font-size: 0.8rem;
   }
 }
 
@@ -591,23 +646,36 @@ button,
   .left-column .section-title,
   .right-column .section-title {
     position: sticky;
-    /* Adjusted for taller mobile header + breathing room */
-    top: calc(140px + var(--safe-area-top));
+    /* Adjusted for taller mobile header: 106px approx height of .top-nav (stacked) + safe area */
+    top: calc(106px + var(--safe-area-top));
     z-index: 40;
 
-    /* CLEAN DIVIDER STYLE (Not a box) */
+    /* Sticky Box Style */
     background: var(--background);
-    /* Match page bg, effectively transparent-looking or solid */
-    backdrop-filter: blur(10px);
     border-bottom: 1px solid rgba(0, 0, 0, 0.05);
-    /* Subtle divider line */
-    padding: 0.5rem 0;
-    /* Remove horizontal padding to flush left */
-    margin: -0.5rem 0 0.5rem 0;
-    /* Align with content edges */
-    border-radius: 0;
-    box-shadow: none;
-    width: 100%;
+    padding: 0.75rem 1rem;
+    margin: -0.5rem -1rem 0.5rem -1rem;
+    /* Negative margin to stretch full width of container padding */
+    width: calc(100% + 2rem);
+    /* Compensate for padding */
+    border-radius: 0 0 12px 12px;
+    /* Rounded bottom corners for box feel */
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+    /* Subtle shadow for depth */
+  }
+
+  /* Gradient Fade Below Header */
+  .left-column .section-title::after,
+  .right-column .section-title::after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    height: 20px;
+    background: linear-gradient(to bottom, rgba(var(--background-rgb), 1), rgba(var(--background-rgb), 0));
+    pointer-events: none;
+    z-index: 39;
   }
 
   /* Increase spacing for mobile text content */
@@ -773,15 +841,46 @@ button,
 
 @media (min-width: 1024px) {
 
-  /* On desktop, right column has its own scroll context, so it needs to stick to that */
+  /* Shared Sticky Box Styles for Desktop */
+  .left-column .section-title,
   .right-column .section-title {
-    background: var(--background-translucent);
-    /* Match system background */
-    backdrop-filter: blur(10px);
-    margin-top: 0 !important;
-    padding: 1rem 0;
-    /* Reset top for desktop scroll container */
+    position: sticky;
     top: 0;
+    z-index: 20;
+    background: var(--background);
+    padding: 1rem;
+    border-radius: 0 0 12px 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    margin-bottom: 1rem;
+  }
+
+  /* Left Column: Bleed Right only (padding-right: 1rem) */
+  .left-column .section-title {
+    margin-right: -1rem;
+    width: calc(100% + 1rem);
+    margin-left: 0;
+  }
+
+  /* Right Column: Bleed Left only (padding-left: 1rem) */
+  .right-column .section-title {
+    margin-left: -1rem;
+    width: calc(100% + 1rem);
+    margin-right: 0;
+  }
+
+  /* Gradient Fade Below Header (Desktop) */
+  .left-column .section-title::after,
+  .right-column .section-title::after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    height: 20px;
+    background: linear-gradient(to bottom, rgba(var(--background-rgb), 1), rgba(var(--background-rgb), 0));
+    pointer-events: none;
+    z-index: 19;
   }
 }
 

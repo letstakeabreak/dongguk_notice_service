@@ -423,7 +423,7 @@ export default function Home() {
                 flexDirection: "column",
               }}
             >
-              <div className="section-title" style={{ marginTop: "1rem" }}>
+              <div className="section-title">
                 <Eye size={20} color="var(--primary)" />
                 <span>
                   {selectedNotice ? "선택한 공지" : "최근 공지 미리보기"}
@@ -794,13 +794,16 @@ export default function Home() {
                         background: "var(--secondary)",
                         color: "white",
                         fontWeight: 700,
-                        fontSize: "1rem",
+                        fontSize: "0.95rem",
                         border: "none",
                         cursor: "pointer",
                         opacity: 0.9,
+                        textAlign: "center",
+                        lineHeight: 1.2,
+                        wordBreak: "keep-all",
                       }}
                     >
-                      <CalendarPlus size={18} />
+                      <CalendarPlus size={18} style={{ flexShrink: 0 }} />
                       일정 추가하기
                     </button>
 
@@ -887,12 +890,15 @@ export default function Home() {
                       background: "var(--primary)",
                       color: "white",
                       fontWeight: 700,
-                      fontSize: "1rem",
+                      fontSize: "0.95rem",
                       textDecoration: "none",
+                      textAlign: "center",
+                      lineHeight: 1.2,
+                      wordBreak: "keep-all",
                     }}
                   >
                     홈페이지에서 보기
-                    <ExternalLink size={16} />
+                    <ExternalLink size={16} style={{ flexShrink: 0 }} />
                   </a>
                 </div>
 
@@ -940,7 +946,6 @@ export default function Home() {
             className="section-title animate-in"
             style={{
               animationDelay: "0.3s",
-              marginTop: 0,
               justifyContent: "space-between",
             }}
           >
