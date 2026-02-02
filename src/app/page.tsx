@@ -15,6 +15,8 @@ import {
   ChevronRight,
   Share,
   CalendarPlus,
+  Layers,
+  Sparkles,
 } from "lucide-react";
 import { CalendarUtils } from "@/lib/CalendarUtils";
 
@@ -141,7 +143,7 @@ export default function Home() {
             "contentLen=",
             detail.content ? detail.content.length : 0,
           );
-        } catch (e) {}
+        } catch (e) { }
         setSelectedNotice(merged);
         setDetailError(null);
         return;
@@ -180,7 +182,7 @@ export default function Home() {
                 "attachments=",
                 full.attachments.length,
               );
-            } catch (e) {}
+            } catch (e) { }
             setSelectedNotice({ ...notice, attachments: full.attachments });
             setShowAttachmentsMenu(true);
             setDetailError(
@@ -371,8 +373,7 @@ export default function Home() {
 
   return (
     <main className="dashboard-container" role="main">
-      {/* Skip link for keyboard users */}
-      <a className="skip-link" href="#content-start">바로 본문으로 건너뛰기</a>
+
 
       {/* Global Top Navigation (fixed at page top, HIG) */}
       <section className="top-nav animate-in" role="navigation" aria-label="주요 네비게이션">
@@ -387,10 +388,12 @@ export default function Home() {
 
           <div className="top-nav-right" role="region" aria-label="공지 통계">
             <div className="stat-chip" aria-hidden="true">
+              <Layers size={16} color="var(--secondary)" />
               <span className="stat-label">전체 공지</span>
               <span className="stat-value">{notices.length}</span>
             </div>
             <div className="stat-chip" aria-hidden="true">
+              <Sparkles size={16} color={newCount > 0 ? 'var(--system-red)' : 'var(--primary)'} />
               <span className="stat-label">오늘의 소식</span>
               <span className="stat-value" style={{ color: newCount > 0 ? 'var(--system-red)' : 'var(--primary)' }}>{newCount}</span>
             </div>
@@ -430,7 +433,6 @@ export default function Home() {
               <div
                 className="glass-card"
                 style={{
-                  overflow: "hidden",
                   flex: 1,
                   display: "flex",
                   flexDirection: "column",
@@ -449,155 +451,153 @@ export default function Home() {
                   }}
                 >
                   <div>
+                    {/* Title Group */}
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: '0.2rem' }}>
+                      {/* Subtitle (General Notice) - HIG Hierarchy */}
+                      <span className="notice-type-badge" style={{ alignSelf: 'flex-start', marginBottom: '0.2rem' }}>일반공지</span>
+
+                      {/* Title 2 (Main Title) */}
+                      <h3
+                        style={{
+                          fontSize: "1.35rem", /* Title 2 approx */
+                          fontWeight: 700,
+                          lineHeight: 1.3,
+                          display: "flex",
+                          alignItems: "center",
+                          gap: "0.5rem",
+                          flexWrap: "wrap",
+                        }}
+                      >
+                        {(selectedNotice || latestNotice)!.title}
+                        {isToday((selectedNotice || latestNotice)!.date) && (
+                          <span className="badge-new">NEW</span>
+                        )}
+                      </h3>
+                    </div>
+                  </div>
+
+                  {/* Header Right: Date + Attachments Trigger */}
+                  <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-end", gap: "0.5rem", minWidth: 'fit-content' }}>
                     <div
                       style={{
                         display: "flex",
                         alignItems: "center",
                         gap: "0.5rem",
-                        marginBottom: "0.5rem",
                         fontSize: "0.85rem",
                         color: "var(--secondary)",
+                        fontWeight: 500,
                       }}
                     >
                       <Calendar size={14} />
                       <span>{(selectedNotice || latestNotice)!.date}</span>
-                      {isToday((selectedNotice || latestNotice)!.date) && (
-                        <span className="badge-new">NEW</span>
+                    </div>
+                    {/* Action Buttons (attachments only, calendar moved to bottom) */}
+                    <div
+                      style={{
+                        position: "relative",
+                        display: "flex",
+                        gap: "0.5rem",
+                        alignItems: "center",
+                      }}
+                    >
+                      {/* Attachments button */}
+                      <button
+                        onClick={() => {
+                          const has = !!(selectedNotice || latestNotice)
+                            ?.attachments?.length;
+                          if (!has) return;
+                          setShowAttachmentsMenu((s) => !s);
+                        }}
+                        aria-haspopup="menu"
+                        aria-expanded={showAttachmentsMenu}
+                        aria-controls="attachments-menu"
+                        className={`action-btn ${(selectedNotice || latestNotice)?.attachments?.length ? "active" : "disabled"}`}
+                        title={
+                          (selectedNotice || latestNotice)?.attachments?.length
+                            ? "첨부파일 보기"
+                            : "첨부파일 없음"
+                        }
+                      >
+                        <Paperclip size={18} />
+                      </button>
+
+                      {/* Calendar button REMOVED from top */}
+
+                      {/* Attachments Popup (anchored) */}
+                      {showAttachmentsMenu && (
+                        <div
+                          id="attachments-menu"
+                          role="menu"
+                          ref={attachmentsMenuRef}
+                          className="glass-card attachments-popup"
+                          style={{
+                            position: "absolute",
+                            top: "100%",
+                            right: 0,
+                            marginTop: "0.5rem",
+                            width: "320px",
+                            zIndex: 20,
+                            padding: "0.5rem",
+                            boxShadow: "0 10px 30px rgba(0,0,0,0.12)",
+                          }}
+                        >
+                          {((selectedNotice || latestNotice)?.attachments?.length ||
+                            0) > 0 ? (
+                            <div className="attachment-list">
+                              {(
+                                (selectedNotice || latestNotice)!.attachments || []
+                              ).map((file, idx) => (
+                                <a
+                                  key={idx}
+                                  href={`/api/attachment?url=${encodeURIComponent(file.url)}&name=${encodeURIComponent(file.name)}`}
+                                  role="menuitem"
+                                  tabIndex={0}
+                                  className="attachment-item"
+                                  onClick={() => setShowAttachmentsMenu(false)}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                >
+                                  <div
+                                    style={{
+                                      display: "flex",
+                                      alignItems: "center",
+                                      gap: "0.75rem",
+                                      overflow: "hidden",
+                                    }}
+                                  >
+                                    <FileText size={18} color="var(--secondary)" />
+                                    <span
+                                      style={{
+                                        fontSize: "0.95rem",
+                                        whiteSpace: "nowrap",
+                                        overflow: "hidden",
+                                        textOverflow: "ellipsis",
+                                      }}
+                                    >
+                                      {file.name}
+                                    </span>
+                                  </div>
+                                  <ChevronRight
+                                    size={16}
+                                    color="var(--secondary)"
+                                    opacity={0.5}
+                                  />
+                                </a>
+                              ))}
+                            </div>
+                          ) : (
+                            <div
+                              style={{
+                                padding: "0.75rem",
+                                color: "var(--secondary)",
+                              }}
+                            >
+                              첨부파일이 없습니다.
+                            </div>
+                          )}
+                        </div>
                       )}
                     </div>
-                    <h3
-                      style={{
-                        fontSize: "1.4rem",
-                        fontWeight: 700,
-                        lineHeight: 1.4,
-                        display: "flex",
-                        alignItems: "center",
-                        gap: "0.75rem",
-                      }}
-                    >
-                      {(selectedNotice || latestNotice)!.title}
-                    </h3>
-                  </div>
-
-                  {/* Action Buttons (attachments + calendar) */}
-                  <div
-                    style={{
-                      position: "relative",
-                      display: "flex",
-                      gap: "0.5rem",
-                      alignItems: "center",
-                    }}
-                  >
-                    {/* Attachments button — matches calendar style */}
-                    <button
-                      onClick={() => {
-                        const has = !!(selectedNotice || latestNotice)
-                          ?.attachments?.length;
-                        if (!has) return;
-                        setShowAttachmentsMenu((s) => !s);
-                      }}
-                      aria-haspopup="menu"
-                      aria-expanded={showAttachmentsMenu}
-                      aria-controls="attachments-menu"
-                      className={`action-btn ${(selectedNotice || latestNotice)?.attachments?.length ? "active" : "disabled"}`}
-                      title={
-                        (selectedNotice || latestNotice)?.attachments?.length
-                          ? "첨부파일 보기"
-                          : "첨부파일 없음"
-                      }
-                    >
-                      <Paperclip size={18} />
-                    </button>
-
-                    <button
-                      onClick={() => setShowCalendarMenu(!showCalendarMenu)}
-                      aria-expanded={showCalendarMenu}
-                      aria-controls="calendar-menu"
-                      aria-haspopup="menu"
-                      className={`action-btn ${showCalendarMenu ? "active" : ""}`}
-                      title="캘린더에 추가"
-                    >
-                      <CalendarPlus size={20} />
-                    </button>
-
-                    {showCalendarMenu && (
-                      <div
-                        id="calendar-menu"
-                        role="menu"
-                        className="glass-card"
-                        style={{
-                          position: "absolute",
-                          top: "100%",
-                          right: 0,
-                          marginTop: "0.5rem",
-                          width: "180px",
-                          zIndex: 10,
-                          padding: "0.5rem",
-                          boxShadow: "0 8px 24px rgba(0,0,0,0.12)",
-                        }}
-                      >
-                        <button
-                          onClick={handleGoogleCalendar}
-                          role="menuitem"
-                          tabIndex={0}
-                          style={{
-                            width: "100%",
-                            textAlign: "left",
-                            padding: "0.75rem",
-                            background: "transparent",
-                            border: "none",
-                            borderRadius: "8px",
-                            cursor: "pointer",
-                            fontSize: "0.85rem",
-                            fontWeight: 600,
-                            display: "flex",
-                            alignItems: "center",
-                            gap: "0.5rem",
-                          }}
-                          className="hover-lift"
-                        >
-                          <span
-                            style={{
-                              width: "8px",
-                              height: "8px",
-                              borderRadius: "50%",
-                              background: "#4285F4",
-                            }}
-                          ></span>
-                          Google 캘린더
-                        </button>
-                        <button
-                          onClick={handleAppleCalendar}
-                          role="menuitem"
-                          tabIndex={0}
-                          style={{
-                            width: "100%",
-                            textAlign: "left",
-                            padding: "0.75rem",
-                            background: "transparent",
-                            border: "none",
-                            borderRadius: "8px",
-                            cursor: "pointer",
-                            fontSize: "0.85rem",
-                            fontWeight: 600,
-                            display: "flex",
-                            alignItems: "center",
-                            gap: "0.5rem",
-                          }}
-                          className="hover-lift"
-                        >
-                          <span
-                            style={{
-                              width: "8px",
-                              height: "8px",
-                              borderRadius: "50%",
-                              background: "#000",
-                            }}
-                          ></span>
-                          Apple 캘린더 (.ics)
-                        </button>
-                      </div>
-                    )}
                   </div>
 
                   {/* Attachments Popup (anchored to header right) */}
@@ -774,18 +774,115 @@ export default function Home() {
                   style={{
                     padding: "1.25rem",
                     borderTop: "1px solid var(--card-border)",
+                    display: "flex",
+                    gap: "1rem",
+                    alignItems: "center",
                   }}
                 >
+                  <div style={{ position: 'relative', flex: 1 }}>
+                    <button
+                      onClick={() => setShowCalendarMenu(!showCalendarMenu)}
+                      style={{
+                        width: "100%",
+                        height: "56px",
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "center",
+                        gap: "0.5rem",
+                        padding: "0 1rem",
+                        borderRadius: "12px",
+                        background: "var(--secondary)",
+                        color: "white",
+                        fontWeight: 700,
+                        fontSize: "1rem",
+                        border: "none",
+                        cursor: "pointer",
+                        opacity: 0.9,
+                      }}
+                    >
+                      <CalendarPlus size={18} />
+                      일정 추가하기
+                    </button>
+
+                    {/* Calendar Menu (Bottom Positioned) */}
+                    {showCalendarMenu && (
+                      <div
+                        id="calendar-menu-bottom"
+                        role="menu"
+                        className="glass-card"
+                        style={{
+                          position: "absolute",
+                          bottom: "100%",
+                          left: 0,
+                          marginBottom: "0.5rem",
+                          width: "200px",
+                          zIndex: 100,
+                          padding: "0.5rem",
+                          boxShadow: "0 8px 24px rgba(0,0,0,0.12)",
+                        }}
+                      >
+                        <button
+                          onClick={handleGoogleCalendar}
+                          role="menuitem"
+                          tabIndex={0}
+                          style={{
+                            width: "100%",
+                            textAlign: "left",
+                            padding: "0.75rem",
+                            background: "transparent",
+                            border: "none",
+                            borderRadius: "8px",
+                            cursor: "pointer",
+                            fontSize: "0.85rem",
+                            fontWeight: 600,
+                            display: "flex",
+                            alignItems: "center",
+                            gap: "0.5rem",
+                          }}
+                          className="hover-lift"
+                        >
+                          <span style={{ width: "8px", height: "8px", borderRadius: "50%", background: "#4285F4", }} ></span>
+                          Google 캘린더
+                        </button>
+                        <button
+                          onClick={handleAppleCalendar}
+                          role="menuitem"
+                          tabIndex={0}
+                          style={{
+                            width: "100%",
+                            textAlign: "left",
+                            padding: "0.75rem",
+                            background: "transparent",
+                            border: "none",
+                            borderRadius: "8px",
+                            cursor: "pointer",
+                            fontSize: "0.85rem",
+                            fontWeight: 600,
+                            display: "flex",
+                            alignItems: "center",
+                            gap: "0.5rem",
+                          }}
+                          className="hover-lift"
+                        >
+                          <span style={{ width: "8px", height: "8px", borderRadius: "50%", background: "#000", }} ></span>
+                          Apple 캘린더 (.ics)
+                        </button>
+                      </div>
+                    )}
+                  </div>
+
                   <a
                     href={(selectedNotice || latestNotice)!.link}
                     target="_blank"
                     rel="noopener noreferrer"
                     style={{
+                      flex: 1,
+                      height: "56px",
                       display: "flex",
                       alignItems: "center",
                       justifyContent: "center",
                       gap: "0.5rem",
-                      padding: "1rem",
+                      padding: "0 1rem",
                       borderRadius: "12px",
                       background: "var(--primary)",
                       color: "white",
@@ -794,7 +891,7 @@ export default function Home() {
                       textDecoration: "none",
                     }}
                   >
-                    웹사이트에서 전체 내용 보기
+                    홈페이지에서 보기
                     <ExternalLink size={16} />
                   </a>
                 </div>
@@ -1001,7 +1098,7 @@ export default function Home() {
             </div>
           )}
         </aside>
-      </div>
+      </div >
 
       <button
         className={`refresh-btn ${refreshing ? "spinning" : ""}`}
@@ -1023,6 +1120,6 @@ export default function Home() {
           }
         }
       `}</style>
-    </main>
+    </main >
   );
 }

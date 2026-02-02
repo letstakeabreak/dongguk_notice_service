@@ -22,41 +22,71 @@ export class NoticeScraper {
 
     /**
      * Fetches the list of notices from the general notice board.
+     * @param maxCount The approximate number of notices to fetch (default: 20)
      */
-    public async fetchGeneralNotices(): Promise<Notice[]> {
-        const url = `${NoticeScraper.BASE_URL}/article/GENERALNOTICES/list`;
-        const data = await this.getPageData(url);
-        const $ = cheerio.load(data);
-
-        if ($('title').text().includes('에러 페이지')) {
-            throw new Error('Received university error page');
-        }
-
+    public async fetchGeneralNotices(maxCount: number = 20): Promise<Notice[]> {
         const notices: Notice[] = [];
         const seenIds = new Set<string>();
+        let pageIndex = 1;
 
-        $('.board_list ul li').each((_, element) => {
-            const $el = $(element);
-            const titleEl = $el.find('p.tit');
-            titleEl.find('span.mobile').remove();
+        while (notices.length < maxCount) {
+            // Check if we have enough
+            if (notices.length >= maxCount) break;
 
-            const title = titleEl.text().trim();
-            const date = $el.find('.info span').first().text().trim();
-            const onclick = $el.find('a').attr('onclick') || '';
-            const idMatch = onclick.match(/goDetail\('?(\d+)'?\)/);
-            const id = idMatch ? idMatch[1] : '';
+            const url = `${NoticeScraper.BASE_URL}/article/GENERALNOTICES/list?pageIndex=${pageIndex}`;
 
-            if (id && title && !seenIds.has(id)) {
-                seenIds.add(id);
-                notices.push({
-                    id,
-                    title,
-                    date,
-                    link: `${NoticeScraper.BASE_URL}/article/GENERALNOTICES/detail/${id}`,
-                    category: 'GENERALNOTICES'
+            try {
+                const data = await this.getPageData(url);
+                const $ = cheerio.load(data);
+
+                if ($('title').text().includes('에러 페이지')) {
+                    console.warn(`Encountered error page at index ${pageIndex}, stopping.`);
+                    break;
+                }
+
+                const currentBatchSize = notices.length;
+
+                $('.board_list ul li').each((_, element) => {
+                    if (notices.length >= maxCount) return false; // break cheerio loop
+
+                    const $el = $(element);
+                    const titleEl = $el.find('p.tit');
+                    titleEl.find('span.mobile').remove();
+
+                    const title = titleEl.text().trim();
+                    const date = $el.find('.info span').first().text().trim();
+                    const onclick = $el.find('a').attr('onclick') || '';
+                    const idMatch = onclick.match(/goDetail\('?(\d+)'?\)/);
+                    const id = idMatch ? idMatch[1] : '';
+
+                    if (id && title && !seenIds.has(id)) {
+                        seenIds.add(id);
+                        notices.push({
+                            id,
+                            title,
+                            date,
+                            link: `${NoticeScraper.BASE_URL}/article/GENERALNOTICES/detail/${id}`,
+                            category: 'GENERALNOTICES'
+                        });
+                    }
                 });
+
+                // If no new notices were added in this page, we might have reached the end or empty page
+                if (notices.length === currentBatchSize) {
+                    console.info(`No new notices found on page ${pageIndex}, stopping.`);
+                    break;
+                }
+
+                pageIndex++;
+
+                // Safety break to prevent infinite loops if something goes wrong
+                if (pageIndex > 20) break;
+
+            } catch (e) {
+                console.error(`Failed to fetch page ${pageIndex}`, e);
+                break;
             }
-        });
+        }
 
         return notices;
     }

@@ -7,15 +7,20 @@ export async function GET() {
   const scraper = new NoticeScraper();
 
   try {
-    const notices = await scraper.fetchGeneralNotices();
+    // Fetch up to 120 notices (approx 6 pages)
+    const notices = await scraper.fetchGeneralNotices(120);
 
     // Fetch attachments for each notice so the feed can show attachment indicators.
     // Limit concurrency to avoid spamming the origin server.
     const CONCURRENCY = 5;
     const results: typeof notices = [];
 
-    for (let i = 0; i < notices.length; i += CONCURRENCY) {
-      const slice = notices.slice(i, i + CONCURRENCY);
+    // Only fetch details for the first 20 items to keep specific performance high
+    const DETAIL_LIMIT = 20;
+    const noticesToEnrich = notices.slice(0, DETAIL_LIMIT);
+
+    for (let i = 0; i < noticesToEnrich.length; i += CONCURRENCY) {
+      const slice = noticesToEnrich.slice(i, i + CONCURRENCY);
       const details = await Promise.all(slice.map(async (n) => {
         try {
           const { attachments } = await scraper.fetchNoticeDetail(n as any);
@@ -25,6 +30,11 @@ export async function GET() {
         }
       }));
       results.push(...details);
+    }
+
+    // Append the rest of the notices without details
+    if (notices.length > DETAIL_LIMIT) {
+      results.push(...notices.slice(DETAIL_LIMIT));
     }
 
     let latestNoticeWithContent = null;
