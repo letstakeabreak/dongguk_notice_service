@@ -1,4 +1,5 @@
 import webpush from 'web-push';
+import { validPushSubscription } from './RequestSecurity';
 
 export interface PushSubscription {
     endpoint: string;
@@ -33,11 +34,13 @@ export class PushService {
     }
 
     public addSubscription(subscription: PushSubscription): void {
+        if (!validPushSubscription(subscription)) throw new Error('Invalid push subscription');
         // Check if subscription already exists
         const exists = this.subscriptions.some(
             (sub) => sub.endpoint === subscription.endpoint
         );
         if (!exists) {
+            if (this.subscriptions.length >= 1000) throw new Error('Subscription capacity reached');
             this.subscriptions.push(subscription);
         }
     }
@@ -56,10 +59,12 @@ export class PushService {
         subscription: PushSubscription,
         payload: { title: string; body: string; url?: string }
     ): Promise<void> {
+        if (!validPushSubscription(subscription)) return;
         try {
             await webpush.sendNotification(
                 subscription as any,
-                JSON.stringify(payload)
+                JSON.stringify(payload),
+                { timeout: 10_000 }
             );
         } catch (error) {
             console.error('Error sending notification:', error);

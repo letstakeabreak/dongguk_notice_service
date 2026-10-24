@@ -1,11 +1,15 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { PushService } from '@/lib/PushService';
 import { NoticeScraper } from '@/lib/NoticeScraper';
+import { validCronAuthorization } from '@/lib/RequestSecurity';
 
 // Store the last known notice ID to detect new notices
 let lastNoticeId: string | null = null;
 
 export async function GET(request: NextRequest) {
+    if (!validCronAuthorization(request.headers.get('authorization'), process.env.CRON_SECRET)) {
+        return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+    }
     try {
         const scraper = new NoticeScraper();
         const notices = await scraper.fetchGeneralNotices();

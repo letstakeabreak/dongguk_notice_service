@@ -11,7 +11,7 @@ export async function GET(_req: Request, context: any) {
   }
 
   const id = params?.id;
-  if (!id) {
+  if (typeof id !== 'string' || !/^\d{1,20}$/.test(id)) {
     return NextResponse.json({ success: false, error: 'Missing id parameter' }, { status: 400 });
   }
 
@@ -32,6 +32,6 @@ export async function GET(_req: Request, context: any) {
     return NextResponse.json({ success: true, data: { id, content, attachments } });
   } catch (error: any) {
     console.error('Detail fetch error:', error);
-    return NextResponse.json({ success: false, error: error.message }, { status: 500 });
+    return NextResponse.json({ success: false, error: 'Failed to fetch notice' }, { status: 502 });
   }
 }
