@@ -1,0 +1,79 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import {
+    universityDownloadUrl, fetchUniversityAttachment, MAX_ATTACHMENT_BYTES,
+    validPushEndpoint, validPushSubscription, validCronAuthorization, boundedJson, safeDownloadName,
+} from '../src/lib/RequestSecurity.ts';
+import { sanitizeNoticeHtml } from '../src/lib/NoticeHtml.ts';
+
+const universityUrl = 'https://www.dongguk.edu/cmmn/fileDown.do?filename=notice.pdf';
+
+test('attachment URLs require the exact university origin and download path', () => {
+    assert.equal(universityDownloadUrl(universityUrl).hostname, 'www.dongguk.edu');
+    for (const value of [
+        'https://www.dongguk.edu.evil.test/cmmn/fileDown.do',
+        'https://www.dongguk.edu@127.0.0.1/cmmn/fileDown.do',
+        'https://www.dongguk.edu:444/cmmn/fileDown.do',
+        'http://www.dongguk.edu/cmmn/fileDown.do',
+        'https://www.dongguk.edu/other?next=fileDown.do',
+    ]) assert.throws(() => universityDownloadUrl(value));
+});
+
+test('attachment fetch rejects external redirects without contacting their target', async () => {
+    const requested = [];
+    await assert.rejects(fetchUniversityAttachment(universityUrl, async (url, options) => {
+        requested.push(url.href);
+        assert.equal(options.redirect, 'manual');
+        assert.ok(options.signal instanceof AbortSignal);
+        return new Response(null, { status: 302, headers: { location: 'http://169.254.169.254/latest/meta-data/' } });
+    }));
+    assert.deepEqual(requested, [universityUrl]);
+});
+
+test('attachment fetch follows only validated redirects and bounds responses', async () => {
+    let count = 0;
+    const response = await fetchUniversityAttachment(universityUrl, async () => {
+        if (count++ === 0) return new Response(null, { status: 302, headers: { location: '/cmmn/fileDown.do?filename=next.pdf' } });
+        return new Response('file');
+    });
+    assert.equal(await response.text(), 'file');
+    assert.equal(count, 2);
+    await assert.rejects(fetchUniversityAttachment(universityUrl, async () => new Response('x', {
+        headers: { 'content-length': String(MAX_ATTACHMENT_BYTES + 1) },
+    })));
+    const oversized = await fetchUniversityAttachment(universityUrl, async () => new Response(new Uint8Array(MAX_ATTACHMENT_BYTES + 1)));
+    await assert.rejects(oversized.arrayBuffer());
+});
+
+test('third-party notice HTML retains formatting and removes executable markup', () => {
+    const html = sanitizeNoticeHtml('<p>공지 <strong>중요</strong></p><script>alert(1)</script><img src="https://www.dongguk.edu/a.png" onerror="alert(2)"><a href="javascript:alert(3)">bad</a><iframe src="https://evil.test"></iframe>');
+    assert.match(html, /<strong>중요<\/strong>/);
+    assert.match(html, /https:\/\/www.dongguk.edu\/a.png/);
+    assert.doesNotMatch(html, /script|onerror|javascript:|iframe/);
+    assert.match(sanitizeNoticeHtml('<a href="https://example.com">link</a>'), /rel="noopener noreferrer"/);
+});
+
+test('push subscription cannot target a private or attacker-controlled server', () => {
+    for (const endpoint of ['http://localhost/a', 'https://127.0.0.1/a', 'https://169.254.169.254/a', 'https://fcm.googleapis.com.evil.test/a']) {
+        assert.equal(validPushEndpoint(endpoint), false);
+    }
+    const sub = {
+        endpoint: 'https://fcm.googleapis.com/fcm/send/example',
+        keys: { p256dh: Buffer.concat([Buffer.from([4]), Buffer.alloc(64)]).toString('base64url'), auth: Buffer.alloc(16).toString('base64url') },
+    };
+    assert.equal(validPushSubscription(sub), true);
+    assert.equal(validPushSubscription({ ...sub, keys: { p256dh: 'bad', auth: 'bad' } }), false);
+});
+
+test('cron fails closed without a configured secret and requires the exact bearer token', () => {
+    assert.equal(validCronAuthorization(null, undefined), false);
+    assert.equal(validCronAuthorization('Bearer guessed', '0123456789abcdef'), false);
+    assert.equal(validCronAuthorization('Bearer 0123456789abcdef', '0123456789abcdef'), true);
+});
+
+test('subscription bodies are bounded even without Content-Length', async () => {
+    const headers = { 'content-type': 'application/json' };
+    assert.deepEqual(await boundedJson(new Request('https://example.test', { method: 'POST', headers, body: '{"ok":true}' })), { ok: true });
+    await assert.rejects(boundedJson(new Request('https://example.test', { method: 'POST', headers, body: JSON.stringify({ value: 'x'.repeat(9000) }) })));
+    assert.equal(safeDownloadName('a\r\n"/\\b.pdf'), 'a_____b.pdf');
+});

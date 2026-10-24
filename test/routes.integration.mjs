@@ -1,0 +1,58 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { spawn } from 'node:child_process';
+import { createServer } from 'node:net';
+
+test('built API routes reject unauthorized, SSRF and oversized requests before side effects', async (t) => {
+    const probe = createServer();
+    await new Promise(resolve => probe.listen(0, '127.0.0.1', resolve));
+    const { port } = probe.address();
+    await new Promise(resolve => probe.close(resolve));
+    const app = spawn(process.execPath, ['node_modules/next/dist/bin/next', 'start', '-p', String(port)], {
+        cwd: new URL('..', import.meta.url),
+        env: { ...process.env, CRON_SECRET: 'local-test-secret-0123456789', NEXT_TELEMETRY_DISABLED: '1' },
+        stdio: 'ignore',
+    });
+    const base = `http://127.0.0.1:${port}`;
+    try {
+        let ready = false;
+        for (let attempt = 0; attempt < 100; attempt++) {
+            try {
+                const response = await fetch(`${base}/api/notify`);
+                if (response.status === 401) { ready = true; break; }
+            } catch { /* wait for startup */ }
+            if (app.exitCode !== null) throw new Error(`Next.js exited ${app.exitCode}`);
+            await new Promise(resolve => setTimeout(resolve, 100));
+        }
+        assert.ok(ready, 'production server started');
+        await t.test('cron rejects absent and incorrect credentials', async () => {
+            for (const headers of [{}, { authorization: 'Bearer invalid' }]) {
+                assert.equal((await fetch(`${base}/api/notify`, { headers })).status, 401);
+            }
+        });
+        await t.test('attachment proxy rejects hostname, userinfo and path bypasses', async () => {
+            for (const url of [
+                'https://www.dongguk.edu.attacker.test/cmmn/fileDown.do',
+                'https://www.dongguk.edu@127.0.0.1/cmmn/fileDown.do',
+                'https://www.dongguk.edu/other?url=fileDown.do',
+            ]) {
+                assert.equal((await fetch(`${base}/api/attachment?url=${encodeURIComponent(url)}`)).status, 400);
+            }
+        });
+        await t.test('subscription API rejects private endpoints and large request bodies', async () => {
+            for (const body of [JSON.stringify({ endpoint: 'http://127.0.0.1/private' }), JSON.stringify({ value: 'x'.repeat(9000) })]) {
+                assert.equal((await fetch(`${base}/api/subscribe`, {
+                    method: 'POST', headers: { 'content-type': 'application/json' }, body,
+                })).status, 400);
+            }
+            assert.equal((await fetch(`${base}/api/subscribe`, {
+                method: 'DELETE', headers: { 'content-type': 'application/json' }, body: '{"endpoint":"https://attacker.test/"}',
+            })).status, 400);
+        });
+        await t.test('notice detail API rejects non-numeric identifiers', async () => {
+            assert.equal((await fetch(`${base}/api/scrape/not-a-notice-id`)).status, 400);
+        });
+    } finally {
+        app.kill('SIGTERM');
+    }
+});

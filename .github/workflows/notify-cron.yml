@@ -11,6 +11,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Call Notification API
+        env:
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
         run: |
-          curl -X GET https://dongguk-notice-service.vercel.app/api/notify \
-          -H "Authorization: Bearer ${{ secrets.CRON_SECRET }}"
+          test -n "$CRON_SECRET"
+          curl --fail --show-error --silent --max-time 60 https://dongguk-notice-service.vercel.app/api/notify \
+          -H "Authorization: Bearer $CRON_SECRET"

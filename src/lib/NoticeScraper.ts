@@ -1,5 +1,6 @@
 import axios from 'axios';
 import * as cheerio from 'cheerio';
+import { sanitizeNoticeHtml } from './NoticeHtml';
 
 export interface Attachment {
     name: string;
@@ -261,7 +262,7 @@ export class NoticeScraper {
             }
 
             return {
-                content: finalHtml,
+                content: sanitizeNoticeHtml(finalHtml),
                 attachments
             };
         } catch (error) {
@@ -277,7 +278,15 @@ export class NoticeScraper {
      * Utility to fetch HTML with proper headers.
      */
     private async getPageData(url: string): Promise<string> {
+        const target = new URL(url);
+        if (target.origin !== NoticeScraper.BASE_URL || target.username || target.password) {
+            throw new Error('Invalid notice URL');
+        }
         const { data } = await axios.get(url, {
+            timeout: 10_000,
+            maxRedirects: 0,
+            maxContentLength: 2 * 1024 * 1024,
+            responseType: 'text',
             headers: {
                 'User-Agent': NoticeScraper.USER_AGENT,
                 'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8',

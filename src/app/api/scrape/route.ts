@@ -62,7 +62,7 @@ export async function GET() {
     console.error('Request processing error:', error);
     return NextResponse.json({
       success: false,
-      error: error.message
+      error: 'Failed to fetch notices'
     }, { status: 500 });
   }
 }

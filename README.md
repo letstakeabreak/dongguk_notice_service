@@ -24,4 +24,19 @@
 
 Powered by **Vercel** with Cron Jobs (Every 5 minutes).
 
+`/api/notify` requires an exact `Authorization: Bearer <CRON_SECRET>` header.
+Configure the same random secret (at least 16 characters) in each Vercel project
+and in the existing GitHub Actions `CRON_SECRET` secret. Missing secrets fail
+closed with HTTP 401. Do not place the secret in browser code.
+
+Attachments are limited to the university's HTTPS `/cmmn/fileDown.do` endpoint,
+including redirects, and 25 MiB per response. Push subscriptions accept only
+the FCM, Mozilla Push and Apple Web Push service hosts; additional providers
+require an explicit reviewed host entry. The current subscription store is
+in memory and limited to 1,000 entries per process; it is not durable storage
+or a distributed rate limiter.
+
+Run `npm test` for the SSRF, HTML sanitization, push, cron authorization and
+request size regression checks.
+
 © 2026 Dongguk Notice Service
