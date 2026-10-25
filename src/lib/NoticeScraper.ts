@@ -30,62 +30,68 @@ export class NoticeScraper {
         const notices: Notice[] = [];
         const seenIds = new Set<string>();
         let pageIndex = 1;
+        let lastPageSize = maxCount;
 
-        while (notices.length < maxCount) {
-            // Check if we have enough
-            if (notices.length >= maxCount) break;
+        while (notices.length < maxCount && pageIndex <= 20) {
+            // Read the first page alone, then prefetch at most three pages.
+            // Consume them in board order so pinned duplicates and early endings stay stable.
+            const batchSize = Math.min(3, Math.ceil((maxCount - notices.length) / lastPageSize), 21 - pageIndex);
+            const pageIndexes = Array.from({ length: batchSize }, (_, offset) => pageIndex + offset);
+            const pages = await Promise.allSettled(pageIndexes.map(index =>
+                this.getPageData(`${NoticeScraper.BASE_URL}/article/GENERALNOTICES/list?pageIndex=${index}`)
+            ));
 
-            const url = `${NoticeScraper.BASE_URL}/article/GENERALNOTICES/list?pageIndex=${pageIndex}`;
+            for (const page of pages) {
+                try {
+                    if (page.status === 'rejected') throw page.reason;
+                    const data = page.value;
+                    const $ = cheerio.load(data);
 
-            try {
-                const data = await this.getPageData(url);
-                const $ = cheerio.load(data);
-
-                if ($('title').text().includes('에러 페이지')) {
-                    throw new Error(`University returned an error page at index ${pageIndex}`);
-                }
-
-                if (!$('.board_list').length) throw new Error('Notice board markup missing');
-                const currentBatchSize = notices.length;
-
-                $('.board_list ul li').each((_, element) => {
-                    if (notices.length >= maxCount) return false; // break cheerio loop
-
-                    const $el = $(element);
-                    const titleEl = $el.find('p.tit');
-                    titleEl.find('span.mobile').remove();
-
-                    const title = titleEl.text().trim();
-                    const date = $el.find('.info span').first().text().trim();
-                    const onclick = $el.find('a').attr('onclick') || '';
-                    const idMatch = onclick.match(/goDetail\('?(\d+)'?\)/);
-                    const id = idMatch ? idMatch[1] : '';
-
-                    if (id && title && !seenIds.has(id)) {
-                        seenIds.add(id);
-                        notices.push({
-                            id,
-                            title,
-                            date,
-                            link: `${NoticeScraper.BASE_URL}/article/GENERALNOTICES/detail/${id}`,
-                            category: 'GENERALNOTICES'
-                        });
+                    if ($('title').text().includes('에러 페이지')) {
+                        throw new Error(`University returned an error page at index ${pageIndex}`);
                     }
-                });
 
-                // If no new notices were added in this page, we might have reached the end or empty page
-                if (notices.length === currentBatchSize) {
-                    console.info(`No new notices found on page ${pageIndex}, stopping.`);
-                    break;
+                    if (!$('.board_list').length) throw new Error('Notice board markup missing');
+                    const currentBatchSize = notices.length;
+
+                    $('.board_list ul li').each((_, element) => {
+                        if (notices.length >= maxCount) return false; // break cheerio loop
+
+                        const $el = $(element);
+                        const titleEl = $el.find('p.tit');
+                        titleEl.find('span.mobile').remove();
+
+                        const title = titleEl.text().trim();
+                        const date = $el.find('.info span').first().text().trim();
+                        const onclick = $el.find('a').attr('onclick') || '';
+                        const idMatch = onclick.match(/goDetail\('?(\d+)'?\)/);
+                        const id = idMatch ? idMatch[1] : '';
+
+                        if (id && title && !seenIds.has(id)) {
+                            seenIds.add(id);
+                            notices.push({
+                                id,
+                                title,
+                                date,
+                                link: `${NoticeScraper.BASE_URL}/article/GENERALNOTICES/detail/${id}`,
+                                category: 'GENERALNOTICES'
+                            });
+                        }
+                    });
+
+                    // If no new notices were added in this page, we might have reached the end or empty page
+                    if (notices.length === currentBatchSize) {
+                        console.info(`No new notices found on page ${pageIndex}, stopping.`);
+                        return notices;
+                    }
+
+                    lastPageSize = notices.length - currentBatchSize;
+                    pageIndex++;
+                    if (notices.length >= maxCount) return notices;
+
+                } catch (e) {
+                    throw new Error(`Failed to fetch notice page ${pageIndex}`, { cause: e });
                 }
-
-                pageIndex++;
-
-                // Safety break to prevent infinite loops if something goes wrong
-                if (pageIndex > 20) break;
-
-            } catch (e) {
-                throw new Error(`Failed to fetch notice page ${pageIndex}`, { cause: e });
             }
         }
 

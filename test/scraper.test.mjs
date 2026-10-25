@@ -12,11 +12,11 @@ const require = createRequire(import.meta.url);
 function loadSource(file, dependencies) {
     const source = readFileSync(new URL(`../${file}`, import.meta.url), 'utf8');
     const js = ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022, esModuleInterop: true } }).outputText;
-    const module = { exports: {} };
-    vm.runInNewContext(js, { module, exports: module.exports, URL, console: { error() {}, warn() {}, info() {} }, require(name) {
+    const compiled = { exports: {} };
+    vm.runInNewContext(js, { module: compiled, exports: compiled.exports, URL, console: { error() {}, warn() {}, info() {} }, require(name) {
         return Object.hasOwn(dependencies, name) ? dependencies[name] : require(name);
     } }, { filename: file });
-    return module.exports;
+    return compiled.exports;
 }
 const next = { NextResponse: { json: (body, options) => Response.json(body, options) } };
 function scraperWith(get) {
@@ -45,8 +45,10 @@ test('upstream failure produces failing list and detail responses instead of suc
     const listResponse = await list.GET();
     const detailResponse = await detail.GET(new Request(notice.link), { params: Promise.resolve({ id: notice.id }) });
     assert.equal(listResponse.status, 502);
+    assert.equal(listResponse.headers.get('cache-control'), 'no-store');
     assert.equal((await listResponse.json()).success, false);
     assert.equal(detailResponse.status, 502);
+    assert.equal(detailResponse.headers.get('cache-control'), 'no-store');
     assert.equal((await detailResponse.json()).success, false);
 });
 
@@ -58,14 +60,64 @@ test('missing board or detail markup fails while an actual empty board remains a
     assert.equal((await new empty.NoticeScraper().fetchGeneralNotices()).length, 0);
 });
 
-test('list enrichment fetches the latest detail once and retains its content', async () => {
+test('list responds with summaries without waiting for any notice detail and allows short shared caching', async () => {
     let requests = 0;
     class NoticeScraper {
-        async fetchGeneralNotices() { return [notice]; }
-        async fetchNoticeDetail() { requests++; return { content: '<p>공지 본문</p>', attachments: [] }; }
+        async fetchGeneralNotices(limit) { assert.equal(limit, 120); return [notice]; }
+        async fetchNoticeDetail() { requests++; throw new Error('List must not request detail'); }
     }
     const route = loadSource('src/app/api/scrape/route.ts', { 'next/server': next, '@/lib/NoticeScraper': { NoticeScraper } });
     const response = await route.GET();
-    assert.equal(requests, 1);
-    assert.equal((await response.json()).latestNotice.content, '<p>공지 본문</p>');
+    const payload = await response.json();
+    assert.equal(requests, 0);
+    assert.equal(payload.latestNotice, null);
+    assert.equal(payload.count, 1);
+    assert.deepEqual(payload.data, [notice]);
+    assert.equal(response.headers.get('cache-control'), 'public, max-age=0, s-maxage=60, stale-while-revalidate=300');
+});
+
+test('selected notice detail retains content and attachments with a five-minute shared cache', async () => {
+    class NoticeScraper {
+        async fetchNoticeDetail() { return { content: '<p>공지 본문</p>', attachments: [{ name: '안내.pdf', url: 'https://www.dongguk.edu/cmmn/fileDown.do?file=fixture' }] }; }
+    }
+    const route = loadSource('src/app/api/scrape/[id]/route.ts', { 'next/server': next, '@/lib/NoticeScraper': { NoticeScraper } });
+    const response = await route.GET(new Request(notice.link), { params: Promise.resolve({ id: notice.id }) });
+    const payload = await response.json();
+    assert.equal(payload.data.content, '<p>공지 본문</p>');
+    assert.equal(payload.data.attachments[0].name, '안내.pdf');
+    assert.equal(response.headers.get('cache-control'), 'public, max-age=0, s-maxage=300');
+});
+
+const board = (ids) => `<div class="board_list"><ul>${ids.map(id => `<li><a onclick="goDetail('${id}')"><p class="tit">공지 ${id}</p><div class="info"><span>2026.10.25.</span></div></a></li>`).join('')}</ul></div>`;
+
+test('parallel list pages preserve board order, pinned deduplication and the requested limit', async () => {
+    const fixtures = [[99, 12, 11], [99, 10, 9], [99, 8, 7], [99, 6, 5], [99, 4, 3], [99, 2, 1]];
+    let active = 0;
+    let maximum = 0;
+    const { NoticeScraper } = scraperWith(async (url) => {
+        const page = Number(new URL(url).searchParams.get('pageIndex'));
+        active++;
+        maximum = Math.max(maximum, active);
+        await new Promise(resolve => setTimeout(resolve, (7 - page) * 2));
+        active--;
+        return { data: board(fixtures[page - 1] ?? []) };
+    });
+    const notices = await new NoticeScraper().fetchGeneralNotices(12);
+    assert.deepEqual(Array.from(notices, item => item.id), ['99', '12', '11', '10', '9', '8', '7', '6', '5', '4', '3', '2']);
+    assert.equal(maximum, 3);
+});
+
+test('prefetched pages after a completed list do not turn a valid result into an upstream failure', async () => {
+    const { NoticeScraper } = scraperWith(async (url) => {
+        const page = Number(new URL(url).searchParams.get('pageIndex'));
+        if (page > 2) throw new Error('Unused prefetched page unavailable');
+        return { data: board(page === 1 ? [99, 10, 9] : [8, 7, 6, 5, 4, 3, 2]) };
+    });
+    assert.equal((await new NoticeScraper().fetchGeneralNotices(10)).length, 10);
+    const broken = scraperWith(async (url) => {
+        const page = Number(new URL(url).searchParams.get('pageIndex'));
+        if (page === 2) throw new Error('Required page unavailable');
+        return { data: board([99, 10, 9]) };
+    });
+    await assert.rejects(new broken.NoticeScraper().fetchGeneralNotices(10), /Failed to fetch notice page 2/);
 });

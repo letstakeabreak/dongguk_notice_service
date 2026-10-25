@@ -1,3 +1,5 @@
 docs/
 test/
 .env*
+design/
+rust-api/

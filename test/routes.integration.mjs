@@ -50,7 +50,9 @@ test('built API routes reject unauthorized, SSRF and oversized requests before s
             })).status, 400);
         });
         await t.test('notice detail API rejects non-numeric identifiers', async () => {
-            assert.equal((await fetch(`${base}/api/scrape/not-a-notice-id`)).status, 400);
+            const response = await fetch(`${base}/api/scrape/not-a-notice-id`);
+            assert.equal(response.status, 400);
+            assert.equal(response.headers.get('cache-control'), 'no-store');
         });
         await t.test('unconfigured push reports unavailable instead of accepting subscriptions', async () => {
             const response = await fetch(`${base}/api/subscribe`, {
