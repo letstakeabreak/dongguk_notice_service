@@ -19,6 +19,17 @@ test('attachment URLs require the exact university origin and download path', ()
     ]) assert.throws(() => universityDownloadUrl(value));
 });
 
+test('bid attachments accept only the verified host, download path and bid file directory', async () => {
+    const bid = 'https://gm.dongguk.edu/cmmn/fileDown.do?filename=spec.pdf&filepath=/gm/files/article/bid/216037/&filerealname=spec.pdf';
+    assert.equal(universityDownloadUrl(bid).origin, 'https://gm.dongguk.edu');
+    for (const value of [bid.replace('gm.dongguk.edu', 'gm.dongguk.edu.attacker.test'), bid.replace('/article/bid/', '/article/other/'), bid.replace('/cmmn/fileDown.do', '/other'), 'https://gm.dongguk.edu/cmmn/fileDown.do?filename=x']) assert.throws(() => universityDownloadUrl(value));
+    const response = await fetchUniversityAttachment(bid, async (url, options) => {
+        assert.equal(options.headers.Referer, 'https://gm.dongguk.edu');
+        return new Response(new Uint8Array([0x50, 0x4b, 0x03, 0x04]));
+    });
+    assert.equal((await response.arrayBuffer()).byteLength, 4);
+});
+
 test('attachment fetch rejects external redirects without contacting their target', async () => {
     const requested = [];
     await assert.rejects(fetchUniversityAttachment(universityUrl, async (url, options) => {

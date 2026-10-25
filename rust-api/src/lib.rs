@@ -2,7 +2,7 @@ use std::{collections::HashSet, sync::OnceLock, time::Duration};
 
 use axum::{
     Json, Router,
-    extract::State,
+    extract::{RawQuery, State},
     http::{HeaderMap, StatusCode, header},
     response::{IntoResponse, Response},
     routing::get,
@@ -19,8 +19,89 @@ const MAX_PAGES: usize = 20;
 const CONCURRENCY: usize = 3;
 const TIMEOUT: Duration = Duration::from_secs(10);
 const ORIGIN: &str = "https://www.dongguk.edu";
-const LIST_PATH: &str = "/article/GENERALNOTICES/list";
 const USER_AGENT: &str = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36";
+
+#[derive(Debug, Serialize)]
+pub struct NoticeCategory {
+    pub key: &'static str,
+    pub board: &'static str,
+    pub origin: &'static str,
+}
+
+// Kept in parity with src/lib/notice-categories.ts by the catalog regression test.
+pub const NOTICE_CATEGORIES: [NoticeCategory; 10] = [
+    NoticeCategory {
+        key: "general",
+        board: "GENERALNOTICES",
+        origin: ORIGIN,
+    },
+    NoticeCategory {
+        key: "academic",
+        board: "HAKSANOTICE",
+        origin: ORIGIN,
+    },
+    NoticeCategory {
+        key: "admissions",
+        board: "IPSINOTICE",
+        origin: ORIGIN,
+    },
+    NoticeCategory {
+        key: "scholarship",
+        board: "JANGHAKNOTICE",
+        origin: ORIGIN,
+    },
+    NoticeCategory {
+        key: "bid",
+        board: "bid",
+        origin: "https://gm.dongguk.edu",
+    },
+    NoticeCategory {
+        key: "international",
+        board: "INTEXNOTICE",
+        origin: ORIGIN,
+    },
+    NoticeCategory {
+        key: "international-students",
+        board: "INTSTUNOTICE",
+        origin: ORIGIN,
+    },
+    NoticeCategory {
+        key: "academic-events",
+        board: "HAKSULNOTICE",
+        origin: ORIGIN,
+    },
+    NoticeCategory {
+        key: "safety",
+        board: "SAFENOTICE",
+        origin: ORIGIN,
+    },
+    NoticeCategory {
+        key: "events",
+        board: "BUDDHISTEVENT",
+        origin: ORIGIN,
+    },
+];
+
+fn notice_category(key: Option<&str>) -> Result<&'static NoticeCategory, String> {
+    NOTICE_CATEGORIES
+        .iter()
+        .find(|category| category.key == key.unwrap_or("general"))
+        .ok_or_else(|| "Invalid notice category".into())
+}
+
+fn query_category(query: Option<&str>) -> Result<&'static NoticeCategory, String> {
+    let mut url = Url::parse(ORIGIN).expect("Static origin");
+    url.set_query(query);
+    let values: Vec<_> = url
+        .query_pairs()
+        .filter(|(key, _)| key == "category")
+        .map(|(_, value)| value.into_owned())
+        .collect();
+    if values.len() > 1 {
+        return Err("Invalid notice category".into());
+    }
+    notice_category(values.first().map(String::as_str))
+}
 
 #[derive(Clone, Debug, Deserialize, Eq, PartialEq, Serialize)]
 pub struct Notice {
@@ -67,21 +148,25 @@ impl NoticeClient {
         })
     }
 
-    async fn fetch_page(&self, page: usize) -> Result<Vec<Notice>, String> {
-        let html = tokio::time::timeout(TIMEOUT, self.fetch_html(page))
+    async fn fetch_page(
+        &self,
+        category: &NoticeCategory,
+        page: usize,
+    ) -> Result<Vec<Notice>, String> {
+        let html = tokio::time::timeout(TIMEOUT, self.fetch_html(category, page))
             .await
             .map_err(|_| format!("Notice page {page} timed out"))??;
-        parse_page(&html)
+        parse_category_page(&html, category)
     }
 
-    async fn fetch_html(&self, page: usize) -> Result<String, String> {
-        let mut url = page_url(page)?;
+    async fn fetch_html(&self, category: &NoticeCategory, page: usize) -> Result<String, String> {
+        let mut url = page_url(category, page)?;
         for redirects in 0..=3 {
-            validate_page_url(&url, page)?;
+            validate_page_url(&url, category, page)?;
             let response = self
                 .client
                 .get(url.clone())
-                .header(header::REFERER, ORIGIN)
+                .header(header::REFERER, category.origin)
                 .send()
                 .await
                 .map_err(|error| error.to_string())?;
@@ -94,7 +179,7 @@ impl NoticeClient {
                     .get(header::LOCATION)
                     .and_then(|value| value.to_str().ok())
                     .ok_or("Missing redirect location")?;
-                url = checked_redirect(&url, location, page)?;
+                url = checked_redirect(&url, location, category, page)?;
                 continue;
             }
             return read_html(response).await;
@@ -103,7 +188,14 @@ impl NoticeClient {
     }
 
     pub async fn fetch_notices(&self) -> Result<Vec<Notice>, String> {
-        fetch_notices_from(|page| self.fetch_page(page)).await
+        self.fetch_category_notices(&NOTICE_CATEGORIES[0]).await
+    }
+
+    pub async fn fetch_category_notices(
+        &self,
+        category: &'static NoticeCategory,
+    ) -> Result<Vec<Notice>, String> {
+        fetch_notices_from(|page| self.fetch_page(category, page)).await
     }
 }
 
@@ -138,22 +230,26 @@ where
     Ok(notices)
 }
 
-fn page_url(page: usize) -> Result<Url, String> {
+fn page_url(category: &NoticeCategory, page: usize) -> Result<Url, String> {
     if !(1..=MAX_PAGES).contains(&page) {
         return Err("Invalid notice page".into());
     }
-    Url::parse(&format!("{ORIGIN}{LIST_PATH}?pageIndex={page}")).map_err(|error| error.to_string())
+    Url::parse(&format!(
+        "{}/article/{}/list?pageIndex={page}",
+        category.origin, category.board
+    ))
+    .map_err(|error| error.to_string())
 }
 
-fn validate_page_url(url: &Url, page: usize) -> Result<(), String> {
+fn validate_page_url(url: &Url, category: &NoticeCategory, page: usize) -> Result<(), String> {
     let query: Vec<_> = url.query_pairs().collect();
     if url.scheme() != "https"
-        || url.host_str() != Some("www.dongguk.edu")
+        || url.origin().ascii_serialization() != category.origin
         || url.port_or_known_default() != Some(443)
         || !url.username().is_empty()
         || url.password().is_some()
         || url.fragment().is_some()
-        || url.path() != LIST_PATH
+        || url.path() != format!("/article/{}/list", category.board)
         || query.len() != 1
         || query[0].0 != "pageIndex"
         || query[0].1 != page.to_string()
@@ -163,9 +259,14 @@ fn validate_page_url(url: &Url, page: usize) -> Result<(), String> {
     Ok(())
 }
 
-fn checked_redirect(current: &Url, location: &str, page: usize) -> Result<Url, String> {
+fn checked_redirect(
+    current: &Url,
+    location: &str,
+    category: &NoticeCategory,
+    page: usize,
+) -> Result<Url, String> {
     let target = current.join(location).map_err(|error| error.to_string())?;
-    validate_page_url(&target, page)?;
+    validate_page_url(&target, category, page)?;
     Ok(target)
 }
 
@@ -196,22 +297,37 @@ async fn read_html(mut response: reqwest::Response) -> Result<String, String> {
 }
 
 pub fn parse_page(html: &str) -> Result<Vec<Notice>, String> {
+    parse_category_page(html, &NOTICE_CATEGORIES[0])
+}
+
+pub fn parse_category_page(html: &str, category: &NoticeCategory) -> Result<Vec<Notice>, String> {
     let document = Html::parse_document(html);
     let selector = |value| Selector::parse(value).expect("Static notice selector");
+    let bid = category.key == "bid";
     if document
         .select(&selector("title"))
         .any(|title| title.text().collect::<String>().contains("에러 페이지"))
-        || document.select(&selector(".board_list")).next().is_none()
+        || document
+            .select(&selector(if bid { "table.board" } else { ".board_list" }))
+            .next()
+            .is_none()
     {
         return Err("University notice board markup missing".into());
     }
     static ID: OnceLock<Regex> = OnceLock::new();
     let id_pattern =
         ID.get_or_init(|| Regex::new(r"goDetail\('?([0-9]{1,20})'?\)").expect("Static ID pattern"));
-    let (title_selector, date_selector, anchor_selector) =
-        (selector("p.tit"), selector(".info span"), selector("a"));
+    let (title_selector, date_selector, anchor_selector) = (
+        selector(if bid { "td.td_tit a" } else { "p.tit" }),
+        selector(if bid { "td" } else { ".info span" }),
+        selector(if bid { "td.td_tit a" } else { "a" }),
+    );
     let mut notices = Vec::new();
-    for row in document.select(&selector(".board_list ul li")) {
+    for row in document.select(&selector(if bid {
+        "table.board > tbody > tr"
+    } else {
+        ".board_list ul li"
+    })) {
         let Some(title) = row.select(&title_selector).next() else {
             continue;
         };
@@ -234,32 +350,50 @@ pub fn parse_page(html: &str) -> Result<Vec<Notice>, String> {
             .collect::<String>()
             .trim()
             .to_owned();
-        let onclick = row
-            .select(&anchor_selector)
-            .next()
+        let anchor = row.select(&anchor_selector).next();
+        let onclick = anchor
             .and_then(|anchor| anchor.value().attr("onclick"))
             .unwrap_or("");
-        let Some(id) = id_pattern
+        let id = id_pattern
             .captures(onclick)
             .and_then(|capture| capture.get(1))
-        else {
+            .map(|id| id.as_str().to_owned())
+            .or_else(|| {
+                let href = anchor?.value().attr("href")?;
+                let url = Url::parse(category.origin).ok()?.join(href).ok()?;
+                if url.origin().ascii_serialization() != category.origin {
+                    return None;
+                }
+                let prefix = format!("/article/{}/detail/", category.board);
+                let id = url.path().strip_prefix(&prefix)?;
+                (!id.is_empty() && id.len() <= 20 && id.bytes().all(|byte| byte.is_ascii_digit()))
+                    .then(|| id.to_owned())
+            });
+        let Some(id) = id else {
             continue;
         };
         if title_text.is_empty() {
             continue;
         }
-        let id = id.as_str().to_owned();
-        let date = row
+        let mut dates = row
             .select(&date_selector)
-            .next()
-            .map(|value| value.text().collect::<String>().trim().to_owned())
-            .unwrap_or_default();
+            .map(|value| value.text().collect::<String>().trim().to_owned());
+        let date = if bid {
+            dates
+                .find(|text| {
+                    text.len() == 10 && text.as_bytes()[4] == b'-' && text.as_bytes()[7] == b'-'
+                })
+                .map(|text| format!("{}.", text.replace('-', ".")))
+                .unwrap_or_default()
+        } else {
+            dates.next().unwrap_or_default()
+        };
         notices.push(Notice {
-            link: format!("{ORIGIN}/article/GENERALNOTICES/detail/{id}"),
+            link: format!("{}/article/{}/detail/{id}", category.origin, category.board),
             id,
             title: title_text,
             date,
-            category: "GENERALNOTICES".into(),
+            category: category.board.into(),
         });
     }
     Ok(notices)
@@ -282,10 +416,30 @@ pub fn router(client: NoticeClient) -> Router {
         .with_state(client)
 }
 
-async fn notices(State(client): State<NoticeClient>) -> Response {
-    let result = tokio::time::timeout(Duration::from_secs(40), client.fetch_notices())
-        .await
-        .unwrap_or_else(|_| Err("Notice collection timed out".into()));
+async fn notices(State(client): State<NoticeClient>, RawQuery(query): RawQuery) -> Response {
+    let category = match query_category(query.as_deref()) {
+        Ok(category) => category,
+        Err(error) => {
+            return (
+                StatusCode::BAD_REQUEST,
+                [
+                    (header::CACHE_CONTROL, "no-store"),
+                    (
+                        axum::http::HeaderName::from_static("x-notice-backend"),
+                        "rust",
+                    ),
+                ],
+                Json(serde_json::json!({"success": false, "error": error})),
+            )
+                .into_response();
+        }
+    };
+    let result = tokio::time::timeout(
+        Duration::from_secs(40),
+        client.fetch_category_notices(category),
+    )
+    .await
+    .unwrap_or_else(|_| Err("Notice collection timed out".into()));
     notice_response(result)
 }
 

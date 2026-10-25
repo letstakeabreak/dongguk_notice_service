@@ -1,9 +1,15 @@
 import { NextResponse } from 'next/server';
 import { NoticeScraper } from '@/lib/NoticeScraper';
+import { getNoticeCategory } from '@/lib/notice-categories';
 
 export const dynamic = 'force-dynamic';
 
-export async function GET(_req: Request, context: { params: Promise<{ id: string }> }) {
+export async function GET(request: Request, context: { params: Promise<{ id: string }> }) {
+  const query = new URL(request.url).searchParams;
+  const category = getNoticeCategory(query.get('category'));
+  if (!category || query.getAll('category').length > 1) {
+    return NextResponse.json({ success: false, error: 'Invalid notice category' }, { status: 400, headers: { 'Cache-Control': 'no-store' } });
+  }
   const { id } = await context.params;
   if (typeof id !== 'string' || !/^\d{1,20}$/.test(id)) {
     return NextResponse.json({ success: false, error: 'Missing id parameter' }, { status: 400, headers: { 'Cache-Control': 'no-store' } });
@@ -17,13 +23,13 @@ export async function GET(_req: Request, context: { params: Promise<{ id: string
       id,
       title: '',
       date: '',
-      link: `https://www.dongguk.edu/article/GENERALNOTICES/detail/${id}`,
-      category: 'GENERALNOTICES'
+      link: `${category.origin}/article/${category.board}/detail/${id}`,
+      category: category.board
     };
 
     const { content, attachments } = await scraper.fetchNoticeDetail(notice);
 
-    return NextResponse.json({ success: true, data: { id, content, attachments } }, {
+    return NextResponse.json({ success: true, data: { id, category: category.board, content, attachments } }, {
       headers: { 'Cache-Control': 'public, max-age=0, s-maxage=300' }
     });
   } catch (error) {

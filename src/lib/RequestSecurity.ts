@@ -1,24 +1,26 @@
 import { timingSafeEqual } from 'node:crypto';
 
 const UNIVERSITY_ORIGIN = 'https://www.dongguk.edu';
+const BID_ORIGIN = 'https://gm.dongguk.edu';
 export const MAX_ATTACHMENT_BYTES = 25 * 1024 * 1024;
 
 export function universityDownloadUrl(value: string): URL {
     if (value.length > 4096) throw new Error('Invalid download URL');
     const url = new URL(value);
-    if (url.origin !== UNIVERSITY_ORIGIN || url.username || url.password ||
+    const allowedOrigin = url.origin === UNIVERSITY_ORIGIN || (url.origin === BID_ORIGIN && /^\/gm\/files\/article\/bid\/\d{1,20}\/$/.test(url.searchParams.get('filepath') ?? ''));
+    if (!allowedOrigin || url.username || url.password ||
         url.pathname !== '/cmmn/fileDown.do' || url.hash) {
         throw new Error('Invalid download URL');
     }
     return url;
 }
 
-export function universityAttachmentFromScript(value: string): { name: string; url: string } | null {
+export function universityAttachmentFromScript(value: string, origin = UNIVERSITY_ORIGIN): { name: string; url: string } | null {
     const match = value.match(/\bdownGO\(\s*'((?:\\.|[^'\\])*)'\s*,\s*'((?:\\.|[^'\\])*)'\s*,\s*'((?:\\.|[^'\\])*)'\s*\)/);
     if (!match) return null;
     const [name, filepath, filerealname] = match.slice(1).map(part => part.replace(/\\(['\\])/g, '$1'));
     if (!name || !filepath || !filerealname) return null;
-    const url = new URL('/cmmn/fileDown.do', UNIVERSITY_ORIGIN);
+    const url = new URL('/cmmn/fileDown.do', origin);
     url.search = new URLSearchParams({ filename: name, filepath, filerealname }).toString();
     try {
         return { name, url: universityDownloadUrl(url.href).href };
@@ -30,7 +32,7 @@ export async function fetchUniversityAttachment(value: string, fetcher: typeof f
     const signal = AbortSignal.timeout(10_000);
     for (let redirects = 0; redirects <= 3; redirects++) {
         const response = await fetcher(url, {
-            redirect: 'manual', signal, headers: { Referer: UNIVERSITY_ORIGIN },
+            redirect: 'manual', signal, headers: { Referer: url.origin },
         });
         if (response.status >= 300 && response.status < 400) {
             await response.body?.cancel();

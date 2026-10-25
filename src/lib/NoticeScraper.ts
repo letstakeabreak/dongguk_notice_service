@@ -2,6 +2,7 @@ import axios from 'axios';
 import * as cheerio from 'cheerio';
 import { sanitizeNoticeHtml } from './NoticeHtml';
 import { universityAttachmentFromScript, universityDownloadUrl } from './RequestSecurity';
+import { getNoticeCategory, NOTICE_CATEGORIES, type NoticeCategoryKey } from './notice-categories';
 
 export interface Attachment {
     name: string;
@@ -19,7 +20,6 @@ export interface Notice {
 }
 
 export class NoticeScraper {
-    private static readonly BASE_URL = 'https://www.dongguk.edu';
     private static readonly USER_AGENT = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36';
 
     /**
@@ -27,6 +27,13 @@ export class NoticeScraper {
      * @param maxCount The approximate number of notices to fetch (default: 20)
      */
     public async fetchGeneralNotices(maxCount: number = 20): Promise<Notice[]> {
+        return this.fetchNotices('general', maxCount);
+    }
+
+    /** Fetch one allowlisted board; never fan out across categories. */
+    public async fetchNotices(categoryKey: NoticeCategoryKey, maxCount: number = 20): Promise<Notice[]> {
+        const category = getNoticeCategory(categoryKey);
+        if (!category) throw new Error('Invalid notice category');
         const notices: Notice[] = [];
         const seenIds = new Set<string>();
         let pageIndex = 1;
@@ -38,7 +45,7 @@ export class NoticeScraper {
             const batchSize = Math.min(3, Math.ceil((maxCount - notices.length) / lastPageSize), 21 - pageIndex);
             const pageIndexes = Array.from({ length: batchSize }, (_, offset) => pageIndex + offset);
             const pages = await Promise.allSettled(pageIndexes.map(index =>
-                this.getPageData(`${NoticeScraper.BASE_URL}/article/GENERALNOTICES/list?pageIndex=${index}`)
+                this.getPageData(`${category.origin}/article/${category.board}/list?pageIndex=${index}`)
             ));
 
             for (const page of pages) {
@@ -51,21 +58,30 @@ export class NoticeScraper {
                         throw new Error(`University returned an error page at index ${pageIndex}`);
                     }
 
-                    if (!$('.board_list').length) throw new Error('Notice board markup missing');
+                    const bid = category.key === 'bid';
+                    if (!$(bid ? 'table.board' : '.board_list').length) throw new Error('Notice board markup missing');
                     const currentBatchSize = notices.length;
 
-                    $('.board_list ul li').each((_, element) => {
+                    $(bid ? 'table.board > tbody > tr' : '.board_list ul li').each((_, element) => {
                         if (notices.length >= maxCount) return false; // break cheerio loop
 
                         const $el = $(element);
-                        const titleEl = $el.find('p.tit');
+                        const titleEl = $el.find(bid ? 'td.td_tit a' : 'p.tit');
                         titleEl.find('span.mobile').remove();
 
                         const title = titleEl.text().trim();
-                        const date = $el.find('.info span').first().text().trim();
-                        const onclick = $el.find('a').attr('onclick') || '';
-                        const idMatch = onclick.match(/goDetail\('?(\d+)'?\)/);
-                        const id = idMatch ? idMatch[1] : '';
+                        const sourceDate = bid ? $el.find('td').toArray().map(cell => $(cell).text().trim()).find(value => /^\d{4}[-.]\d{2}[-.]\d{2}\.?$/.test(value)) ?? '' : $el.find('.info span').first().text().trim();
+                        const date = /^\d{4}-\d{2}-\d{2}$/.test(sourceDate) ? `${sourceDate.replaceAll('-', '.')}.` : sourceDate;
+                        const anchor = bid ? titleEl : $el.find('a').first();
+                        const onclick = anchor.attr('onclick') || '';
+                        const idMatch = onclick.match(/goDetail\('?([0-9]{1,20})'?\)/);
+                        let id = idMatch ? idMatch[1] : '';
+                        if (!id && anchor.attr('href')) {
+                            try {
+                                const href = new URL(anchor.attr('href')!, category.origin);
+                                if (href.origin === category.origin) id = href.pathname.match(new RegExp(`^/article/${category.board}/detail/(\\d{1,20})$`))?.[1] ?? '';
+                            } catch { /* Ignore malformed source links. */ }
+                        }
 
                         if (id && title && !seenIds.has(id)) {
                             seenIds.add(id);
@@ -73,8 +89,8 @@ export class NoticeScraper {
                                 id,
                                 title,
                                 date,
-                                link: `${NoticeScraper.BASE_URL}/article/GENERALNOTICES/detail/${id}`,
-                                category: 'GENERALNOTICES'
+                                link: `${category.origin}/article/${category.board}/detail/${id}`,
+                                category: category.board
                             });
                         }
                     });
@@ -103,7 +119,11 @@ export class NoticeScraper {
      */
     public async fetchNoticeDetail(notice: Notice): Promise<{ content: string; attachments: Attachment[] }> {
         try {
-            const data = await this.getPageData(notice.link);
+            const category = NOTICE_CATEGORIES.find(item => item.board === notice.category);
+            if (!category || !/^\d{1,20}$/.test(notice.id)) throw new Error('Invalid notice category or id');
+            const detailUrl = `${category.origin}/article/${category.board}/detail/${notice.id}`;
+            if (notice.link !== detailUrl) throw new Error('Invalid notice detail URL');
+            const data = await this.getPageData(detailUrl);
             const $ = cheerio.load(data);
 
             // Broaden selector set to handle site variants
@@ -129,14 +149,14 @@ export class NoticeScraper {
             contentEl.find('img').each((_, img) => {
                 const src = $(img).attr('src');
                 if (src && src.startsWith('/')) {
-                    $(img).attr('src', `${NoticeScraper.BASE_URL}${src}`);
+                    $(img).attr('src', new URL(src, category.origin).href);
                 }
             });
 
             contentEl.find('a').each((_, a) => {
                 const href = $(a).attr('href');
                 if (href && href.startsWith('/')) {
-                    $(a).attr('href', `${NoticeScraper.BASE_URL}${href}`);
+                    $(a).attr('href', new URL(href, category.origin).href);
                 }
             });
 
@@ -144,7 +164,7 @@ export class NoticeScraper {
 
             const addAttachment = (name: string, value: string) => {
                 try {
-                    const url = universityDownloadUrl(new URL(value, NoticeScraper.BASE_URL).href);
+                    const url = universityDownloadUrl(new URL(value, category.origin).href);
                     url.searchParams.sort();
                     if (!attachments.some(file => file.url === url.href)) {
                         attachments.push({ name: name || url.searchParams.get('filename') || 'attachment', url: url.href });
@@ -157,7 +177,7 @@ export class NoticeScraper {
                 const file = $(element);
                 const name = file.text().trim();
                 for (const value of [file.attr('href') || '', file.attr('onclick') || '']) {
-                    const scripted = universityAttachmentFromScript(value);
+                    const scripted = universityAttachmentFromScript(value, category.origin);
                     if (scripted) {
                         addAttachment(name || scripted.name, scripted.url);
                         continue;
@@ -200,7 +220,12 @@ export class NoticeScraper {
      */
     private async getPageData(url: string): Promise<string> {
         const target = new URL(url);
-        if (target.origin !== NoticeScraper.BASE_URL || target.username || target.password) {
+        const category = NOTICE_CATEGORIES.find(item => item.origin === target.origin && (
+            target.pathname === `/article/${item.board}/list` || new RegExp(`^/article/${item.board}/detail/\\d{1,20}$`).test(target.pathname)
+        ));
+        const query = [...target.searchParams];
+        const validQuery = target.pathname.endsWith('/list') ? query.length === 1 && query[0][0] === 'pageIndex' && /^(?:[1-9]|1\d|20)$/.test(query[0][1]) : query.length === 0;
+        if (!category || !validQuery || target.username || target.password || target.hash) {
             throw new Error('Invalid notice URL');
         }
         const { data } = await axios.get(url, {
@@ -211,7 +236,7 @@ export class NoticeScraper {
             headers: {
                 'User-Agent': NoticeScraper.USER_AGENT,
                 'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8',
-                'Referer': NoticeScraper.BASE_URL
+                'Referer': category.origin
             }
         });
         return data;

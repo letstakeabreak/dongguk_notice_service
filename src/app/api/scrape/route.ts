@@ -1,14 +1,20 @@
 import { NextResponse } from 'next/server';
 import { NoticeScraper } from '@/lib/NoticeScraper';
+import { getNoticeCategory } from '@/lib/notice-categories';
 
 export const dynamic = 'force-dynamic';
 
-export async function GET() {
+export async function GET(request: Request) {
+  const query = new URL(request.url).searchParams;
+  const category = getNoticeCategory(query.get('category'));
+  if (!category || query.getAll('category').length > 1) {
+    return NextResponse.json({ success: false, error: 'Invalid notice category' }, { status: 400, headers: { 'Cache-Control': 'no-store' } });
+  }
   const scraper = new NoticeScraper();
 
   try {
     // Read summaries only; the client requests the selected notice's detail.
-    const notices = await scraper.fetchGeneralNotices(120);
+    const notices = await scraper.fetchNotices(category.key, 120);
 
     return NextResponse.json({
       success: true,

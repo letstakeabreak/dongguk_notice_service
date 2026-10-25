@@ -75,8 +75,9 @@ fn pinned_duplicates_keep_their_first_position_and_results_are_capped() {
 
 #[test]
 fn redirects_cannot_change_origin_path_or_requested_page() {
-    let initial = page_url(2).unwrap();
-    assert!(checked_redirect(&initial, "?pageIndex=2", 2).is_ok());
+    let category = &NOTICE_CATEGORIES[0];
+    let initial = page_url(category, 2).unwrap();
+    assert!(checked_redirect(&initial, "?pageIndex=2", category, 2).is_ok());
     for target in [
         "https://www.dongguk.edu.attacker.test/article/GENERALNOTICES/list?pageIndex=2",
         "https://www.dongguk.edu@127.0.0.1/article/GENERALNOTICES/list?pageIndex=2",
@@ -86,8 +87,89 @@ fn redirects_cannot_change_origin_path_or_requested_page() {
         "?pageIndex=3",
         "?pageIndex=2#other",
     ] {
-        assert!(checked_redirect(&initial, target, 2).is_err(), "{target}");
+        assert!(
+            checked_redirect(&initial, target, category, 2).is_err(),
+            "{target}"
+        );
     }
+}
+
+#[test]
+fn official_category_catalog_parses_real_boards_and_preserves_origin() {
+    let cases: Vec<serde_json::Value> = serde_json::from_str(&fixture("categories.json")).unwrap();
+    assert_eq!(cases.len(), NOTICE_CATEGORIES.len());
+    for case in cases {
+        let category = notice_category(case["key"].as_str()).unwrap();
+        let rows = parse_category_page(case["html"].as_str().unwrap(), category).unwrap();
+        assert!(!rows.is_empty(), "{}", category.key);
+        assert!(rows.iter().all(|row| row.category == category.board
+            && row.link.starts_with(&format!(
+                "{}/article/{}/detail/",
+                category.origin, category.board
+            ))));
+        if category.key == "bid" {
+            assert_eq!(rows.len(), 14);
+            assert_eq!(rows[0].id, "215505");
+            let normal = rows.iter().find(|row| row.id == "216037").unwrap();
+            assert!(normal.title.contains("파우치 실링기"));
+            assert_eq!(normal.date, "2026.10.21.");
+        }
+    }
+}
+
+#[test]
+fn category_queries_and_redirects_are_allowlisted_without_cross_board_access() {
+    assert_eq!(query_category(None).unwrap().key, "general");
+    assert_eq!(
+        query_category(Some("category=international-students"))
+            .unwrap()
+            .board,
+        "INTSTUNOTICE"
+    );
+    for query in [
+        "category=all",
+        "category=",
+        "category=GENERALNOTICES",
+        "category=general&category=bid",
+        "category=https://attacker.test",
+    ] {
+        assert!(query_category(Some(query)).is_err(), "{query}");
+    }
+    let category = notice_category(Some("bid")).unwrap();
+    let initial = page_url(category, 2).unwrap();
+    assert_eq!(
+        initial.as_str(),
+        "https://gm.dongguk.edu/article/bid/list?pageIndex=2"
+    );
+    assert!(checked_redirect(&initial, "?pageIndex=2", category, 2).is_ok());
+    for target in [
+        "https://www.dongguk.edu/article/bid/list?pageIndex=2",
+        "/article/GENERALNOTICES/list?pageIndex=2",
+        "https://gm.dongguk.edu.attacker.test/article/bid/list?pageIndex=2",
+        "?pageIndex=2&category=general",
+    ] {
+        assert!(
+            checked_redirect(&initial, target, category, 2).is_err(),
+            "{target}"
+        );
+    }
+}
+
+#[tokio::test]
+async fn invalid_http_category_is_rejected_before_any_upstream_request() {
+    use tower::ServiceExt;
+    let response = router(NoticeClient::new().unwrap())
+        .oneshot(
+            axum::http::Request::builder()
+                .uri("/api/notices?category=invalid")
+                .body(axum::body::Body::empty())
+                .unwrap(),
+        )
+        .await
+        .unwrap();
+    assert_eq!(response.status(), StatusCode::BAD_REQUEST);
+    assert_eq!(response.headers()[header::CACHE_CONTROL], "no-store");
+    assert_eq!(response.headers()["x-notice-backend"], "rust");
 }
 
 #[tokio::test]
