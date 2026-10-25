@@ -1,0 +1,47 @@
+[
+  {
+    "header": "동국대학교\n공지사항\n일반공지\n전체 공지\n120\n오늘의 소식\n0\n언어\n한국어\nEnglish\n日本語\n简体中文\nTiếng Việt",
+    "headerRight": 1240,
+    "lang": "ko",
+    "noticeFont": "Pretendard, -apple-system, \"system-ui\", system-ui, sans-serif",
+    "noticeLang": "ko",
+    "uiFont": "Pretendard, -apple-system, \"system-ui\", system-ui, sans-serif",
+    "viewport": 1280
+  },
+  {
+    "header": "Dongguk University\nNotices\nGeneral notices\nALL NOTICES\n120\nTODAY’S NOTICES\n0\nLanguage\n한국어\nEnglish\n日本語\n简体中文\nTiếng Việt",
+    "headerRight": 1240,
+    "lang": "en",
+    "noticeFont": "Pretendard, -apple-system, \"system-ui\", system-ui, sans-serif",
+    "noticeLang": "ko",
+    "uiFont": "Pretendard, -apple-system, \"system-ui\", system-ui, sans-serif",
+    "viewport": 1280
+  },
+  {
+    "header": "東国大学\nお知らせ\n一般のお知らせ\nすべてのお知らせ\n120\n今日のお知らせ\n0\n言語\n한국어\nEnglish\n日本語\n简体中文\nTiếng Việt",
+    "headerRight": 1240,
+    "lang": "ja",
+    "noticeFont": "Pretendard, -apple-system, \"system-ui\", system-ui, sans-serif",
+    "noticeLang": "ko",
+    "uiFont": "\"Yu Gothic\", YuGothic, \"Yu Gothic Medium\", \"Noto Sans JP\", sans-serif",
+    "viewport": 1280
+  },
+  {
+    "header": "东国大学\n通知公告\n一般通知\n全部通知\n120\n今日通知\n0\n语言\n한국어\nEnglish\n日本語\n简体中文\nTiếng Việt",
+    "headerRight": 1240,
+    "lang": "zh-CN",
+    "noticeFont": "Pretendard, -apple-system, \"system-ui\", system-ui, sans-serif",
+    "noticeLang": "ko",
+    "uiFont": "\"Noto Sans SC\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+    "viewport": 1280
+  },
+  {
+    "header": "Đại học Dongguk\nThông báo\nThông báo chung\nTẤT CẢ THÔNG BÁO\n120\nTHÔNG BÁO HÔM NAY\n0\nNgôn ngữ\n한국어\nEnglish\n日本語\n简体中文\nTiếng Việt",
+    "headerRight": 1240,
+    "lang": "vi",
+    "noticeFont": "Pretendard, -apple-system, \"system-ui\", system-ui, sans-serif",
+    "noticeLang": "ko",
+    "uiFont": "Pretendard, -apple-system, \"system-ui\", system-ui, sans-serif",
+    "viewport": 1280
+  }
+]

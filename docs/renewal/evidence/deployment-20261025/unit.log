@@ -1,0 +1,56 @@
+
+> dongguk-notice-scraper@0.1.0 test
+> node --experimental-strip-types --test test/*.test.mjs
+
+(node:93458) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/miro/Developer/dongguk_notice_service/src/components/notice/notifications.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/miro/Developer/dongguk_notice_service/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ notice links accept only bounded numeric notice IDs (0.610583ms)
+✔ restoring a browser subscription re-POSTs it and requires server success (12.612416ms)
+✔ startup restoration never creates a missing browser subscription (0.07775ms)
+✔ service worker registration failure and pending readiness terminate (10.3785ms)
+✔ malformed push JSON and non-object payloads retain a safe default notice (1.137459ms)
+✔ different notices keep distinct notification tags and external URLs are rejected (0.528833ms)
+✔ notification clicks navigate and focus an existing same-origin client (0.449917ms)
+✔ notification clicks revalidate the stored URL before opening a new client (0.897625ms)
+(node:93459) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/miro/Developer/dongguk_notice_service/src/lib/RequestSecurity.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/miro/Developer/dongguk_notice_service/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ push configuration fails explicitly before accepting a subscription (26.408041ms)
+✔ invalid VAPID keys are also classified as configuration errors (4.263333ms)
+✔ subscription re-registration replaces encryption keys without duplication (3.137334ms)
+✔ temporary push failures are reported and retained; only 404/410 expire subscriptions (3.638333ms)
+✔ provider requests are limited to ten concurrent deliveries (10.065334ms)
+✔ slow providers defer remaining subscriptions within the cron time budget (3.041875ms)
+(node:93460) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/miro/Developer/dongguk_notice_service/src/lib/RequestSecurity.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/miro/Developer/dongguk_notice_service/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ real university attachment markup with a comma in the filename yields one usable download URL (33.329625ms)
+✔ upstream failure produces failing list and detail responses instead of successful empty content (12.166333ms)
+✔ missing board or detail markup fails while an actual empty board remains a valid empty result (8.982666ms)
+✔ list enrichment fetches the latest detail once and retains its content (1.915209ms)
+(node:93461) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/miro/Developer/dongguk_notice_service/src/lib/RequestSecurity.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/miro/Developer/dongguk_notice_service/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ attachment URLs require the exact university origin and download path (0.398542ms)
+✔ attachment fetch rejects external redirects without contacting their target (7.239458ms)
+✔ attachment fetch follows only validated redirects and bounds responses (12.908708ms)
+✔ university downGO arguments preserve commas, parentheses, percent signs and reserved query characters (0.293041ms)
+✔ HTTP 200 university error pages are rejected even when labelled as a download (0.248375ms)
+✔ validated downloads preserve file bytes and safe content headers while streaming (0.247833ms)
+✔ third-party notice HTML retains formatting and removes executable markup (1.250917ms)
+✔ push subscription cannot target a private or attacker-controlled server (0.122166ms)
+✔ cron fails closed without a configured secret and requires the exact bearer token (0.054792ms)
+✔ subscription bodies are bounded even without Content-Length (0.53475ms)
+ℹ tests 28
+ℹ suites 0
+ℹ pass 28
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 298.751792

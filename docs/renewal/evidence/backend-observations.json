@@ -1,0 +1,82 @@
+{
+  "date": "2026-10-25",
+  "sourceCommit": "07acfa15ee0eae10fcd6b7a0a435b090b8949c04",
+  "sourceFilesSha256": {
+    "src/lib/PushService.ts": "e1587b1b00dd30383a5e3e9158413a35459c00e8a23fe607bd9e4eb54c6a0c68",
+    "src/app/api/notify/route.ts": "31b5aa1f6f15f75f97e0d271f65e6437b48c3740db621bfc2aaccdf32579b927",
+    "src/lib/NoticeScraper.ts": "45c4afcf3186d2bb3b1d5f61e9f92973c11c5760dbb54196f74112ea6c2bace1",
+    "src/app/api/scrape/route.ts": "7003168d18dace0cd21a54c4da96c27b0b3b9e301cf9c70b7c3b18944dd5866e",
+    "src/app/api/scrape/[id]/route.ts": "03a2bf128eb33a188045172d73090cab4c9ebb58cd81242e10a3c20a674f0814"
+  },
+  "evidenceLevel": "unchanged source execution with injected HTTP, parser, security and push mocks",
+  "characterization": "exit 0 means known issues reproduced, not expected behavior validation",
+  "externalNetworkRequests": 0,
+  "actualPushDeliveries": 0,
+  "results": [
+    {
+      "scenario": "multiple new notices",
+      "fixture": "100 -> 103,102,101,100",
+      "status": 200,
+      "sentIds": [
+        103
+      ],
+      "missingIds": [
+        102,
+        101
+      ],
+      "observed": true
+    },
+    {
+      "scenario": "unchanged first item masks a later new notice",
+      "fixture": "999,100 -> 999,101,100",
+      "status": 200,
+      "message": "No new notices",
+      "sends": 0,
+      "observed": true
+    },
+    {
+      "scenario": "transient push failure still claims success and suppresses retry",
+      "status": 200,
+      "message": "New notice detected and notifications sent",
+      "attempts": 1,
+      "nextCheck": {
+        "message": "No new notices",
+        "latestNoticeId": "101",
+        "subscribers": 1
+      },
+      "observed": true
+    },
+    {
+      "scenario": "fresh module loses subscription state",
+      "before": 1,
+      "freshModule": 0,
+      "observed": true,
+      "limit": "isolated module recreation, not a Vercel instance experiment"
+    },
+    {
+      "scenario": "upstream failure is returned as successful empty list and detail",
+      "list": {
+        "status": 200,
+        "body": {
+          "success": true,
+          "count": 0,
+          "latestNotice": null,
+          "data": []
+        }
+      },
+      "detail": {
+        "status": 200,
+        "body": {
+          "success": true,
+          "data": {
+            "id": "100",
+            "content": "상세 내용을 가져오는 중에 오류가 발생했습니다.",
+            "attachments": []
+          }
+        }
+      },
+      "mockRequests": 2,
+      "observed": true
+    }
+  ]
+}

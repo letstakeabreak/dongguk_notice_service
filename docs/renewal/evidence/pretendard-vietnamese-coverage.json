@@ -1,0 +1,55 @@
+{
+  "source": "https://raw.githubusercontent.com/orioncactus/pretendard/v1.3.9/packages/pretendard/dist/public/static/alternative/Pretendard-Regular.ttf",
+  "sha256": "6d0af5258997aec7354a6e340fc2325ba321c410ca48b3af858c8c3d6e92a324",
+  "method": "Python stdlib parser of Unicode cmap format 4/12; fontTools unavailable in system and bundled Python",
+  "subtables": [
+    [
+      0,
+      3,
+      4
+    ],
+    [
+      0,
+      4,
+      12
+    ],
+    [
+      3,
+      1,
+      4
+    ],
+    [
+      3,
+      10,
+      12
+    ]
+  ],
+  "sample": "Tiếng Việt: Thông báo, tệp đính kèm, lịch, Nguyễn, trường đại học",
+  "results": [
+    {
+      "check": "NFC",
+      "uniqueCodepoints": 34,
+      "supported": 34,
+      "missing": []
+    },
+    {
+      "check": "NFD",
+      "uniqueCodepoints": 30,
+      "supported": 30,
+      "missing": []
+    },
+    {
+      "check": "Vietnamese precomposed block and base letters",
+      "uniqueCodepoints": 104,
+      "supported": 104,
+      "missing": []
+    },
+    {
+      "check": "Vietnamese combining marks",
+      "uniqueCodepoints": 8,
+      "supported": 8,
+      "missing": []
+    }
+  ],
+  "limit": "Glyph coverage only; no browser shaping/rendering verification"
+}

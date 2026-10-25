@@ -1,0 +1,83 @@
+
+> dongguk-notice-scraper@0.1.0 lint
+> eslint
+
+The prop value with an expression type of TSNonNullExpression could not be resolved. Please file an issue ( https://github.com/jsx-eslint/jsx-ast-utils/issues/new ) to get this fixed immediately.
+
+/Users/miro/Developer/dongguk_notice_service/scripts/check_all_notices.js
+  1:15  error  A `require()` style import is forbidden  @typescript-eslint/no-require-imports
+  2:17  error  A `require()` style import is forbidden  @typescript-eslint/no-require-imports
+
+/Users/miro/Developer/dongguk_notice_service/scripts/check_notice.js
+  1:15  error  A `require()` style import is forbidden  @typescript-eslint/no-require-imports
+  2:17  error  A `require()` style import is forbidden  @typescript-eslint/no-require-imports
+
+/Users/miro/Developer/dongguk_notice_service/scripts/dump_notice_html.js
+  1:15  error  A `require()` style import is forbidden  @typescript-eslint/no-require-imports
+  2:17  error  A `require()` style import is forbidden  @typescript-eslint/no-require-imports
+
+/Users/miro/Developer/dongguk_notice_service/scripts/print_notices.js
+  1:15  error  A `require()` style import is forbidden  @typescript-eslint/no-require-imports
+  2:17  error  A `require()` style import is forbidden  @typescript-eslint/no-require-imports
+
+/Users/miro/Developer/dongguk_notice_service/src/app/api/scrape/[id]/route.ts
+   6:51  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  30:80  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  33:19  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/Users/miro/Developer/dongguk_notice_service/src/app/api/scrape/route.ts
+  26:72  error    Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  28:18  warning  'e' is defined but never used             @typescript-eslint/no-unused-vars
+  61:19  error    Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/Users/miro/Developer/dongguk_notice_service/src/app/page.tsx
+   16:3   warning  'Share' is defined but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    @typescript-eslint/no-unused-vars
+   43:10  warning  'loadingNoticeId' is assigned a value but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 @typescript-eslint/no-unused-vars
+   66:24  warning  'setPullDistance' is assigned a value but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 @typescript-eslint/no-unused-vars
+   67:21  warning  'setIsPulling' is assigned a value but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    @typescript-eslint/no-unused-vars
+  146:18  warning  'e' is defined but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        @typescript-eslint/no-unused-vars
+  172:20  warning  'inner' is defined but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    @typescript-eslint/no-unused-vars
+  185:22  warning  'e' is defined but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        @typescript-eslint/no-unused-vars
+  212:5   error    Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+/Users/miro/Developer/dongguk_notice_service/src/app/page.tsx:212:5
+  210 |
+  211 |   useEffect(() => {
+> 212 |     setMounted(true);
+      |     ^^^^^^^^^^ Avoid calling setState() directly within an effect
+  213 |     setTodayStr(new Date().toISOString().split("T")[0]);
+  214 |     fetchNotices();
+  215 |                              react-hooks/set-state-in-effect
+  251:6   warning  React Hook useEffect has missing dependencies: 'fetchNotices' and 'refreshing'. Either include them or remove the dependency array                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   react-hooks/exhaustive-deps
+  364:7   error    Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+/Users/miro/Developer/dongguk_notice_service/src/app/page.tsx:364:7
+  362 |   useEffect(() => {
+  363 |     if ("Notification" in window) {
+> 364 |       setNotificationPermission(Notification.permission);
+      |       ^^^^^^^^^^^^^^^^^^^^^^^^^ Avoid calling setState() directly within an effect
+  365 |     }
+  366 |   }, []);
+  367 |  react-hooks/set-state-in-effect
+
+/Users/miro/Developer/dongguk_notice_service/src/lib/NoticeScraper.ts
+  105:44  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/Users/miro/Developer/dongguk_notice_service/src/lib/PushService.ts
+  65:33  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  72:27  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+✖ 27 problems (18 errors, 9 warnings)
+

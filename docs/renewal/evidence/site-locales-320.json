@@ -1,0 +1,47 @@
+[
+  {
+    "controlsRight": 308,
+    "locale": "ko",
+    "noticeFont": "Pretendard, -apple-system, \"system-ui\", system-ui, sans-serif",
+    "noticeLang": "ko",
+    "scrollWidth": 320,
+    "uiFont": "Pretendard, -apple-system, \"system-ui\", system-ui, sans-serif",
+    "width": 320
+  },
+  {
+    "controlsRight": 308,
+    "locale": "en",
+    "noticeFont": "Pretendard, -apple-system, \"system-ui\", system-ui, sans-serif",
+    "noticeLang": "ko",
+    "scrollWidth": 320,
+    "uiFont": "Pretendard, -apple-system, \"system-ui\", system-ui, sans-serif",
+    "width": 320
+  },
+  {
+    "controlsRight": 308,
+    "locale": "ja",
+    "noticeFont": "Pretendard, -apple-system, \"system-ui\", system-ui, sans-serif",
+    "noticeLang": "ko",
+    "scrollWidth": 320,
+    "uiFont": "\"Yu Gothic\", YuGothic, \"Yu Gothic Medium\", \"Noto Sans JP\", sans-serif",
+    "width": 320
+  },
+  {
+    "controlsRight": 308,
+    "locale": "zh-CN",
+    "noticeFont": "Pretendard, -apple-system, \"system-ui\", system-ui, sans-serif",
+    "noticeLang": "ko",
+    "scrollWidth": 320,
+    "uiFont": "\"Noto Sans SC\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+    "width": 320
+  },
+  {
+    "controlsRight": 308,
+    "locale": "vi",
+    "noticeFont": "Pretendard, -apple-system, \"system-ui\", system-ui, sans-serif",
+    "noticeLang": "ko",
+    "scrollWidth": 320,
+    "uiFont": "Pretendard, -apple-system, \"system-ui\", system-ui, sans-serif",
+    "width": 320
+  }
+]

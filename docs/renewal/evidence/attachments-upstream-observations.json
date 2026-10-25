@@ -1,0 +1,59 @@
+{
+  "checkedAt": "2026-10-25T12:56:07.771Z",
+  "evidenceLevel": "current scraper and attachment route executed locally against real university HTTP responses; NextResponse JSON helper uses native Response",
+  "noticeId": "26763359",
+  "originalDownloadObservations": {
+    "checkedAt": "2026-10-25T12:48:31.393Z",
+    "noticeId": "26763359",
+    "results": [
+      {
+        "kind": "current-extraction",
+        "url": "https://www.dongguk.edu/cmmn/fileDown.do?filename=2026%EB%85%84%20%EB%B4%84%20%EB%8B%A8%EA%B3%BC%EB%8C%80%ED%95%99(%EC%9B%90)%20%EA%B0%9C%EB%B3%84%20%ED%95%99%EC%9C%84%EC%88%98%EC%97%AC%EC%8B%9D&filepath=학위복 대여 일정 및 장소(20260209).xlsx&filerealname=/files/article/GENERALNOTICES/26763359/','49388EE0962F4EA68FE2791CF0F82554.xlsx",
+        "status": 200,
+        "contentType": "application/x-msdownload;charset=utf-8",
+        "disposition": null,
+        "contentLength": null,
+        "bytes": 318,
+        "firstBytesHex": "3c68746d6c3e0a3c62723e3c",
+        "firstText": "<html>\n<br><br><br><h2>Could not get file name:<br>2026%EB%85%84+%EB%B4%84+%EB%8",
+        "elapsedMs": 55
+      },
+      {
+        "kind": "quoted-arguments",
+        "url": "https://www.dongguk.edu/cmmn/fileDown.do?filename=2026%EB%85%84+%EB%B4%84+%EB%8B%A8%EA%B3%BC%EB%8C%80%ED%95%99%28%EC%9B%90%29+%EA%B0%9C%EB%B3%84+%ED%95%99%EC%9C%84%EC%88%98%EC%97%AC%EC%8B%9D%2C+%ED%95%99%EC%9C%84%EB%B3%B5+%EB%8C%80%EC%97%AC+%EC%9D%BC%EC%A0%95+%EB%B0%8F+%EC%9E%A5%EC%86%8C%2820260209%29.xlsx&filepath=%2Ffiles%2Farticle%2FGENERALNOTICES%2F26763359%2F&filerealname=49388EE0962F4EA68FE2791CF0F82554.xlsx",
+        "status": 200,
+        "contentType": "application/octet-stream;charset=UTF-8",
+        "disposition": "attachment; filename=\"2026%EB%85%84+%EB%B4%84+%EB%8B%A8%EA%B3%BC%EB%8C%80%ED%95%99%28%EC%9B%90%29+%EA%B0%9C%EB%B3%84+%ED%95%99%EC%9C%84%EC%88%98%EC%97%AC%EC%8B%9D%2C+%ED%95%99%EC%9C%84%EB%B3%B5+%EB%8C%80%EC%97%AC+%EC%9D%BC%EC%A0%95+%EB%B0%8F+%EC%9E%A5%EC%86%8C%2820260209%29.xlsx\";",
+        "contentLength": null,
+        "bytes": 40282,
+        "firstBytesHex": "504b03041400060008000000",
+        "firstText": "PK\u0003\u0004\u0014\u0000\u0006\u0000\b\u0000\u0000\u0000!\u0000�;ݠ�\u0001\u0000\u0000�\u0006\u0000\u0000\u0013\u0000\b\u0002[Content_Types].xml �\u0004\u0002(�\u0000\u0002\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000",
+        "elapsedMs": 115
+      }
+    ]
+  },
+  "correctedAttachment": {
+    "name": "2026년 봄 단과대학(원) 개별 학위수여식, 학위복 대여 일정 및 장소(20260209).xlsx",
+    "url": "https://www.dongguk.edu/cmmn/fileDown.do?filename=2026%EB%85%84+%EB%B4%84+%EB%8B%A8%EA%B3%BC%EB%8C%80%ED%95%99%28%EC%9B%90%29+%EA%B0%9C%EB%B3%84+%ED%95%99%EC%9C%84%EC%88%98%EC%97%AC%EC%8B%9D%2C+%ED%95%99%EC%9C%84%EB%B3%B5+%EB%8C%80%EC%97%AC+%EC%9D%BC%EC%A0%95+%EB%B0%8F+%EC%9E%A5%EC%86%8C%2820260209%29.xlsx&filepath=%2Ffiles%2Farticle%2FGENERALNOTICES%2F26763359%2F&filerealname=49388EE0962F4EA68FE2791CF0F82554.xlsx"
+  },
+  "proxyResponse": {
+    "status": 200,
+    "contentType": "application/octet-stream;charset=UTF-8",
+    "contentDisposition": "attachment; filename=\"2026_ _ ____(_) __ _____, ___ __ __ _ __(20260209).xlsx\"; filename*=UTF-8''2026%EB%85%84%20%EB%B4%84%20%EB%8B%A8%EA%B3%BC%EB%8C%80%ED%95%99%28%EC%9B%90%29%20%EA%B0%9C%EB%B3%84%20%ED%95%99%EC%9C%84%EC%88%98%EC%97%AC%EC%8B%9D%2C%20%ED%95%99%EC%9C%84%EB%B3%B5%20%EB%8C%80%EC%97%AC%20%EC%9D%BC%EC%A0%95%20%EB%B0%8F%20%EC%9E%A5%EC%86%8C%2820260209%29.xlsx",
+    "bytes": 40282,
+    "sha256": "7ca6b529f3e7cdcb9cd14b608aa3c40612b2595c04889a6e208beb45a9df98fa",
+    "signature": "504b0304"
+  },
+  "brokenUrlResponse": {
+    "status": 502,
+    "body": {
+      "success": false,
+      "error": "Attachment unavailable"
+    }
+  },
+  "limits": {
+    "requestTimeoutMs": 10000,
+    "maxBytes": 26214400
+  },
+  "externalRequestsThisCheck": 3
+}
