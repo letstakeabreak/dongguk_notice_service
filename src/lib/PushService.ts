@@ -1,5 +1,6 @@
 import webpush from 'web-push';
 import { validPushSubscription } from './RequestSecurity';
+import { SubscriptionStore } from './SubscriptionStore';
 
 export interface PushSubscription {
     endpoint: string;
@@ -20,7 +21,7 @@ export interface DeliverySummary {
 
 export class PushService {
     private static instance: PushService;
-    private subscriptions: PushSubscription[] = [];
+    public readonly store: SubscriptionStore;
 
     private constructor() {
         // Initialize web-push with VAPID keys
@@ -37,6 +38,7 @@ export class PushService {
         } catch {
             throw new PushConfigurationError('Invalid VAPID configuration');
         }
+        this.store = new SubscriptionStore();
     }
 
     public static getInstance(): PushService {
@@ -46,28 +48,17 @@ export class PushService {
         return PushService.instance;
     }
 
-    public addSubscription(subscription: PushSubscription): void {
+    public async addSubscription(subscription: PushSubscription): Promise<string> {
         if (!validPushSubscription(subscription)) throw new Error('Invalid push subscription');
-        // Check if subscription already exists
-        const existing = this.subscriptions.findIndex(
-            (sub) => sub.endpoint === subscription.endpoint
-        );
-        if (existing < 0) {
-            if (this.subscriptions.length >= 1000) throw new Error('Subscription capacity reached');
-            this.subscriptions.push(subscription);
-        } else {
-            this.subscriptions[existing] = subscription;
-        }
+        return this.store.upsert(subscription);
     }
 
-    public removeSubscription(endpoint: string): void {
-        this.subscriptions = this.subscriptions.filter(
-            (sub) => sub.endpoint !== endpoint
-        );
+    public async removeSubscription(endpoint: string): Promise<void> {
+        await this.store.remove(endpoint);
     }
 
-    public getSubscriptions(): PushSubscription[] {
-        return this.subscriptions;
+    public async getSubscriptions(): Promise<PushSubscription[]> {
+        return this.store.list();
     }
 
     public async sendNotification(
@@ -85,7 +76,7 @@ export class PushService {
         } catch (error) {
             const status = error && typeof error === 'object' && 'statusCode' in error ? error.statusCode : undefined;
             if (status === 404 || status === 410) {
-                this.removeSubscription(subscription.endpoint);
+                await this.removeSubscription(subscription.endpoint);
                 return 'expired';
             }
             // A temporary provider failure must reach the scheduler for retry.
@@ -101,7 +92,7 @@ export class PushService {
         noticeId?: string;
     }): Promise<DeliverySummary> {
         const summary: DeliverySummary = { sent: 0, expired: 0, failed: 0, deferred: 0 };
-        const subscriptions = [...this.subscriptions];
+        const subscriptions = await this.getSubscriptions();
         const started = Date.now();
         for (let i = 0; i < subscriptions.length; i += 10) {
             if (Date.now() - started >= 30_000) {

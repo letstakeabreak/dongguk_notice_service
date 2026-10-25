@@ -54,6 +54,13 @@ test('built API routes reject unauthorized, SSRF and oversized requests before s
             assert.equal(response.status, 400);
             assert.equal(response.headers.get('cache-control'), 'no-store');
         });
+        await t.test('notice detail category rejects unlisted or repeated values before upstream access', async () => {
+            for (const query of ['category=all', 'category=', 'category=general&category=bid']) {
+                const response = await fetch(`${base}/api/scrape/216037?${query}`);
+                assert.equal(response.status, 400);
+                assert.equal(response.headers.get('cache-control'), 'no-store');
+            }
+        });
         await t.test('unconfigured push reports unavailable instead of accepting subscriptions', async () => {
             const response = await fetch(`${base}/api/subscribe`, {
                 method: 'POST', headers: { 'content-type': 'application/json' },

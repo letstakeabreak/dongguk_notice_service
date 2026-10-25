@@ -3,3 +3,6 @@ test/
 .env*
 design/
 rust-api/
+.agents/
+skills-lock.json
+AGENTS.md
