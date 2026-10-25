@@ -1,0 +1,322 @@
+{
+  "source": "localhost:3100 production build before final accessibility fixes",
+  "capturedAt": "2026-10-25T13:39:23.582Z",
+  "browser": "Chrome extension DOM-only separate QA tab",
+  "screenshots": [
+    {
+      "file": "local-desktop.jpg",
+      "viewport": {
+        "width": 1440,
+        "height": 1024
+      },
+      "date": "2026-10-26",
+      "restaurant": "sangrok-3f",
+      "locale": "ko"
+    },
+    {
+      "file": "local-mobile.jpg",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "date": "2026-10-26",
+      "restaurant": "sangrok-3f",
+      "locale": "ko"
+    },
+    {
+      "file": "local-320-vi.jpg",
+      "viewport": {
+        "width": 320,
+        "height": 844
+      },
+      "date": "2026-10-26",
+      "restaurant": "sangrok-3f",
+      "locale": "vi"
+    }
+  ],
+  "checks": [
+    {
+      "test": "desktop-1440-menu-2026-10-26",
+      "pass": true,
+      "observations": "3 published menu sections, one unpublished corner, KRW 7,000, seven source dates, no horizontal overflow"
+    },
+    {
+      "test": "saturday-2f-closed",
+      "pass": true
+    },
+    {
+      "test": "saturday-1f-closed-vs-3f-menu",
+      "pass": true,
+      "note": "3F showed 쇠고기국밥, 1F and 2F explicitly closed"
+    },
+    {
+      "test": "sunday-explicit-closed",
+      "pass": true
+    },
+    {
+      "test": "tablet-834",
+      "pass": true,
+      "sidebarWidth": 251,
+      "contentWidth": 583,
+      "horizontalOverflow": false
+    },
+    {
+      "test": "mobile-320-vi",
+      "pass": true,
+      "horizontalOverflow": false,
+      "dateButtonWidth": 38.86,
+      "dateButtonHeight": 52,
+      "note": "Vietnamese date heading wraps to two lines; all seven day controls fit without clipping"
+    },
+    {
+      "test": "mobile-320-ja",
+      "pass": true,
+      "horizontalOverflow": false,
+      "note": "Native restaurant select changed 3F to 1F; original menu hours appear once within items"
+    },
+    {
+      "test": "mobile-notice-focus-back",
+      "pass": true,
+      "note": "Enter on second notice moved focus to h1; back restored focus to selected notice button"
+    },
+    {
+      "test": "navigation-history",
+      "pass": true,
+      "note": "Notice/meals links update view query; browser back and forward update matching screen and retain meal choice"
+    },
+    {
+      "test": "desktop-keyboard-notice-to-detail",
+      "pass": false,
+      "phase": "before-final-accessibility-fixes",
+      "observed": {
+        "noticeCount": 120,
+        "activeAfterEnter": "BUTTON.notice-row.is-selected",
+        "activeAfterOneTab": "BUTTON.notice-row (second notice)",
+        "remainingRowsBeforeDetail": 119
+      },
+      "resolution": "Source now focuses h1 only after user selection; requires root rebuild and recheck"
+    },
+    {
+      "test": "mobile-h1-and-success-result-live-summary",
+      "pass": false,
+      "phase": "before-final-accessibility-fixes",
+      "observed": "Mobile restaurant h1 display:none; successful date change has no concise live result",
+      "resolution": "Source now retains sr-only h1 and announces restaurant/date/result; requires root rebuild and recheck"
+    },
+    {
+      "test": "browser-text-200-percent",
+      "status": "not-verified",
+      "reason": "Available DOM-only Chrome capabilities expose viewport, not browser zoom or text-only zoom; native keyboard avoided to preserve root native-app focus"
+    },
+    {
+      "test": "mobile-390-en-and-zh-CN",
+      "pass": true,
+      "observed": [
+        {
+          "locale": "en",
+          "viewport": 390,
+          "scrollWidth": 390,
+          "dateHeading": "Monday, October 26"
+        },
+        {
+          "locale": "zh-CN",
+          "viewport": 390,
+          "scrollWidth": 390,
+          "dateHeading": "10月26日星期一"
+        }
+      ],
+      "note": "All five UI locales inspected across QA; original menu remains Korean"
+    }
+  ],
+  "console": [],
+  "notifications": "No notification button clicked; no permission request or notification send",
+  "finalVerification": {
+    "source": "localhost:3101 production build with final accessibility and calendar clipping fixes",
+    "capturedAt": "2026-10-25T13:51:15.504Z",
+    "checks": [
+      {
+        "test": "mobile-h1-success-summary-selected-day",
+        "pass": true,
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "observed": {
+          "h1": "상록원3층식당",
+          "h1Display": "block",
+          "h1Position": "absolute",
+          "h1Size": [
+            1,
+            1
+          ],
+          "status": "상록원3층식당 · 10월 26일 월요일 · 식단이 게시되었습니다.",
+          "selectedBorder": "2px solid rgb(159, 89, 0)",
+          "selectedFontWeight": "600",
+          "scrollWidth": 390
+        }
+      },
+      {
+        "test": "closed-result-announcement",
+        "pass": true,
+        "observed": "상록원3층식당 · 10월 25일 일요일 · 선택한 날짜는 휴무입니다."
+      },
+      {
+        "test": "vietnamese-compact-weekdays-320",
+        "pass": true,
+        "observed": {
+          "days": [
+            {
+              "ariaLabel": "Chủ Nhật, 25 tháng 10",
+              "label": "CN",
+              "width": 38.859375
+            },
+            {
+              "ariaLabel": "Thứ Hai, 26 tháng 10",
+              "label": "T2",
+              "width": 38.8515625
+            },
+            {
+              "ariaLabel": "Thứ Ba, 27 tháng 10",
+              "label": "T3",
+              "width": 38.859375
+            },
+            {
+              "ariaLabel": "Thứ Tư, 28 tháng 10",
+              "label": "T4",
+              "width": 38.8515625
+            },
+            {
+              "ariaLabel": "Thứ Năm, 29 tháng 10",
+              "label": "T5",
+              "width": 38.859375
+            },
+            {
+              "ariaLabel": "Thứ Sáu, 30 tháng 10",
+              "label": "T6",
+              "width": 38.859375
+            },
+            {
+              "ariaLabel": "Thứ Bảy, 31 tháng 10",
+              "label": "T7",
+              "width": 38.859375
+            }
+          ],
+          "heading": "Thứ Hai, 26 tháng 10",
+          "scrollWidth": 320,
+          "viewport": 320
+        }
+      },
+      {
+        "test": "desktop-user-selection-h1-and-tab",
+        "pass": true,
+        "observed": {
+          "beforeSelection": "A 공지 retained focus (no initial automatic h1 focus)",
+          "afterEnter": "H1.detail-title",
+          "afterOneTab": {
+            "activeClass": "",
+            "activeTag": "A",
+            "activeText": "https://m.site.naver.com/2jbFs",
+            "inDetail": true,
+            "rowCount": 120
+          }
+        }
+      },
+      {
+        "test": "mobile-notice-focus-and-back-final",
+        "pass": true,
+        "observed": "Back restored selected notice button focus; Enter on second notice focused H1.detail-title"
+      },
+      {
+        "test": "calendar-menu-clipping-and-escape",
+        "pass": true,
+        "observed": {
+          "calendarOpen": true,
+          "clientWidth": 390,
+          "contentBottom": 779,
+          "menu": {
+            "bottom": 707.109375,
+            "height": 98,
+            "left": 24,
+            "right": 234,
+            "top": 609.109375,
+            "width": 210,
+            "x": 24,
+            "y": 609.109375
+          },
+          "options": [
+            {
+              "rect": {
+                "bottom": 658.109375,
+                "height": 44,
+                "left": 29,
+                "right": 229,
+                "top": 614.109375,
+                "width": 200,
+                "x": 29,
+                "y": 614.109375
+              },
+              "text": "Google 캘린더"
+            },
+            {
+              "rect": {
+                "bottom": 702.109375,
+                "height": 44,
+                "left": 29,
+                "right": 229,
+                "top": 658.109375,
+                "width": 200,
+                "x": 29,
+                "y": 658.109375
+              },
+              "text": "Apple 캘린더 (.ics)"
+            }
+          ],
+          "scrollWidth": 390,
+          "viewport": 844
+        },
+        "note": "Both menu options fit above action within content bottom779px; Escape closes and restores summary focus. No external calendar selected."
+      }
+    ],
+    "console": [],
+    "commands": [
+      {
+        "command": "npm run build",
+        "result": "pass",
+        "log": "build-final-accessibility.log"
+      },
+      {
+        "command": "npm test",
+        "result": "45/45 pass",
+        "log": "unit-final-accessibility.log"
+      },
+      {
+        "command": "npm run test:routes",
+        "result": "7/7 pass",
+        "log": "routes-final-accessibility.log"
+      },
+      {
+        "command": "npx eslint src/app/page.tsx src/components/meals/MealsView.tsx src/components/meals/dates.ts src/lib/i18n.ts",
+        "result": "pass",
+        "log": "lint-final-accessibility.log"
+      },
+      {
+        "command": "git diff --check",
+        "result": "pass",
+        "log": "diff-check-final-accessibility.log"
+      }
+    ],
+    "screenshots": [
+      "final-desktop.png",
+      "final-mobile.png",
+      "final-320-vi.png",
+      "final-notice-desktop.png",
+      "final-notice-mobile-detail.png",
+      "final-calendar-open-mobile.png"
+    ],
+    "notes": [
+      "VoiceOver speech itself was not tested; DOM accessibility headings/live status verified.",
+      "200% text-only zoom remains unverified: browser capability unavailable.",
+      "Calendar event date semantics remain pre-existing audit finding; no calendar send/download performed."
+    ]
+  }
+}

@@ -1,0 +1,9 @@
+
+> dongguk-notice-scraper@0.1.0 start
+> next start --port 3101
+
+▲ Next.js 16.4.3
+- Local:         http://localhost:3101
+- Network:       http://192.168.123.107:3101
+✓ Ready in 105ms
+✓ Running next.config.ts took 50ms

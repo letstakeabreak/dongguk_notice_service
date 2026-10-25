@@ -1,0 +1,14 @@
+{
+  "checkedAt": "2026-10-25T13:54:13.719Z",
+  "status": 200,
+  "success": true,
+  "count": 120,
+  "headers": {
+    "content-type": "application/json",
+    "cache-control": "public, max-age=0",
+    "age": "120",
+    "x-vercel-cache": "STALE",
+    "x-vercel-id": "icn1::icn1::b9szm-1792936453684-af061d2ab148",
+    "x-notice-backend": "rust"
+  }
+}

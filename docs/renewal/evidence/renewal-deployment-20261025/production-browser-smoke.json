@@ -1,0 +1,25 @@
+{
+  "capturedAt": "2026-10-25T14:04:25.062Z",
+  "deployment": "dpl_3NiauQ5hnFFQ7GfWZtgYC5Rm29i6",
+  "notice": {
+    "focusClass": "detail-title",
+    "focusTag": "H1",
+    "noticeCount": 120,
+    "url": "https://dongguk-notice-service.vercel.app/"
+  },
+  "meals": {
+    "clientWidth": 390,
+    "date": "10월 26일 월요일",
+    "firstItem": "차돌순두부찌개(뚝)",
+    "price": "￦7,000",
+    "restaurant": "상록원3층식당",
+    "scrollWidth": 390,
+    "url": "https://dongguk-notice-service.vercel.app/?view=meals"
+  },
+  "console": [],
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "noNotificationPermissionOrCalendarSend": true
+}

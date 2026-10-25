@@ -1,0 +1,12 @@
+{
+  "checkedAt": "2026-10-25T13:49:48.916Z",
+  "url": "https://dongguk-notice-api-miros-projects-2a08ca58.vercel.app/api/notices",
+  "access": "Unauthenticated public GET; redirects not followed",
+  "status": 302,
+  "type": "text/plain",
+  "cache": null,
+  "cacheControl": "no-store, max-age=0",
+  "elapsedMs": 401,
+  "success": false,
+  "count": null
+}

@@ -1,0 +1,60 @@
+[
+  {
+    "attempt": 1,
+    "at": "2026-10-25T13:49:02.654Z",
+    "deployment": "https://dongguk-notice-aul5izt32-miros-projects-2a08ca58.vercel.app",
+    "path": "/api/notices",
+    "cliExit": 0,
+    "cliWallMs": 6673,
+    "httpStatus": "200",
+    "dnsSeconds": "0.010362",
+    "connectSeconds": "0.019732",
+    "tlsSeconds": "0.037729",
+    "ttfbSeconds": "2.750809",
+    "totalSeconds": "2.754194",
+    "bytes": "28490",
+    "headers": {
+      "age": "0",
+      "cache-control": "public, max-age=0",
+      "content-type": "application/json",
+      "server": "Vercel",
+      "x-vercel-cache": "MISS",
+      "x-vercel-id": "icn1::icn1::dzcjd-1792936139971-6376fad09185",
+      "content-length": "28490"
+    },
+    "schemaValid": true,
+    "uniqueIds": 120,
+    "idsMatchNodeFixture": true,
+    "fieldsMatchNodeFixture": true,
+    "idsMatchEarlierProductionBaseline": true
+  },
+  {
+    "attempt": 2,
+    "at": "2026-10-25T13:49:04.472Z",
+    "deployment": "https://dongguk-notice-aul5izt32-miros-projects-2a08ca58.vercel.app",
+    "path": "/api/notices",
+    "cliExit": 0,
+    "cliWallMs": 1814,
+    "httpStatus": "200",
+    "dnsSeconds": "0.001946",
+    "connectSeconds": "0.086539",
+    "tlsSeconds": "0.106431",
+    "ttfbSeconds": "0.376899",
+    "totalSeconds": "0.377271",
+    "bytes": "28490",
+    "headers": {
+      "age": "2",
+      "cache-control": "public, max-age=0",
+      "content-type": "application/json",
+      "server": "Vercel",
+      "x-vercel-cache": "HIT",
+      "x-vercel-id": "icn1::icn1::76j7k-1792936144191-4626686733a1",
+      "content-length": "28490"
+    },
+    "schemaValid": true,
+    "uniqueIds": 120,
+    "idsMatchNodeFixture": true,
+    "fieldsMatchNodeFixture": true,
+    "idsMatchEarlierProductionBaseline": true
+  }
+]

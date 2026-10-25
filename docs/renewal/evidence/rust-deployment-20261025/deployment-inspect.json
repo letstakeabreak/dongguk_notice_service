@@ -1,0 +1,14 @@
+{
+  "checkedAt": "2026-10-25T13:49:04.474Z",
+  "method": "npx vercel@65.2.0 inspect; existing authenticated account",
+  "deploymentId": "dpl_3DMmCaS6ig3wEVmMuniR9C7q4acs",
+  "project": "dongguk-notice-api",
+  "url": "https://dongguk-notice-aul5izt32-miros-projects-2a08ca58.vercel.app",
+  "target": "production",
+  "status": "Ready",
+  "function": "api/notices",
+  "region": "icn1",
+  "functionBundle": "3.06MB",
+  "buildDuration": "2m47s",
+  "note": "Read-only inspect. No deploy, promotion, alias or setting changes."
+}

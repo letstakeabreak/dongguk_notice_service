@@ -1,0 +1,328 @@
+{
+  "checkedAt": "2026-10-25T13:19:41.066Z",
+  "discoveryUrl": "https://www.dongguk.edu/page/202",
+  "sourceUrl": "https://dgucoop.dongguk.edu:44649/store/store.php?w=4",
+  "sourceEncoding": "EUC-KR HTML tables",
+  "campus": "seoul",
+  "excluded": "누리터 식당(일산캠퍼스); 남산학사 and D-Flex are separate official source links only, no OCR or inferred menus",
+  "evidenceLevel": "MealScraper executed against official HTTPS source with 10s timeout, no redirects and 2MiB HTML limit",
+  "observations": [
+    {
+      "success": true,
+      "status": "available",
+      "campus": "seoul",
+      "date": "2026-10-26",
+      "sourceDate": "2026-10-26",
+      "sourceDateLabel": "10월 26일",
+      "sourceWeek": {
+        "start": "2026-10-25",
+        "end": "2026-10-31"
+      },
+      "isInSourceWeek": true,
+      "sourceUrl": "https://dgucoop.dongguk.edu:44649/store/store.php?w=4&l=1&sday=1792940400&sdate=1",
+      "fetchedAt": "2026-10-25T13:19:40.241Z",
+      "restaurants": [
+        {
+          "id": "sangrok-3f",
+          "name": "상록원3층식당",
+          "status": "available",
+          "sourceStatus": "available",
+          "meals": [
+            {
+              "period": "중식",
+              "corner": "집밥",
+              "status": "available",
+              "items": [
+                "차돌순두부찌개(뚝)",
+                "(소:미국산,호주산)",
+                "굴소스제육볶음",
+                "(돼지:독일산)",
+                "가지나물",
+                "고추지무침",
+                "샐러드",
+                "배추김치",
+                "(배추,고춧가루:국내산)"
+              ],
+              "price": "￦7,000",
+              "hours": []
+            },
+            {
+              "period": "중식",
+              "corner": "한그릇(한정판매)",
+              "status": "available",
+              "items": [
+                "스페셜모둠카레",
+                "아보카도,새우튀김,치킨가라아게",
+                "(닭:국내산)",
+                "배추김치",
+                "(배추,고춧가루:국내산)",
+                "보성녹차(페트병)",
+                "**12시부터 한정판매"
+              ],
+              "price": "￦7,000",
+              "hours": [
+                "**12시부터 한정판매"
+              ]
+            },
+            {
+              "period": "석식",
+              "corner": "집밥",
+              "status": "available",
+              "items": [
+                "삼겹살김치찜(뚝)",
+                "(돼지:독일산)",
+                "생선까스",
+                "건파래볶음",
+                "숙주나물",
+                "샐러드",
+                "배추김치",
+                "(배추,고춧가루:국내산)"
+              ],
+              "price": "￦7,000",
+              "hours": []
+            },
+            {
+              "period": "석식",
+              "corner": "한그릇(한정판매)",
+              "status": "unavailable",
+              "items": [],
+              "price": null,
+              "hours": []
+            }
+          ]
+        },
+        {
+          "id": "sangrok-2f",
+          "name": "상록원2층식당",
+          "status": "available",
+          "sourceStatus": "available",
+          "meals": [
+            {
+              "period": "중식",
+              "corner": "백반코너",
+              "status": "unavailable",
+              "items": [],
+              "price": null,
+              "hours": []
+            },
+            {
+              "period": "중식",
+              "corner": "일품코너",
+              "status": "available",
+              "items": [
+                "11:00~14:00",
+                "매콤제육덮밥*요구르트",
+                "*자율배식*",
+                "배추김치/단무지",
+                "(배추,고춧가루:국내산)",
+                "돼지:미국산"
+              ],
+              "price": "￦4,500",
+              "hours": [
+                "11:00~14:00"
+              ]
+            },
+            {
+              "period": "중식",
+              "corner": "양식코너",
+              "status": "available",
+              "items": [
+                "11:30~14:00",
+                "더블까스(새우까스&돈까스)&감자튀김(돼지:국내산)6500원",
+                "치즈오븐파스타 6500원(한정판매)"
+              ],
+              "price": null,
+              "hours": [
+                "11:30~14:00"
+              ]
+            },
+            {
+              "period": "중식",
+              "corner": "뚝배기코너",
+              "status": "available",
+              "items": [
+                "11:00~14:00",
+                "-더진국-",
+                "수육국밥/순대국밥6,800원",
+                "얼큰국밥",
+                "7,000원",
+                "(돈사골:국내산/돈육:외국산)"
+              ],
+              "price": null,
+              "hours": [
+                "11:00~14:00"
+              ]
+            },
+            {
+              "period": "석식",
+              "corner": "백반코너",
+              "status": "unavailable",
+              "items": [],
+              "price": null,
+              "hours": []
+            },
+            {
+              "period": "석식",
+              "corner": "일품코너",
+              "status": "unavailable",
+              "items": [],
+              "price": null,
+              "hours": []
+            },
+            {
+              "period": "석식",
+              "corner": "양식코너",
+              "status": "unavailable",
+              "items": [],
+              "price": null,
+              "hours": []
+            },
+            {
+              "period": "석식",
+              "corner": "뚝배기코너",
+              "status": "unavailable",
+              "items": [],
+              "price": null,
+              "hours": []
+            }
+          ]
+        },
+        {
+          "id": "sangrok-1f",
+          "name": "상록원1층식당(솥앤누들)",
+          "status": "available",
+          "sourceStatus": "available",
+          "meals": [
+            {
+              "period": "중·석식",
+              "corner": "메뉴",
+              "status": "available",
+              "items": [
+                "****솥밥****",
+                "10:30~18:30",
+                "(15:00~16:00 휴게시간)",
+                "삼겹김치철판 6,000원",
+                "치즈불닭철판 7,000원",
+                "데리야끼치킨솥밥 5,700원",
+                "숯불삼겹솥밥 5,700원",
+                "우삼겹솥밥 6,800원",
+                "콘치즈솥밥 5,000원",
+                "명란아보카도솥밥 6,000원",
+                "참치마요솥밥 5,500원",
+                "11:00~18:30",
+                "철판돈가스 7,000원",
+                "낙지삼겹솥밥 6,500원",
+                "12:00~18:30",
+                "훈제연어솥밥 7,000원",
+                "삼겹-돼지:독일산/닭:국내산/소:미국산/스팸-돼지:국내산,외국산/돈가스-돼지:국내산/낙지:베트남산/쌀:국내산/배추김치-배추,고춧가루:국내산/참치캔-가다랑어:베트남산/명란-명태알:러시아산"
+              ],
+              "price": null,
+              "hours": [
+                "10:30~18:30",
+                "(15:00~16:00 휴게시간)",
+                "11:00~18:30",
+                "12:00~18:30"
+              ]
+            },
+            {
+              "period": "중·석식",
+              "corner": "메뉴",
+              "status": "available",
+              "items": [
+                "****누들****",
+                "11:00~18:00",
+                "(14:30~15:30 휴게시간)",
+                "꼬치어묵우동 5,500원",
+                "왕새우튀김우동 5,800원",
+                "얼큰김치어묵우동 5,800원",
+                "우동&돈까스set 6,800원",
+                "우동&알밥set 6,800원",
+                "돈코츠라멘 6,500원",
+                "돈까스-돼지:국내산/삼겹-돼지:독일산/사골엑기스-소:호주산/쌀:국내산/배추김치-배추,고춧가루:국내산"
+              ],
+              "price": null,
+              "hours": [
+                "11:00~18:00",
+                "(14:30~15:30 휴게시간)"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "success": true,
+      "status": "available",
+      "campus": "seoul",
+      "date": "2026-10-31",
+      "sourceDate": "2026-10-31",
+      "sourceDateLabel": "10월 31일",
+      "sourceWeek": {
+        "start": "2026-10-25",
+        "end": "2026-10-31"
+      },
+      "isInSourceWeek": true,
+      "sourceUrl": "https://dgucoop.dongguk.edu:44649/store/store.php?w=4&l=1&sday=1793372400&sdate=6",
+      "fetchedAt": "2026-10-25T13:19:41.060Z",
+      "restaurants": [
+        {
+          "id": "sangrok-3f",
+          "name": "상록원3층식당",
+          "status": "available",
+          "sourceStatus": "available",
+          "meals": [
+            {
+              "period": "중식",
+              "corner": "집밥",
+              "status": "available",
+              "items": [
+                "쇠고기국밥(뚝)",
+                "(소:미국산,호주산)"
+              ],
+              "price": "￦7,000",
+              "hours": []
+            },
+            {
+              "period": "중식",
+              "corner": "한그릇(한정판매)",
+              "status": "unavailable",
+              "items": [],
+              "price": null,
+              "hours": []
+            },
+            {
+              "period": "석식",
+              "corner": "집밥",
+              "status": "unavailable",
+              "items": [],
+              "price": null,
+              "hours": []
+            },
+            {
+              "period": "석식",
+              "corner": "한그릇(한정판매)",
+              "status": "unavailable",
+              "items": [],
+              "price": null,
+              "hours": []
+            }
+          ]
+        },
+        {
+          "id": "sangrok-2f",
+          "name": "상록원2층식당",
+          "status": "closed",
+          "sourceStatus": "closed",
+          "meals": []
+        },
+        {
+          "id": "sangrok-1f",
+          "name": "상록원1층식당(솥앤누들)",
+          "status": "closed",
+          "sourceStatus": "closed",
+          "meals": []
+        }
+      ]
+    }
+  ]
+}

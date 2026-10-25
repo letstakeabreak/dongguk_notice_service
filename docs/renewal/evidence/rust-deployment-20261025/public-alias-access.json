@@ -1,0 +1,14 @@
+{
+  "checkedAt": "2026-10-25T13:52:13.547Z",
+  "url": "https://dongguk-notice-rust-api.vercel.app/api/notices",
+  "access": "Unauthenticated public GET; no redirects followed",
+  "status": 200,
+  "type": "application/json",
+  "cache": "MISS",
+  "cacheControl": "public, max-age=0",
+  "elapsedMs": 2252,
+  "success": true,
+  "count": 120,
+  "latestNoticeIsNull": true,
+  "uniqueIds": 120
+}
