@@ -1,0 +1,67 @@
+{
+  "method": "built-in image_gen",
+  "status": "Unselected concept drafts; not installed in site or Icon Composer",
+  "common": "Create a single polished square app-icon CONCEPT image for Dongguk University notice reader, using the supplied source as the real identity reference, not a literal photo. Contemporary Apple system app icon sensibility: one instantly recognizable foreground, simple generous negative space, crisp filled forms, shallow overlapping optical layers, restrained top-lit highlights. Graphic illustration with physical material cues, not a miniature diorama, chunky glass paperweight, cartoon or generic SaaS logo. View straight on, icon square fills entire image, no surrounding mockup, no table, no pedestal, no text labels, no border beyond a subtle system-like corner mask, no notification badge, no extra bells or documents. Materials are a visual draft only; eventual final layers will use actual Icon Composer lighting. Strong recognition at 32px. ",
+  "specs": [
+    {
+      "n": 1,
+      "name": "빛의 심볼",
+      "ref": "/Users/miro/Developer/dongguk_notice_service/docs/renewal/references/dongguk-communicative-symbol.png",
+      "brief": "Transform only the orange/yellow Dongguk radial emblem from the reference into the centered icon, removing the English wordmark entirely. Preserve the emblem's exact asymmetric radial shard silhouette and the central D-shaped white negative space. Warm amber, tangerine and gold enamel/glass facets, very slight layer separation. Quiet full-bleed pearl-white background. Emblem occupies 65% of width. Absolute priority accurate emblem geometry and restrained flat relief."
+    },
+    {
+      "n": 2,
+      "name": "흰 빛",
+      "ref": "/Users/miro/Developer/dongguk_notice_service/docs/renewal/references/dongguk-communicative-symbol.png",
+      "brief": "Transform only the Dongguk radial symbol from the reference, excluding all words, into one cohesive frosted ivory insignia on a full-bleed warm university-orange background. Preserve exact radial geometry and central D cutout, do not invent a generic sun. Symbol mostly opaque, thin softly refracting edge, no heavy bevels. Flat front-facing icon, ivory silhouette 67% width, rich orange field with very subtle vertical light gradient."
+    },
+    {
+      "n": 3,
+      "name": "명진관 중앙탑",
+      "ref": "/Users/miro/Developer/dongguk_notice_service/docs/renewal/icon-candidates-campus-20261025/references/myungjin-1.jpg",
+      "brief": "Convert the actual Myungjin Hall in the reference into a compact frontal architectural icon. Focus on the broad square central stone tower with a stepped battlement top, its tall narrow central window strip and the pointed Gothic entrance arch beneath. A short solid lower wing to each side anchors it. Sandstone-white main silhouette, smoky dark narrow windows, one muted amber inset in the entrance. Full-bleed warm light-gray background. Three shallow architectural planes only. The tower is not a church spire or fairy-tale castle. Simplify stone texture away."
+    },
+    {
+      "n": 4,
+      "name": "명진관 정면",
+      "ref": "/Users/miro/Developer/dongguk_notice_service/docs/renewal/icon-candidates-campus-20261025/references/myungjin-1.jpg",
+      "brief": "Reinterpret Myungjin Hall as a beautifully reduced symmetrical front elevation on a full-bleed warm Dongguk-orange field. Pale ivory stone broad center tower, flat crenellated top, tall central dark window strip, low left/right wings with only 3 strong narrow window cuts each. Keep actual university building proportions: broad and sturdy, not a skyscraper. Very shallow matte stone and satin-glass relief, clean architectural silhouette occupying 74% width. No sky trees ground or scenery."
+    },
+    {
+      "n": 5,
+      "name": "명진관 창",
+      "ref": "/Users/miro/Developer/dongguk_notice_service/docs/renewal/icon-candidates-campus-20261025/references/myungjin-1.jpg",
+      "brief": "Make an architectural app icon based on a CLOSE-UP of Myungjin Hall's distinctive central vertical window and entrance portal, not the entire building. A tall broad ivory stone slab, its paired dark vertical window channels, and one gently pointed arch recess below form a single strong doorway motif. Warm amber window glazing is the only luminous layer. Full-bleed charcoal graphite background. Precise frontal geometry, deep calm contrast, sparse and tactile, 3 planes maximum. No thin masonry lines or invented letters."
+    },
+    {
+      "n": 6,
+      "name": "정각원",
+      "ref": "/Users/miro/Developer/dongguk_notice_service/docs/renewal/icon-candidates-campus-20261025/references/jeonggak-1.jpg",
+      "brief": "Transform the real Jeonggakwon facade into one iconic frontal Korean temple silhouette. Preserve its very long shallow gently curved dark-gray tiled roof, muted red supporting pillars, and turquoise/teal door panels. Only three broad doors, a small muted amber central plaque WITHOUT characters. No steps garden trees sky clouds or people. Full-bleed warm ivory background. The wide roof is the dominant shape; use restrained jade glass panels and matte roof plane, shallow front-facing optical depth. Do not exaggerate roof curvature into a Chinese pagoda."
+    },
+    {
+      "n": 7,
+      "name": "정각원 처마",
+      "ref": "/Users/miro/Developer/dongguk_notice_service/docs/renewal/icon-candidates-campus-20261025/references/jeonggak-1.jpg",
+      "brief": "Use only the distinctive wide shallow Jeonggakwon eave and three structural door/post forms to make a very minimal app icon. A single confident charcoal-green sweeping roof cap, subtle turquoise underside layer, three ivory vertical filled supports, centered amber square plaque with no text. Full-bleed pale jade background. Front elevation, almost geometric but faithful to the real Korean eave profile. Do not draw a whole detailed building. Large quiet filled shapes, tiny controlled specular seam at overlap, no tiled texture, no external outline."
+    },
+    {
+      "n": 8,
+      "name": "연꽃",
+      "ref": "/Users/miro/Developer/dongguk_notice_service/docs/renewal/references/dongguk-symbolic-lotus.jpg",
+      "brief": "Transform this actual lotus into a disciplined frontal icon made from five broad overlapping petal planes, one central upright petal, two middle petals, two low petals. Ivory/translucent pearl petals with a muted warm orange center, full-bleed warm university-orange background. A single recognizable lotus object, not a meditation logo, not a thin line drawing, not a glass sculpture. Preserve the living flower's broad cupped proportions. No stem leaf water sparkle or words. Shallow layered silhouette occupying 66% width."
+    },
+    {
+      "n": 9,
+      "name": "연등",
+      "ref": "/Users/miro/Developer/dongguk_notice_service/docs/renewal/references/dongguk-symbolic-lotus.jpg",
+      "brief": "Translate the lotus reference into a real Korean Buddhist lotus lantern icon, reduced to one softly luminous round lantern with 5 broad lotus-petal folds. Warm ivory core, restrained pale coral pink outer petals, amber inner light. The structure must read as folded translucent paper with shallow glass-like highlights, not a jewel. Full-bleed deep warm-gray background, front view, one centered compact object occupying 65% width. No cord tassels text symbols scene or floating small petals."
+    },
+    {
+      "n": 10,
+      "name": "진리의 원",
+      "ref": "/Users/miro/Developer/dongguk_notice_service/docs/renewal/icon-candidates-campus-20261025/references/dongguk-authority.png",
+      "brief": "Translate the circular Dongguk authority emblem into a minimal app-icon object, removing ALL surrounding Korean/English lettering and the year. Retain the meaningful central compact seal-like rounded glyph and nested circular paths with eight evenly spaced round markers as simplified substantial filled rings and dots. Warm ivory circular ceramic seal with warm orange inset central glyph, slightly translucent outer amber ring, full-bleed pearl-gray background. Clear, spare, front-facing medallion without metal frame, shallow 2-layer relief. Do not add text or ornament. Bold enough to read at 32px."
+    }
+  ]
+}

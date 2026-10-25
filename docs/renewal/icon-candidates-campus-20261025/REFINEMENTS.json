@@ -1,0 +1,38 @@
+[
+  {
+    "n": 3,
+    "prompt": "Edit this image into an extremely simplified Apple-style layered app pictogram. Preserve only the recognizable stepped square central Myungjin Hall tower and short left/right wings. REDUCE detail radically to three flat filled ivory silhouettes and a pair of tall dark-glass window slits. Delete every masonry seam, every window grid, decorative frame and all small windows. Broad smooth faces, almost vector, with just 2px-equivalent shallow luminous edge. Center the whole building at 65% canvas width and 60% height with generous equal margins. Ivory on warm pearl-gray. The building must be a crisp symbol, not a miniature architectural render. Square background extends to all edges, no rounded outer tile or white corners.",
+    "source": "/Users/miro/.codex/generated_images/01a17036-792b-79e1-9981-f5509c8b6ed2/exec-effc9a6c-bc29-4a96-9798-5bccc5f309fe.png",
+    "file": "03-v2.png"
+  },
+  {
+    "n": 4,
+    "prompt": "Reduce this architectural rendering into a flat elegant university pictogram on orange. Keep Myungjin Hall's broad center tower, flat notched top and low wings, but use only ONE ivory filled silhouette, TWO dark tall center window slots, and THREE dark square window holes per wing. Delete all stone texture, masonry, window subdivisions, trim, steps, and microdetails. The ivory silhouette is frosted glass with extremely subtle shallow shading, clean straight graphic edges. Entire symbol 68% canvas width and 57% canvas height, centered. Full-bleed flat warm orange background with NO outer rounded square, no black corners. It should have the visual simplicity of Apple's Home icon, with a unique campus-building silhouette.",
+    "source": "/Users/miro/.codex/generated_images/01a17036-792b-79e1-9981-f5509c8b6ed2/exec-9bd4f76d-57ec-4556-b1f0-e1171f0f421b.png",
+    "file": "04-v2.png"
+  },
+  {
+    "n": 5,
+    "prompt": "Make this a minimal architectural window icon, deleting the full building and all surrounding wings. Keep only a compact ivory rectangular portal with two very broad amber glass vertical panes and a single pointed arch cutout beneath. Only 4 large filled shapes, smoothly finished frosted ivory and warm glass, like precisely cut layers, no stone texture, no window grille, no mullions, no surface pattern, no pedestal. Object entirely visible and centered, maximum 55% width and 66% height. Full-bleed graphite background without outer rounded-square mask. It must read as a simple luminous campus window at 32px rather than a 3D model.",
+    "source": "/Users/miro/.codex/generated_images/01a17036-792b-79e1-9981-f5509c8b6ed2/exec-6fd95822-a03b-4c17-ba4e-3a911fa6c0d5.png",
+    "file": "05-v2.png"
+  },
+  {
+    "n": 6,
+    "prompt": "Radically simplify this real Korean temple facade into a recognizable clean layered app icon. Retain the long shallow gray roof profile, muted red posts, teal doors. Exactly one smooth solid charcoal roof plane, four plain muted-red vertical posts, three solid teal rectangular glass door panels, one small gold plaque. Remove ALL roof tile ridges, rafters, brackets, painted decoration, door lattice, foundation stones and texture. Nothing tiny. Build this from 9 broad filled shapes with restrained soft shallow optical depth. The whole temple is 70% width and 44% height, centered with abundant ivory background above and below. Square opaque ivory background covers all corners; do not draw an outer rounded app tile. No text.",
+    "source": "/Users/miro/.codex/generated_images/01a17036-792b-79e1-9981-f5509c8b6ed2/exec-6f342688-ce90-47d0-8c6a-48ca04703e65.png",
+    "file": "06-v2.png"
+  },
+  {
+    "n": 7,
+    "prompt": "Simplify this eave icon further and make it smaller with generous margins. Keep only ONE smooth charcoal-green shallow curved Korean roof cap, ONE jade underside strip and THREE wide ivory vertical supports, plus the small amber square plaque. Remove EVERY rafter, stepped bracket, tiled texture and small repeated shape. Exactly six clean filled planes. Centered symbol spans 66% canvas width and 43% height. Frosted glass shallow relief only, like an Apple app icon crafted from flat layered surfaces. Preserve the wide low Korean eave curvature, not a pagoda. Full-bleed pale mint background, no outer rounded-square outline or white corners.",
+    "source": "/Users/miro/.codex/generated_images/01a17036-792b-79e1-9981-f5509c8b6ed2/exec-e87b9a3b-233a-472b-92b0-131a664a9921.png",
+    "file": "07-v2.png"
+  },
+  {
+    "n": 8,
+    "prompt": "Transform this lotus into five simple frosted glass petal planes for an Apple-style icon. Change only its excessive botanical detail and size. Use exactly FIVE broad smooth filled petals: one central upright ivory petal, two pale pink mid petals, two ivory lower petals. No stamens, no pink veins, no texture, no tiny extra petals. Overlaps should be clear through slight translucency, mostly opaque. The single flower occupies 63% width and 53% height with generous margins. Quiet warm orange full-bleed square background, no rounded outer tile, no black corners. Keep it a lotus with cupped wide petals, not pointed crystal shards.",
+    "source": "/Users/miro/.codex/generated_images/01a17036-792b-79e1-9981-f5509c8b6ed2/exec-a8adadb9-c764-46eb-9fec-84d6cdffaa37.png",
+    "file": "08-v2.png"
+  }
+]

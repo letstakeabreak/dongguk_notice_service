@@ -1,0 +1,24 @@
+[
+  {
+    "key": "myungjin",
+    "title": "명진관",
+    "source": "https://www.dongguk.edu/ajax/campusMap/building/detail?campusmap_seq=22",
+    "files": [
+      {
+        "file": "docs/renewal/icon-candidates-campus-20261025/references/myungjin-1.jpg",
+        "url": "https://www.dongguk.edu/cmmn/fileView?path=/files/campusmap/building/22/&physical=9A7C23F95CB24FFEAE26D3DEF27A8FB0.jpg&contentType=image/jpeg"
+      }
+    ]
+  },
+  {
+    "key": "jeonggak",
+    "title": "정각원",
+    "source": "https://www.dongguk.edu/ajax/campusMap/building/detail?campusmap_seq=21",
+    "files": [
+      {
+        "file": "docs/renewal/icon-candidates-campus-20261025/references/jeonggak-1.jpg",
+        "url": "https://www.dongguk.edu/cmmn/fileView?path=/files/campusmap/building/21/&physical=158AE583B4FA4992B8D274F0C07BFDD5.jpg&contentType=image/jpeg"
+      }
+    ]
+  }
+]
