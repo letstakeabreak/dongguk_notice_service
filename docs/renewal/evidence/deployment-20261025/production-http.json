@@ -1,0 +1,95 @@
+{
+  "checkedAt": "2026-10-25T13:02:45.097Z",
+  "deployment": "https://dongguk-notice-service.vercel.app",
+  "observations": [
+    {
+      "label": "home",
+      "path": "/",
+      "status": 200,
+      "bytes": 9717,
+      "headers": {
+        "cache-control": "public, max-age=0, must-revalidate",
+        "content-disposition": "inline",
+        "content-type": "text/html; charset=utf-8",
+        "content-length": "9717"
+      }
+    },
+    {
+      "label": "list",
+      "path": "/api/scrape",
+      "status": 200,
+      "bytes": 35116,
+      "headers": {
+        "cache-control": "public, max-age=0, must-revalidate",
+        "content-type": "application/json"
+      },
+      "count": 120,
+      "firstId": "26766731"
+    },
+    {
+      "label": "detail",
+      "path": "/api/scrape/26763359",
+      "status": 200,
+      "bytes": 1965,
+      "headers": {
+        "cache-control": "public, max-age=0, must-revalidate",
+        "content-type": "application/json"
+      }
+    },
+    {
+      "label": "attachment",
+      "path": "/api/attachment?url=https%3A%2F%2Fwww.dongguk.edu%2Fcmmn%2FfileDown.do%3Ffilename%3D2026%25EB%2585%2584%2B%25EB%25B4%2584%2B%25EB%258B%25A8%25EA%25B3%25BC%25EB%258C%2580%25ED%2595%2599%2528%25EC%259B%2590%2529%2B%25EA%25B0%259C%25EB%25B3%2584%2B%25ED%2595%2599%25EC%259C%2584%25EC%2588%2598%25EC%2597%25AC%25EC%258B%259D%252C%2B%25ED%2595%2599%25EC%259C%2584%25EB%25B3%25B5%2B%25EB%258C%2580%25EC%2597%25AC%2B%25EC%259D%25BC%25EC%25A0%2595%2B%25EB%25B0%258F%2B%25EC%259E%25A5%25EC%2586%258C%252820260209%2529.xlsx%26filepath%3D%252Ffiles%252Farticle%252FGENERALNOTICES%252F26763359%252F%26filerealname%3D49388EE0962F4EA68FE2791CF0F82554.xlsx&name=2026%EB%85%84+%EB%B4%84+%EB%8B%A8%EA%B3%BC%EB%8C%80%ED%95%99%28%EC%9B%90%29+%EA%B0%9C%EB%B3%84+%ED%95%99%EC%9C%84%EC%88%98%EC%97%AC%EC%8B%9D%2C+%ED%95%99%EC%9C%84%EB%B3%B5+%EB%8C%80%EC%97%AC+%EC%9D%BC%EC%A0%95+%EB%B0%8F+%EC%9E%A5%EC%86%8C%2820260209%29.xlsx",
+      "status": 200,
+      "bytes": 40282,
+      "headers": {
+        "cache-control": "private, no-store",
+        "content-disposition": "attachment; filename=\"2026_ _ ____(_) __ _____, ___ __ __ _ __(20260209).xlsx\"; filename*=UTF-8''2026%EB%85%84%20%EB%B4%84%20%EB%8B%A8%EA%B3%BC%EB%8C%80%ED%95%99%28%EC%9B%90%29%20%EA%B0%9C%EB%B3%84%20%ED%95%99%EC%9C%84%EC%88%98%EC%97%AC%EC%8B%9D%2C%20%ED%95%99%EC%9C%84%EB%B3%B5%20%EB%8C%80%EC%97%AC%20%EC%9D%BC%EC%A0%95%20%EB%B0%8F%20%EC%9E%A5%EC%86%8C%2820260209%29.xlsx",
+        "content-type": "application/octet-stream;charset=UTF-8",
+        "x-content-type-options": "nosniff"
+      },
+      "sha256": "7ca6b529f3e7cdcb9cd14b608aa3c40612b2595c04889a6e208beb45a9df98fa"
+    },
+    {
+      "label": "broken-attachment",
+      "path": "/api/attachment?url=https%3A%2F%2Fwww.dongguk.edu%2Fcmmn%2FfileDown.do%3Ffilename%3D2026%25EB%2585%2584%2520%25EB%25B4%2584%2520%25EB%258B%25A8%25EA%25B3%25BC%25EB%258C%2580%25ED%2595%2599%28%25EC%259B%2590%29%2520%25EA%25B0%259C%25EB%25B3%2584%2520%25ED%2595%2599%25EC%259C%2584%25EC%2588%2598%25EC%2597%25AC%25EC%258B%259D%26filepath%3D%ED%95%99%EC%9C%84%EB%B3%B5+%EB%8C%80%EC%97%AC+%EC%9D%BC%EC%A0%95+%EB%B0%8F+%EC%9E%A5%EC%86%8C%2820260209%29.xlsx%26filerealname%3D%2Ffiles%2Farticle%2FGENERALNOTICES%2F26763359%2F%27%2C%2749388EE0962F4EA68FE2791CF0F82554.xlsx",
+      "status": 502,
+      "bytes": 50,
+      "headers": {
+        "cache-control": "public, max-age=0, must-revalidate",
+        "content-type": "application/json"
+      }
+    },
+    {
+      "label": "unauthorized-notify",
+      "path": "/api/notify",
+      "status": 401,
+      "bytes": 24,
+      "headers": {
+        "cache-control": "public, max-age=0, must-revalidate",
+        "content-type": "application/json"
+      }
+    },
+    {
+      "label": "invalid-subscription",
+      "path": "/api/subscribe",
+      "status": 400,
+      "bytes": 32,
+      "headers": {
+        "cache-control": "public, max-age=0, must-revalidate",
+        "content-type": "application/json"
+      }
+    },
+    {
+      "label": "worker",
+      "path": "/sw.js",
+      "status": 200,
+      "bytes": 2398,
+      "headers": {
+        "cache-control": "public, max-age=0, must-revalidate",
+        "content-disposition": "inline; filename=\"sw.js\"",
+        "content-type": "application/javascript; charset=utf-8",
+        "content-length": "2398"
+      }
+    }
+  ]
+}

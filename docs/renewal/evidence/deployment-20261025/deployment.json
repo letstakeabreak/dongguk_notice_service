@@ -1,0 +1,26 @@
+{
+  "status": "ok",
+  "deployment": {
+    "id": "dpl_8zTM7Tx4TJ9NRLZAQvs2M6F1UkU4",
+    "url": "https://dongguk-notice-service-43pn1go96-miros-projects-2a08ca58.vercel.app",
+    "inspectorUrl": "https://vercel.com/miros-projects-2a08ca58/dongguk-notice-service/8zTM7Tx4TJ9NRLZAQvs2M6F1UkU4",
+    "readyState": "READY",
+    "target": "production",
+    "deploymentApiUrl": "https://api.vercel.com/v13/deployments/dpl_8zTM7Tx4TJ9NRLZAQvs2M6F1UkU4"
+  },
+  "message": "Deployment dongguk-notice-service-43pn1go96-miros-projects-2a08ca58.vercel.app ready.",
+  "next": [
+    {
+      "command": "vercel curl https://dongguk-notice-service-43pn1go96-miros-projects-2a08ca58.vercel.app",
+      "when": "Verify deployment, including when Deployment Protection is enabled"
+    },
+    {
+      "command": "vercel inspect dongguk-notice-service-43pn1go96-miros-projects-2a08ca58.vercel.app --non-interactive --scope miros-projects-2a08ca58",
+      "when": "Inspect deployment"
+    },
+    {
+      "command": "vercel deploy --prod --non-interactive --scope miros-projects-2a08ca58",
+      "when": "Promote to production"
+    }
+  ]
+}

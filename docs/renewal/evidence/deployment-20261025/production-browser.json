@@ -1,0 +1,26 @@
+[
+  {
+    "case": "390 deep link",
+    "detail": "notice-workspace is-detail",
+    "feedDisplay": "none",
+    "focused": "H1",
+    "heading": "[학생역량개발팀] 제21기 동국108리더스 모집 안내 [~10/29(금) 마감]",
+    "scrollWidth": 390,
+    "url": "https://dongguk-notice-service.vercel.app/?notice=26766707",
+    "width": 390
+  },
+  {
+    "case": "back",
+    "feedDisplay": "block",
+    "focused": "2026.10.22.[학생역량개발팀] 제21기 동국108리더스 모집 안내 [~10/29(금) 마감]",
+    "query": ""
+  },
+  {
+    "case": "320 Vietnamese",
+    "controlsRight": 308,
+    "heading": "Thông báo chung",
+    "lang": "vi",
+    "scrollWidth": 320,
+    "width": 320
+  }
+]
