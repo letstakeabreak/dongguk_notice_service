@@ -1,18 +1,28 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { Suspense, useEffect, useRef, useState } from "react";
+import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import type { Notice } from "@/lib/NoticeScraper";
 import { messages, type Locale, type MessageKey } from "@/lib/i18n";
 import { NoticeHeader } from "@/components/notice/NoticeHeader";
 import { NoticeFeed } from "@/components/notice/NoticeFeed";
 import { NoticeDetail } from "@/components/notice/NoticeDetail";
 import { getPushRegistration, noticeIdFromSearch, restorePushSubscription, savePushSubscription } from "@/components/notice/notifications";
+import { MealsView } from "@/components/meals/MealsView";
 
 type DetailResult = { id: string; data?: Pick<Notice, "content" | "attachments">; error?: MessageKey };
 
-export default function Home() {
+export default function Page() {
+  return <Suspense fallback={<div className="notice-app"><p className="notice-status" role="status">{messages.ko.loadingNotices}</p></div>}><Home /></Suspense>;
+}
+
+function Home() {
+  const isMeals = useSearchParams().get("view") === "meals";
   const [locale, setLocale] = useState<Locale>("ko");
   const t = messages[locale];
+  const [mealRefreshVersion, setMealRefreshVersion] = useState(0);
+  const [mealLoading, setMealLoading] = useState(true);
   const [notices, setNotices] = useState<Notice[]>([]);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [detailResult, setDetailResult] = useState<DetailResult | null>(null);
@@ -33,10 +43,11 @@ export default function Home() {
 
   useEffect(() => {
     document.documentElement.lang = locale;
-    document.title = `${t.noticesHeading} · ${t.universityName}`;
-  }, [locale, t.noticesHeading, t.universityName]);
+    document.title = `${isMeals ? t.navMeals : t.noticesHeading} · ${t.universityName}`;
+  }, [locale, isMeals, t.navMeals, t.noticesHeading, t.universityName]);
 
   useEffect(() => {
+    if (isMeals) return;
     const controller = new AbortController();
     listRequest.current = controller;
     fetch("/api/scrape", { signal: controller.signal }).then(async (response) => {
@@ -60,10 +71,10 @@ export default function Home() {
       if (listRequest.current === controller) listRequest.current = null;
     });
     return () => { controller.abort(); if (listRequest.current === controller) listRequest.current = null; };
-  }, [refreshVersion]);
+  }, [refreshVersion, isMeals]);
 
   useEffect(() => {
-    if (!summary || summary.content) return;
+    if (isMeals || !summary || summary.content) return;
     const controller = new AbortController();
     const id = summary.id;
     fetch(`/api/scrape/${encodeURIComponent(id)}`, { signal: controller.signal }).then(async (response) => {
@@ -78,11 +89,11 @@ export default function Home() {
       }
     });
     return () => controller.abort();
-  }, [summary]);
+  }, [summary, isMeals]);
 
   useEffect(() => {
-    if (mobileDetail && window.matchMedia("(max-width: 719px)").matches) headingRef.current?.focus();
-  }, [mobileDetail, selectedId]);
+    if (!isMeals && mobileDetail && window.matchMedia("(max-width: 719px)").matches) headingRef.current?.focus();
+  }, [mobileDetail, selectedId, isMeals]);
 
   useEffect(() => {
     if (!("serviceWorker" in navigator) || !("Notification" in window)) return;
@@ -113,6 +124,7 @@ export default function Home() {
   };
 
   const handleRefresh = () => {
+    if (isMeals) { setMealRefreshVersion((version) => version + 1); return; }
     if (listRequest.current) return;
     setRefreshing(true);
     setRefreshVersion((version) => version + 1);
@@ -120,12 +132,17 @@ export default function Home() {
 
   return (
     <div className="notice-app" lang={locale}>
-      <NoticeHeader locale={locale} t={t} refreshing={refreshing || loading} pushBusy={pushBusy} subscribed={subscribed} onLocaleChange={setLocale} onRefresh={handleRefresh} onSubscribe={() => void subscribe()} />
-      <main className={`notice-workspace${mobileDetail && selectedNotice ? " is-detail" : ""}`}>
+      <NoticeHeader locale={locale} t={t} refreshing={isMeals ? mealLoading : refreshing || loading} pushBusy={pushBusy} subscribed={subscribed} onLocaleChange={setLocale} onRefresh={handleRefresh} onSubscribe={() => void subscribe()} />
+      <nav className="primary-navigation" aria-label={t.mainNavigation}>
+        <Link className="text-action" href="/" scroll={false} aria-current={!isMeals ? "page" : undefined}>{t.navNotices}</Link>
+        <Link className="text-action" href="/?view=meals" scroll={false} aria-current={isMeals ? "page" : undefined}>{t.navMeals}</Link>
+      </nav>
+      <main className={`notice-workspace${mobileDetail && selectedNotice ? " is-detail" : ""}`} hidden={isMeals}>
         <NoticeFeed notices={notices} selectedId={selectedId} loading={loading} error={listError} t={t} onRefresh={handleRefresh} onSelect={(notice, button) => {
           lastSelectedButton.current = button;
           setSelectedId(notice.id);
           setMobileDetail(true);
+          requestAnimationFrame(() => headingRef.current?.focus());
         }} />
         <NoticeDetail key={selectedId} notice={selectedNotice} loading={!!summary && !summary.content && !result} error={result?.error ?? null} t={t} headingRef={headingRef} onBack={() => {
           setMobileDetail(false);
@@ -135,6 +152,7 @@ export default function Home() {
           requestAnimationFrame(() => (lastSelectedButton.current ?? document.querySelector<HTMLButtonElement>(".notice-row[aria-current]"))?.focus());
         }} />
       </main>
+      <MealsView active={isMeals} locale={locale} t={t} refreshVersion={mealRefreshVersion} onRefresh={handleRefresh} onLoadingChange={setMealLoading} />
       <footer className="notice-footer">{t.independentService}</footer>
       <span className="sr-only" role="status">{refreshing && !loading ? t.refreshing : ""}</span>
     </div>

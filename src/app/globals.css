@@ -90,7 +90,7 @@ button:disabled { cursor: default; }
 .calendar-menu { position: relative; }
 .calendar-menu summary { list-style: none; cursor: pointer; }
 .calendar-menu summary::-webkit-details-marker { display: none; }
-.calendar-options { position: absolute; left: 0; top: calc(100% + 4px); z-index: 5; min-width: 210px; max-width: calc(100vw - 48px); padding: var(--space-4); border: 1px solid var(--card-border); background: var(--background); box-shadow: 0 4px 16px rgb(0 0 0 / 6%); }
+.calendar-options { position: absolute; left: 0; bottom: calc(100% + 4px); z-index: 5; min-width: 210px; max-width: calc(100vw - 48px); padding: var(--space-4); border: 1px solid var(--card-border); background: var(--background); box-shadow: 0 4px 16px rgb(0 0 0 / 6%); }
 .calendar-options button { display: block; width: 100%; min-height: 44px; padding: var(--space-8) var(--space-12); border: 0; background: transparent; text-align: left; font-size: 14px; line-height: 22px; }
 .calendar-options button:hover { background: var(--selected-bg); }
 .back-action { display: none; align-self: flex-start; }
@@ -135,3 +135,55 @@ button:disabled { cursor: default; }
   .locale-code { display: inline; }
 }
 @media (prefers-reduced-motion: reduce) { .is-refreshing .notice-icon { animation: none; } }
+
+/* Cafeteria menus share the notice shell and typography. */
+.primary-navigation { display: flex; align-items: center; gap: var(--space-16); flex: 0 0 64px; padding: 0 var(--space-32); border-bottom: 1px solid var(--card-border); }
+.primary-navigation .text-action { height: 44px; border-bottom: 2px solid transparent; }
+.primary-navigation [aria-current="page"] { border-bottom-color: var(--primary); }
+.notice-workspace[hidden], .meals-workspace[hidden] { display: none; }
+.meals-workspace { display: grid; grid-template-columns: 301px minmax(0, 1fr); flex: 1; min-height: 0; overflow: hidden; }
+.meal-sidebar { display: flex; flex-direction: column; align-items: stretch; gap: var(--space-24); padding: var(--space-24); border-right: 1px solid var(--card-border); overflow-y: auto; min-height: 0; }
+.meal-meta { font-size: 13px; font-weight: 400; line-height: 20px; color: var(--secondary); overflow-wrap: anywhere; }
+.restaurant-action { width: 100%; min-height: 48px; text-align: left; }
+.restaurant-action.is-selected { color: var(--accent-text); background: var(--selected-bg); }
+.meal-sidebar hr { margin: 0; height: 1px; border: 0; flex-shrink: 0; background: var(--card-border); }
+.meal-sidebar .text-action > span { min-width: 0; overflow-wrap: anywhere; }
+.meal-main { min-height: 0; min-width: 0; overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; scrollbar-width: thin; }
+.meal-content { display: flex; flex-direction: column; gap: var(--space-24); padding: var(--space-56); }
+.meal-restaurant-title { font-size: 28px; font-weight: 700; line-height: 38px; overflow-wrap: anywhere; }
+.meal-date-heading { display: flex; align-items: center; gap: var(--space-8); min-height: 44px; }
+.meal-date-heading h2 { flex: 1; min-width: 0; font-size: 24px; font-weight: 700; line-height: 34px; overflow-wrap: anywhere; }
+.meal-date-heading .text-action { flex-shrink: 0; }
+.meal-week { display: flex; justify-content: space-between; min-height: 52px; }
+.meal-day { display: flex; flex-direction: column; align-items: center; justify-content: center; flex: 0 1 44px; min-width: 0; min-height: 52px; padding: 0; border: 0; border-bottom: 2px solid transparent; background: transparent; font-size: 14px; font-weight: 500; line-height: 22px; }
+.meal-day.is-selected { color: var(--accent-text); background: var(--selected-bg); border-bottom-color: var(--accent-text); font-weight: 600; }
+.meal-section { display: flex; flex-direction: column; gap: var(--space-12); padding: var(--space-24) 0; border-top: 1px solid var(--card-border); }
+.meal-sections { border-bottom: 1px solid var(--card-border); }
+.meal-label-price { display: flex; align-items: flex-start; gap: var(--space-8); font-size: 14px; font-weight: 500; line-height: 22px; }
+.meal-label-price h3 { flex: 1; min-width: 0; margin: 0; font-size: inherit; font-weight: inherit; line-height: inherit; word-break: keep-all; overflow-wrap: anywhere; }
+.meal-price { flex: 0 0 82px; color: var(--secondary); }
+.meal-items { list-style: none; padding: 0; font-size: 16px; font-weight: 400; line-height: 28px; word-break: keep-all; overflow-wrap: anywhere; }
+.meal-state { padding: var(--space-24) 0; border-block: 1px solid var(--card-border); font-size: 14px; line-height: 24px; color: var(--secondary); overflow-wrap: anywhere; }
+.meal-source { align-self: flex-start; }
+.meal-mobile-only { display: none; }
+.meal-restaurant-select { position: relative; align-items: center; gap: var(--space-8); min-height: 44px; padding: 0 var(--space-8); font-size: 14px; font-weight: 500; line-height: 22px; }
+.meal-restaurant-select select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; font-size: 16px; cursor: pointer; }
+.meal-restaurant-select:focus-within { outline: 2px solid var(--accent-text); outline-offset: 3px; }
+.meal-select-chevron { display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; flex-shrink: 0; }
+.meal-select-chevron .notice-icon { transform: scale(1.6666667); }
+.meal-other-mobile { flex-direction: column; gap: var(--space-24); }
+@media (min-width: 720px) and (max-width: 1199px) {
+  .meals-workspace { grid-template-columns: 251px minmax(0, 1fr); }
+  .meal-content { padding: var(--space-32); }
+}
+@media (max-width: 719px) {
+  .primary-navigation { flex-basis: 49px; padding: 0 var(--space-16); }
+  .meals-workspace { display: block; }
+  .meal-sidebar { display: none; }
+  .meal-restaurant-title { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+  .meal-main { height: 100%; }
+  .meal-content { padding: var(--space-24); }
+  .meal-mobile-only { display: block; }
+  .meal-restaurant-select, .meal-other-mobile { display: flex; }
+  .meal-date-heading h2 { font-size: 20px; line-height: 28px; }
+}
