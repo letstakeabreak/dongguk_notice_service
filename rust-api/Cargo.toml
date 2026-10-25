@@ -1,0 +1,25 @@
+[package]
+name = "dongguk-notice-api"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+axum = "0.8"
+futures-util = "0.3"
+regex = "1"
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "gzip", "brotli", "stream"] }
+scraper = "0.24"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["full"] }
+tower = "0.5"
+vercel_runtime = { version = "2.4", features = ["axum"] }
+
+[[bin]]
+name = "notices"
+path = "api/notices.rs"
+
+[profile.release]
+codegen-units = 1
+lto = "fat"
+opt-level = 3

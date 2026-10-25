@@ -1,0 +1,69 @@
+{
+  "checkedAt": "2026-10-25T13:28:34.022Z",
+  "source": "Current Node NoticeScraper.fetchGeneralNotices(120), real fixed university HTTPS pages",
+  "sourceSha256": "bae15459af875f2728f958d850397e1e05df22a222a43034dd911a1e21c32c63",
+  "count": 120,
+  "elapsedMs": 2189,
+  "requests": [
+    {
+      "page": 1,
+      "url": "https://www.dongguk.edu/article/GENERALNOTICES/list?pageIndex=1",
+      "htmlBytes": 94180
+    },
+    {
+      "page": 2,
+      "url": "https://www.dongguk.edu/article/GENERALNOTICES/list?pageIndex=2",
+      "htmlBytes": 94476
+    },
+    {
+      "page": 3,
+      "url": "https://www.dongguk.edu/article/GENERALNOTICES/list?pageIndex=3",
+      "htmlBytes": 94281
+    },
+    {
+      "page": 4,
+      "url": "https://www.dongguk.edu/article/GENERALNOTICES/list?pageIndex=4",
+      "htmlBytes": 94478
+    },
+    {
+      "page": 5,
+      "url": "https://www.dongguk.edu/article/GENERALNOTICES/list?pageIndex=5",
+      "htmlBytes": 94418
+    },
+    {
+      "page": 6,
+      "url": "https://www.dongguk.edu/article/GENERALNOTICES/list?pageIndex=6",
+      "htmlBytes": 94432
+    },
+    {
+      "page": 7,
+      "url": "https://www.dongguk.edu/article/GENERALNOTICES/list?pageIndex=7",
+      "htmlBytes": 94521
+    },
+    {
+      "page": 8,
+      "url": "https://www.dongguk.edu/article/GENERALNOTICES/list?pageIndex=8",
+      "htmlBytes": 94572
+    },
+    {
+      "page": 9,
+      "url": "https://www.dongguk.edu/article/GENERALNOTICES/list?pageIndex=9",
+      "htmlBytes": 94132
+    },
+    {
+      "page": 10,
+      "url": "https://www.dongguk.edu/article/GENERALNOTICES/list?pageIndex=10",
+      "htmlBytes": 94159
+    },
+    {
+      "page": 11,
+      "url": "https://www.dongguk.edu/article/GENERALNOTICES/list?pageIndex=11",
+      "htmlBytes": 94370
+    },
+    {
+      "page": 12,
+      "url": "https://www.dongguk.edu/article/GENERALNOTICES/list?pageIndex=12",
+      "htmlBytes": 94006
+    }
+  ]
+}
