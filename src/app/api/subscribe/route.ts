@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { PushService } from '@/lib/PushService';
+import { PushConfigurationError, PushService } from '@/lib/PushService';
 import { boundedJson, validPushEndpoint, validPushSubscription } from '@/lib/RequestSecurity';
 
 export async function POST(request: NextRequest) {
@@ -13,11 +13,11 @@ export async function POST(request: NextRequest) {
         pushService.addSubscription(subscription);
 
         return NextResponse.json({ success: true });
-    } catch {
+    } catch (error) {
         console.error('Subscription rejected');
         return NextResponse.json(
-            { error: 'Failed to subscribe' },
-            { status: 400 }
+            { error: error instanceof PushConfigurationError ? 'Notifications not configured' : 'Failed to subscribe' },
+            { status: error instanceof PushConfigurationError ? 503 : 400 }
         );
     }
 }
@@ -34,11 +34,11 @@ export async function DELETE(request: NextRequest) {
         pushService.removeSubscription(endpoint);
 
         return NextResponse.json({ success: true });
-    } catch {
+    } catch (error) {
         console.error('Unsubscribe rejected');
         return NextResponse.json(
-            { error: 'Failed to unsubscribe' },
-            { status: 400 }
+            { error: error instanceof PushConfigurationError ? 'Notifications not configured' : 'Failed to unsubscribe' },
+            { status: error instanceof PushConfigurationError ? 503 : 400 }
         );
     }
 }

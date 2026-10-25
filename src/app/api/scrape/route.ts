@@ -14,6 +14,7 @@ export async function GET() {
     // Limit concurrency to avoid spamming the origin server.
     const CONCURRENCY = 5;
     const results: typeof notices = [];
+    let latestNoticeWithContent = null;
 
     // Only fetch details for the first 20 items to keep specific performance high
     const DETAIL_LIMIT = 20;
@@ -23,9 +24,10 @@ export async function GET() {
       const slice = noticesToEnrich.slice(i, i + CONCURRENCY);
       const details = await Promise.all(slice.map(async (n) => {
         try {
-          const { attachments } = await scraper.fetchNoticeDetail(n as any);
+          const { content, attachments } = await scraper.fetchNoticeDetail(n);
+          if (n.id === notices[0].id) latestNoticeWithContent = { ...n, content, attachments };
           return { ...n, attachments };
-        } catch (e) {
+        } catch {
           return n;
         }
       }));
@@ -35,17 +37,6 @@ export async function GET() {
     // Append the rest of the notices without details
     if (notices.length > DETAIL_LIMIT) {
       results.push(...notices.slice(DETAIL_LIMIT));
-    }
-
-    let latestNoticeWithContent = null;
-    if (results.length > 0) {
-      try {
-        const { content, attachments } = await scraper.fetchNoticeDetail(results[0]);
-        latestNoticeWithContent = { ...results[0], content, attachments };
-      } catch (err) {
-        console.warn('Could not fetch detail for latest notice:', results[0].id, err);
-        latestNoticeWithContent = null;
-      }
     }
 
     if (!latestNoticeWithContent) {
@@ -58,11 +49,11 @@ export async function GET() {
       latestNotice: latestNoticeWithContent,
       data: results
     });
-  } catch (error: any) {
+  } catch (error) {
     console.error('Request processing error:', error);
     return NextResponse.json({
       success: false,
       error: 'Failed to fetch notices'
-    }, { status: 500 });
+    }, { status: 502 });
   }
 }

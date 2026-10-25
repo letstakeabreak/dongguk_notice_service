@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
-    universityDownloadUrl, fetchUniversityAttachment, MAX_ATTACHMENT_BYTES,
+    universityDownloadUrl, universityAttachmentFromScript, fetchUniversityAttachment, MAX_ATTACHMENT_BYTES,
     validPushEndpoint, validPushSubscription, validCronAuthorization, boundedJson, safeDownloadName,
 } from '../src/lib/RequestSecurity.ts';
 import { sanitizeNoticeHtml } from '../src/lib/NoticeHtml.ts';
@@ -41,8 +41,45 @@ test('attachment fetch follows only validated redirects and bounds responses', a
     await assert.rejects(fetchUniversityAttachment(universityUrl, async () => new Response('x', {
         headers: { 'content-length': String(MAX_ATTACHMENT_BYTES + 1) },
     })));
-    const oversized = await fetchUniversityAttachment(universityUrl, async () => new Response(new Uint8Array(MAX_ATTACHMENT_BYTES + 1)));
-    await assert.rejects(oversized.arrayBuffer());
+    await assert.rejects(fetchUniversityAttachment(universityUrl, async () => new Response(new Uint8Array(MAX_ATTACHMENT_BYTES + 1))));
+    const oversized = await fetchUniversityAttachment(universityUrl, async () => new Response(new ReadableStream({
+        start(controller) { controller.enqueue(new Uint8Array(512)); controller.enqueue(new Uint8Array(MAX_ATTACHMENT_BYTES)); controller.close(); },
+    })));
+    await assert.rejects(oversized.arrayBuffer(), /Attachment too large/);
+});
+
+test('university downGO arguments preserve commas, parentheses, percent signs and reserved query characters', () => {
+    const name = '개별 학위수여식, 학위복(20260209) 100% & 안내.xlsx';
+    const attachment = universityAttachmentFromScript(`javascript:downGO('${name}','/files/article/GENERALNOTICES/26763359/','real&file.xlsx');`);
+    assert.equal(attachment.name, name);
+    const url = new URL(attachment.url);
+    assert.equal(url.searchParams.get('filename'), name);
+    assert.equal(url.searchParams.get('filepath'), '/files/article/GENERALNOTICES/26763359/');
+    assert.equal(url.searchParams.get('filerealname'), 'real&file.xlsx');
+    assert.equal(universityAttachmentFromScript("downGO('only two','arguments')"), null);
+});
+
+test('HTTP 200 university error pages are rejected even when labelled as a download', async () => {
+    await assert.rejects(fetchUniversityAttachment(universityUrl, async () => new Response(new ReadableStream({
+        start(controller) {
+            for (const text of ['<ht', 'ml>\n<h2>Could not get file name</h2>']) controller.enqueue(new TextEncoder().encode(text));
+            controller.close();
+        },
+    }), { headers: { 'content-type': 'application/x-msdownload;charset=utf-8' } })), /HTML error page/);
+    await assert.rejects(fetchUniversityAttachment(universityUrl, async () => new Response('<!doctype html><title>Error</title>', {
+        headers: { 'content-type': 'text/html' },
+    })), /HTML error page/);
+});
+
+test('validated downloads preserve file bytes and safe content headers while streaming', async () => {
+    const bytes = new Uint8Array([0x50, 0x4b, 0x03, 0x04]);
+    const response = await fetchUniversityAttachment(universityUrl, async () => new Response(bytes, {
+        headers: { 'content-type': 'application/octet-stream', 'content-length': '4', 'set-cookie': 'not-forwarded=true' },
+    }));
+    assert.deepEqual(new Uint8Array(await response.arrayBuffer()), bytes);
+    assert.equal(response.headers.get('content-length'), '4');
+    assert.equal(response.headers.get('content-type'), 'application/octet-stream');
+    assert.equal(response.headers.has('set-cookie'), false);
 });
 
 test('third-party notice HTML retains formatting and removes executable markup', () => {

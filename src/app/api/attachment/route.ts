@@ -16,12 +16,15 @@ export async function GET(req: Request) {
 
   try {
     const remote = await fetchUniversityAttachment(url.href);
-    const name = safeDownloadName(params.get('name') || url.searchParams.get('filerealname') || 'download');
+    const name = safeDownloadName(params.get('name') || url.searchParams.get('filename') || url.searchParams.get('filerealname') || 'download');
     const encoded = encodeURIComponent(name).replace(/['()*]/g, c => `%${c.charCodeAt(0).toString(16).toUpperCase()}`);
+    const fallback = name.replace(/[^\x20-\x7e]/g, '_');
+    const length = remote.headers.get('content-length');
     return new Response(remote.body, {
       headers: {
-        'Content-Type': 'application/octet-stream',
-        'Content-Disposition': `attachment; filename="download"; filename*=UTF-8''${encoded}`,
+        'Content-Type': remote.headers.get('content-type') || 'application/octet-stream',
+        ...(length ? { 'Content-Length': length } : {}),
+        'Content-Disposition': `attachment; filename="${fallback}"; filename*=UTF-8''${encoded}`,
         'X-Content-Type-Options': 'nosniff',
         'Cache-Control': 'private, no-store',
       },

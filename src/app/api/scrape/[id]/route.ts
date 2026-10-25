@@ -3,14 +3,8 @@ import { NoticeScraper } from '@/lib/NoticeScraper';
 
 export const dynamic = 'force-dynamic';
 
-export async function GET(_req: Request, context: any) {
-  // Next.js context.params may be a Promise in some versions; handle both
-  let params = context?.params;
-  if (params && typeof params.then === 'function') {
-    params = await params;
-  }
-
-  const id = params?.id;
+export async function GET(_req: Request, context: { params: Promise<{ id: string }> }) {
+  const { id } = await context.params;
   if (typeof id !== 'string' || !/^\d{1,20}$/.test(id)) {
     return NextResponse.json({ success: false, error: 'Missing id parameter' }, { status: 400 });
   }
@@ -27,10 +21,10 @@ export async function GET(_req: Request, context: any) {
       category: 'GENERALNOTICES'
     };
 
-    const { content, attachments } = await scraper.fetchNoticeDetail(notice as any);
+    const { content, attachments } = await scraper.fetchNoticeDetail(notice);
 
     return NextResponse.json({ success: true, data: { id, content, attachments } });
-  } catch (error: any) {
+  } catch (error) {
     console.error('Detail fetch error:', error);
     return NextResponse.json({ success: false, error: 'Failed to fetch notice' }, { status: 502 });
   }

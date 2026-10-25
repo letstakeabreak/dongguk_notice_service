@@ -9,6 +9,15 @@ export interface PushSubscription {
     };
 }
 
+export class PushConfigurationError extends Error {}
+
+export interface DeliverySummary {
+    sent: number;
+    expired: number;
+    failed: number;
+    deferred: number;
+}
+
 export class PushService {
     private static instance: PushService;
     private subscriptions: PushSubscription[] = [];
@@ -20,10 +29,14 @@ export class PushService {
         const subject = process.env.VAPID_SUBJECT || 'mailto:admin@dongguk-notice.app';
 
         if (!publicKey || !privateKey) {
-            throw new Error('VAPID keys not configured');
+            throw new PushConfigurationError('VAPID keys not configured');
         }
 
-        webpush.setVapidDetails(subject, publicKey, privateKey);
+        try {
+            webpush.setVapidDetails(subject, publicKey, privateKey);
+        } catch {
+            throw new PushConfigurationError('Invalid VAPID configuration');
+        }
     }
 
     public static getInstance(): PushService {
@@ -36,12 +49,14 @@ export class PushService {
     public addSubscription(subscription: PushSubscription): void {
         if (!validPushSubscription(subscription)) throw new Error('Invalid push subscription');
         // Check if subscription already exists
-        const exists = this.subscriptions.some(
+        const existing = this.subscriptions.findIndex(
             (sub) => sub.endpoint === subscription.endpoint
         );
-        if (!exists) {
+        if (existing < 0) {
             if (this.subscriptions.length >= 1000) throw new Error('Subscription capacity reached');
             this.subscriptions.push(subscription);
+        } else {
+            this.subscriptions[existing] = subscription;
         }
     }
 
@@ -57,21 +72,25 @@ export class PushService {
 
     public async sendNotification(
         subscription: PushSubscription,
-        payload: { title: string; body: string; url?: string }
-    ): Promise<void> {
-        if (!validPushSubscription(subscription)) return;
+        payload: { title: string; body: string; url?: string; noticeId?: string }
+    ): Promise<'sent' | 'expired'> {
+        if (!validPushSubscription(subscription)) throw new Error('Invalid push subscription');
         try {
             await webpush.sendNotification(
-                subscription as any,
+                subscription,
                 JSON.stringify(payload),
                 { timeout: 10_000 }
             );
+            return 'sent';
         } catch (error) {
-            console.error('Error sending notification:', error);
-            // If subscription is invalid, remove it
-            if ((error as any).statusCode === 410) {
+            const status = error && typeof error === 'object' && 'statusCode' in error ? error.statusCode : undefined;
+            if (status === 404 || status === 410) {
                 this.removeSubscription(subscription.endpoint);
+                return 'expired';
             }
+            // A temporary provider failure must reach the scheduler for retry.
+            // Do not log provider errors: they may include private endpoints.
+            throw new Error('Push delivery failed');
         }
     }
 
@@ -79,10 +98,22 @@ export class PushService {
         title: string;
         body: string;
         url?: string;
-    }): Promise<void> {
-        const promises = this.subscriptions.map((sub) =>
-            this.sendNotification(sub, payload)
-        );
-        await Promise.all(promises);
+        noticeId?: string;
+    }): Promise<DeliverySummary> {
+        const summary: DeliverySummary = { sent: 0, expired: 0, failed: 0, deferred: 0 };
+        const subscriptions = [...this.subscriptions];
+        const started = Date.now();
+        for (let i = 0; i < subscriptions.length; i += 10) {
+            if (Date.now() - started >= 30_000) {
+                summary.deferred = subscriptions.length - i;
+                break;
+            }
+            const results = await Promise.allSettled(subscriptions.slice(i, i + 10).map((sub) => this.sendNotification(sub, payload)));
+            for (const result of results) {
+                if (result.status === 'rejected') summary.failed++;
+                else summary[result.value]++;
+            }
+        }
+        return summary;
     }
 }

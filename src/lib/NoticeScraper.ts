@@ -1,6 +1,7 @@
 import axios from 'axios';
 import * as cheerio from 'cheerio';
 import { sanitizeNoticeHtml } from './NoticeHtml';
+import { universityAttachmentFromScript, universityDownloadUrl } from './RequestSecurity';
 
 export interface Attachment {
     name: string;
@@ -41,10 +42,10 @@ export class NoticeScraper {
                 const $ = cheerio.load(data);
 
                 if ($('title').text().includes('에러 페이지')) {
-                    console.warn(`Encountered error page at index ${pageIndex}, stopping.`);
-                    break;
+                    throw new Error(`University returned an error page at index ${pageIndex}`);
                 }
 
+                if (!$('.board_list').length) throw new Error('Notice board markup missing');
                 const currentBatchSize = notices.length;
 
                 $('.board_list ul li').each((_, element) => {
@@ -84,8 +85,7 @@ export class NoticeScraper {
                 if (pageIndex > 20) break;
 
             } catch (e) {
-                console.error(`Failed to fetch page ${pageIndex}`, e);
-                break;
+                throw new Error(`Failed to fetch notice page ${pageIndex}`, { cause: e });
             }
         }
 
@@ -102,7 +102,7 @@ export class NoticeScraper {
 
             // Broaden selector set to handle site variants
             const contentSelectors = ['.view_cont', '.board_view_cont', '.view_con', '.content', '.article-body', '.articleContent', '#content', '.board_view'];
-            let contentEl: cheerio.Cheerio<any> | null = null;
+            let contentEl: ReturnType<typeof $> | null = null;
             for (const sel of contentSelectors) {
                 if ($(sel).length) {
                     const candidate = $(sel);
@@ -116,8 +116,7 @@ export class NoticeScraper {
                 }
             }
             if (!contentEl) {
-                // As a last resort, use the body and attempt to extract meaningful parts
-                contentEl = $('body');
+                throw new Error('Notice content markup missing');
             }
 
             // Post-process HTML: Fix relative URLs
@@ -137,109 +136,29 @@ export class NoticeScraper {
 
             const attachments: Attachment[] = [];
 
-            // 1) Existing file list format (downGO usage)
-            $('.view_files ul li a').each((_, a) => {
-                const $a = $(a);
-                const anchorText = $a.text().trim();
-                const href = $a.attr('href') || '';
-
-                // downGO('filename', 'filepath', 'filesysname') — allow commas/parentheses in filename
-                const downGOMatch = href.match(/downGO\('?(.*?)'?,\s*'?(.*?)'?,\s*'?(.*?)'?\)/);
-                if (downGOMatch) {
-                    const [, rawFileName, filePath, fileSysName] = downGOMatch;
-                    const fileName = decodeURIComponent(rawFileName);
-                    const downloadUrl = `${NoticeScraper.BASE_URL}/cmmn/fileDown.do?filename=${encodeURIComponent(fileName)}&filepath=${filePath}&filerealname=${fileSysName}`;
-                    // use anchor text as friendly name if available
-                    const friendlyName = anchorText || fileName || fileSysName;
-                    if (!attachments.find(a => a.url === downloadUrl)) attachments.push({ name: friendlyName, url: downloadUrl });
-                }
-            });
-
-            // 2) Generic anchors within the content: look for likely downloadable links (direct hrefs, fileDown endpoints, common file extensions)
-            contentEl.find('a[href]').each((_, a) => {
-                const $a = $(a);
-                let href = $a.attr('href') || '';
-                if (!href) return;
-
-                // Resolve relative urls
-                if (href.startsWith('/')) href = `${NoticeScraper.BASE_URL}${href}`;
-
-                // Skip javascript pseudo-links except downGO (they were handled above)
-                if (href.startsWith('javascript:') && !/downGO\(/.test(href)) return;
-
-                // Normalize name fallback
-                const name = $a.text().trim() || decodeURIComponent((href.split('/').pop() || '')).replace(/\?.*$/, '') || 'attachment';
-
-                // Avoid duplicates by URL
-                if (attachments.find((att) => att.url === href)) return;
-
-                // Heuristics for downloadable files
-                const downloadable = /\.(pdf|docx?|xlsx?|pptx?|hwp|zip|rar|7z|jpg|jpeg|png|gif|txt|csv)(\?|$)/i.test(href)
-                    || /cmmn\/fileDown/.test(href)
-                    || /downGO\(/.test(href)
-                    || /fileDown\.do/.test(href)
-                    || /fileDownload/.test(href)
-                    ;
-
-                if (downloadable) {
-                    attachments.push({ name, url: href });
-                }
-            });
-
-            // 3) Look for download patterns in onclick handlers or elements nearby that may not have direct hrefs
-            contentEl.find('[onclick]').each((_, el) => {
-                const $el = $(el);
-                const onclick = $el.attr('onclick') || '';
-
-                // downGO('filename', 'filepath', 'filesysname') -- already handled but double check
-                const downGOMatch = onclick.match(/downGO\('?(.*?)'?,\s*'?(.*?)'?,\s*'?(.*?)'?\)/);
-                if (downGOMatch) {
-                    const [, fileName, filePath, fileRealName] = downGOMatch;
-                    const downloadUrl = `${NoticeScraper.BASE_URL}/cmmn/fileDown.do?filename=${encodeURIComponent(fileName)}&filepath=${filePath}&filerealname=${fileRealName}`;
-                    if (!attachments.find(a => a.url === downloadUrl)) attachments.push({ name: fileName, url: downloadUrl });
-                    return;
-                }
-
-                // window.open('/cmmn/fileDown.do?…') or window.open('https://...')
-                const winOpenMatch = onclick.match(/window\.open\(['"]([^'"]+)['"]/);
-                if (winOpenMatch) {
-                    let href = winOpenMatch[1];
-                    if (href.startsWith('/')) href = `${NoticeScraper.BASE_URL}${href}`;
-                    const name = $el.text().trim() || href.split('/').pop() || 'attachment';
-                    if (!attachments.find(a => a.url === href)) attachments.push({ name, url: href });
-                    return;
-                }
-
-                // common custom downloader functions (fn_fileDown(123), downloadFile('id')) — try to find related anchor or form
-                const idMatch = onclick.match(/(fn_fileDown|downloadFile)\((\d+)\)/i);
-                if (idMatch) {
-                    const id = idMatch[2];
-                    // best effort: try to find an anchor nearby with fileDown in href or a data-file attribute
-                    const nearby = $el.closest('li, div, td');
-                    const anchor = nearby.find('a[href*="fileDown"], a[href*="cmmn"]').first();
-                    if (anchor.length) {
-                        let href = anchor.attr('href') || '';
-                        if (href.startsWith('/')) href = `${NoticeScraper.BASE_URL}${href}`;
-                        const name = anchor.text().trim() || href.split('/').pop() || `attachment-${id}`;
-                        if (!attachments.find(a => a.url === href)) attachments.push({ name, url: href });
-                        return;
+            const addAttachment = (name: string, value: string) => {
+                try {
+                    const url = universityDownloadUrl(new URL(value, NoticeScraper.BASE_URL).href);
+                    url.searchParams.sort();
+                    if (!attachments.some(file => file.url === url.href)) {
+                        attachments.push({ name: name || url.searchParams.get('filename') || 'attachment', url: url.href });
                     }
-                }
-            });
-
-            // 4) Additional locations: other file lists/selectors used across site variants
-            const extraSelectors = ['.file_list a', '.notice_file a', '.attach a', '.fileBox a', 'table.attachments a'];
-            extraSelectors.forEach((sel) => {
-                contentEl.find(sel).each((_, a) => {
-                    const $a = $(a);
-                    let href = $a.attr('href') || '';
-                    if (!href) return;
-                    if (href.startsWith('/')) href = `${NoticeScraper.BASE_URL}${href}`;
-                    const name = $a.text().trim() || href.split('/').pop() || 'attachment';
-                    if (!attachments.find((att) => att.url === href)) {
-                        attachments.push({ name, url: href });
+                } catch { /* Only supported university download links can use the proxy. */ }
+            };
+            const fileElements = $('.view_files a, .file_list a, .notice_file a, .attach a, .fileBox a, table.attachments a')
+                .add(contentEl.find('a[href], [onclick]'));
+            fileElements.each((_, element) => {
+                const file = $(element);
+                const name = file.text().trim();
+                for (const value of [file.attr('href') || '', file.attr('onclick') || '']) {
+                    const scripted = universityAttachmentFromScript(value);
+                    if (scripted) {
+                        addAttachment(name || scripted.name, scripted.url);
+                        continue;
                     }
-                });
+                    const opened = value.match(/\bwindow\.open\(\s*(['"])(.*?)\1/);
+                    addAttachment(name, opened?.[2] || value);
+                }
             });
 
             // If the selected content element is empty-ish, try to assemble content from images or other parts
@@ -258,7 +177,7 @@ export class NoticeScraper {
             }
 
             if (!finalHtml || (finalHtml && finalHtml.trim().length === 0)) {
-                finalHtml = '내용을 불러올 수 없습니다.';
+                if (!attachments.length) throw new Error('Notice content is empty');
             }
 
             return {
@@ -266,11 +185,7 @@ export class NoticeScraper {
                 attachments
             };
         } catch (error) {
-            console.error(`Error fetching detail for notice ${notice.id}:`, error);
-            return {
-                content: '상세 내용을 가져오는 중에 오류가 발생했습니다.',
-                attachments: []
-            };
+            throw new Error(`Failed to fetch notice detail ${notice.id}`, { cause: error });
         }
     }
 

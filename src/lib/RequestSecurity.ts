@@ -13,6 +13,18 @@ export function universityDownloadUrl(value: string): URL {
     return url;
 }
 
+export function universityAttachmentFromScript(value: string): { name: string; url: string } | null {
+    const match = value.match(/\bdownGO\(\s*'((?:\\.|[^'\\])*)'\s*,\s*'((?:\\.|[^'\\])*)'\s*,\s*'((?:\\.|[^'\\])*)'\s*\)/);
+    if (!match) return null;
+    const [name, filepath, filerealname] = match.slice(1).map(part => part.replace(/\\(['\\])/g, '$1'));
+    if (!name || !filepath || !filerealname) return null;
+    const url = new URL('/cmmn/fileDown.do', UNIVERSITY_ORIGIN);
+    url.search = new URLSearchParams({ filename: name, filepath, filerealname }).toString();
+    try {
+        return { name, url: universityDownloadUrl(url.href).href };
+    } catch { return null; }
+}
+
 export async function fetchUniversityAttachment(value: string, fetcher: typeof fetch = fetch): Promise<Response> {
     let url = universityDownloadUrl(value);
     const signal = AbortSignal.timeout(10_000);
@@ -35,15 +47,47 @@ export async function fetchUniversityAttachment(value: string, fetcher: typeof f
             await response.body.cancel();
             throw new Error('Attachment too large');
         }
+        const reader = response.body.getReader();
+        const chunks: Uint8Array[] = [];
         let bytes = 0;
-        const limited = response.body.pipeThrough(new TransformStream<Uint8Array, Uint8Array>({
-            transform(chunk, controller) {
+        try {
+            while (bytes < 512) {
+                const { done, value: chunk } = await reader.read();
+                if (done) break;
                 bytes += chunk.byteLength;
                 if (bytes > MAX_ATTACHMENT_BYTES) throw new Error('Attachment too large');
-                controller.enqueue(chunk);
+                chunks.push(chunk);
+            }
+        } catch (error) {
+            await reader.cancel();
+            throw error;
+        }
+        const contentType = response.headers.get('content-type') || 'application/octet-stream';
+        const prefix = Buffer.concat(chunks).subarray(0, 512).toString('utf8').trimStart();
+        if (!bytes || /^text\/html\b/i.test(contentType) || /^<(?:!doctype\s+html|html|head|body|script)\b/i.test(prefix)) {
+            await reader.cancel();
+            throw new Error('Upstream returned an HTML error page');
+        }
+        const limited = new ReadableStream<Uint8Array>({
+            start(controller) { for (const chunk of chunks) controller.enqueue(chunk); },
+            async pull(controller) {
+                try {
+                    const { done, value: chunk } = await reader.read();
+                    if (done) { controller.close(); return; }
+                    bytes += chunk.byteLength;
+                    if (bytes > MAX_ATTACHMENT_BYTES) throw new Error('Attachment too large');
+                    controller.enqueue(chunk);
+                } catch (error) {
+                    await reader.cancel();
+                    controller.error(error);
+                }
             },
-        }));
-        return new Response(limited, { headers: response.headers });
+            cancel(reason) { return reader.cancel(reason); },
+        });
+        const headers = new Headers({ 'content-type': contentType });
+        const length = response.headers.get('content-length');
+        if (length && !response.headers.has('content-encoding')) headers.set('content-length', length);
+        return new Response(limited, { headers });
     }
     throw new Error('Attachment unavailable');
 }

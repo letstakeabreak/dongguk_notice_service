@@ -10,7 +10,7 @@ test('built API routes reject unauthorized, SSRF and oversized requests before s
     await new Promise(resolve => probe.close(resolve));
     const app = spawn(process.execPath, ['node_modules/next/dist/bin/next', 'start', '-p', String(port)], {
         cwd: new URL('..', import.meta.url),
-        env: { ...process.env, CRON_SECRET: 'local-test-secret-0123456789', NEXT_TELEMETRY_DISABLED: '1' },
+        env: { ...process.env, CRON_SECRET: 'local-test-secret-0123456789', NEXT_PUBLIC_VAPID_PUBLIC_KEY: '', VAPID_PRIVATE_KEY: '', NEXT_TELEMETRY_DISABLED: '1' },
         stdio: 'ignore',
     });
     const base = `http://127.0.0.1:${port}`;
@@ -51,6 +51,22 @@ test('built API routes reject unauthorized, SSRF and oversized requests before s
         });
         await t.test('notice detail API rejects non-numeric identifiers', async () => {
             assert.equal((await fetch(`${base}/api/scrape/not-a-notice-id`)).status, 400);
+        });
+        await t.test('unconfigured push reports unavailable instead of accepting subscriptions', async () => {
+            const response = await fetch(`${base}/api/subscribe`, {
+                method: 'POST', headers: { 'content-type': 'application/json' },
+                body: JSON.stringify({
+                    endpoint: 'https://fcm.googleapis.com/fcm/send/route-test-not-a-real-subscription',
+                    keys: { p256dh: Buffer.concat([Buffer.from([4]), Buffer.alloc(64)]).toString('base64url'), auth: Buffer.alloc(16).toString('base64url') },
+                }),
+            });
+            assert.equal(response.status, 503);
+            assert.equal((await response.json()).error, 'Notifications not configured');
+        });
+        await t.test('authenticated cron reports missing push configuration without contacting upstream', async () => {
+            const response = await fetch(`${base}/api/notify`, { headers: { authorization: 'Bearer local-test-secret-0123456789' } });
+            assert.equal(response.status, 503);
+            assert.equal((await response.json()).error, 'Notifications not configured');
         });
     } finally {
         app.kill('SIGTERM');
