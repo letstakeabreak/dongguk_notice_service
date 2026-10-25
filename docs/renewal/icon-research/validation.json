@@ -1,0 +1,20 @@
+{
+  "checkedAt": "2026-10-25",
+  "method": "CUA browser DOM and visual inspection",
+  "appleIconCount": 11,
+  "productCount": 18,
+  "imagesLoaded": 22,
+  "brokenImages": 0,
+  "sizeControl": {
+    "selected": "32 px",
+    "allAppleRenderedWidths": 32
+  },
+  "responsiveWidths": [
+    1280,
+    390
+  ],
+  "horizontalOverflow": false,
+  "nativeIconModesTested": false,
+  "newIconGenerated": false,
+  "newIconAppliedToSite": false
+}

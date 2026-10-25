@@ -1,0 +1,93 @@
+[
+  {
+    "file": "assets/things-os26.jpg",
+    "source": "https://culturedcode.com/frozen/2025/09/things-os26-appicon-new-io85.jpg",
+    "articleDate": "2025-09-15",
+    "observedAt": "2026-10-25",
+    "transform": "None"
+  },
+  {
+    "file": "assets/things-before26.jpg",
+    "source": "https://culturedcode.com/frozen/2025/09/things-os26-appicon-old-io85.jpg",
+    "articleDate": "2025-09-15",
+    "observedAt": "2026-10-25",
+    "transform": "None"
+  },
+  {
+    "file": "assets/word-evolution-2025.png",
+    "source": "https://microsoft.design/wp-content/uploads/2025/09/Word-Evolution.png",
+    "articleDate": "2025-10-01",
+    "observedAt": "2026-10-25",
+    "transform": "None"
+  },
+  {
+    "file": "assets/microsoft-365-2025.png",
+    "source": "https://microsoft.design/wp-content/uploads/2025/09/Explore.png",
+    "articleDate": "2025-10-01",
+    "observedAt": "2026-10-25",
+    "transform": "None"
+  },
+  {
+    "file": "assets/bear-appstore-current.png",
+    "source": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/58/b1/2d/58b12d9a-9b95-f2b4-0c78-c7be215e5b66/AppIcon-26-0-0-1x_U007epad-0-0-0-1-0-0-85-220.png/1200x630wa.png",
+    "articleDate": null,
+    "observedAt": "2026-10-25",
+    "transform": "None"
+  },
+  {
+    "file": "assets/apple-composer-current-grid.png",
+    "source": "https://developer.apple.com/icon-composer/images/vx-poster-design_2x.png",
+    "articleDate": null,
+    "observedAt": "2026-10-25",
+    "transform": "None"
+  },
+  {
+    "file": "assets/google-calendar-current.svg",
+    "source": "https://knowledge.workspace.google.com/static/images/icons/product/calendar.svg",
+    "articleDate": null,
+    "observedAt": "2026-10-25",
+    "transform": "None"
+  },
+  {
+    "file": "assets/google-docs-current.svg",
+    "source": "https://knowledge.workspace.google.com/static/images/icons/product/docs.svg",
+    "articleDate": null,
+    "observedAt": "2026-10-25",
+    "transform": "None"
+  },
+  {
+    "file": "assets/google-gmail-current.svg",
+    "source": "https://knowledge.workspace.google.com/static/images/icons/product/gmail.svg",
+    "articleDate": null,
+    "observedAt": "2026-10-25",
+    "transform": "None"
+  },
+  {
+    "file": "assets/google-sheets-current.svg",
+    "source": "https://knowledge.workspace.google.com/static/images/icons/product/sheets.svg",
+    "articleDate": null,
+    "observedAt": "2026-10-25",
+    "transform": "None"
+  },
+  {
+    "file": "assets/photos-original-display.jpg",
+    "source": "https://developer.apple.com/icon-composer/images/vx-poster-annotation-original_2x.png",
+    "articleDate": null,
+    "observedAt": "2026-10-25",
+    "transform": "Display thumbnail, longest edge 1200px, JPEG quality 88; content unchanged"
+  },
+  {
+    "file": "assets/photos-imported-display.jpg",
+    "source": "https://developer.apple.com/icon-composer/images/vx-poster-annotation-imported_2x.png",
+    "articleDate": null,
+    "observedAt": "2026-10-25",
+    "transform": "Display thumbnail, longest edge 1200px, JPEG quality 88; content unchanged"
+  },
+  {
+    "file": "assets/photos-optimized-display.jpg",
+    "source": "https://developer.apple.com/icon-composer/images/vx-poster-annotation-optimized_2x.png",
+    "articleDate": null,
+    "observedAt": "2026-10-25",
+    "transform": "Display thumbnail, longest edge 1200px, JPEG quality 88; content unchanged"
+  }
+]
