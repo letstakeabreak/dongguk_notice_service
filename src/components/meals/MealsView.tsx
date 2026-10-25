@@ -92,7 +92,7 @@ export function MealsView({ active, locale, t, refreshVersion, onRefresh, onLoad
           <span className="sr-only">{t.mealsOriginalNote}</span>
           <span className="sr-only" role="status" aria-atomic="true">{active && !loading && !failed && data && <><span lang="ko">{restaurant?.name}</span>{" · "}{mealDateLabel(data.date, locale)}{" · "}{resultStatus}</>}</span>
           {loading ? <p className="meal-state" role="status">{t.mealsLoading}</p> : failed ? <p className="meal-state" role="alert">{t.mealsFetchError}</p> : !data?.isInSourceWeek ? <p className="meal-state">{t.weekUnconfirmed}</p> : restaurant?.status !== "available" ? <p className="meal-state">{restaurant?.status === "closed" ? t.mealsClosed : t.mealsUnavailable}</p> : (
-            <div className="meal-sections">{restaurant.meals.map((meal, index) => <MealSection key={`${meal.period}-${meal.corner}-${index}`} meal={meal} t={t} />)}</div>
+            <div className="meal-sections" key={`${restaurant.id}-${data.date}`}>{restaurant.meals.map((meal, index) => <MealSection key={`${meal.period}-${meal.corner}-${index}`} meal={meal} t={t} />)}</div>
           )}
           <a className="text-action meal-source" href={sourceUrl} target="_blank" rel="noopener noreferrer"><NoticeIcon name="external" /><span>{t.mealSource}</span></a>
           <p className="meal-meta">{t.mealDisclaimer}</p>

@@ -2,10 +2,10 @@ export class CalendarUtils {
     /**
      * Generates a Google Calendar event template URL.
      */
-    public static generateGoogleCalendarUrl(title: string, dateStr: string, link: string): string {
+    public static generateGoogleCalendarUrl(title: string, dateStr: string, link: string, dateNote?: string): string {
         const start = this.formatDateForGoogle(dateStr);
         const end = start; // Single day event
-        const details = `공지사항 전체 내용 보기: ${link}`;
+        const details = this.description(link, dateNote);
 
         return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(title)}&dates=${start}/${end}&details=${encodeURIComponent(details)}`;
     }
@@ -13,7 +13,7 @@ export class CalendarUtils {
     /**
      * Generates an .ics file content as a Data URI for Apple/Universal Calendar.
      */
-    public static generateIcsDataUri(title: string, dateStr: string, link: string): string {
+    public static generateIcsDataUri(title: string, dateStr: string, link: string, dateNote?: string): string {
         const date = this.formatDateForIcs(dateStr);
         const icsContent = [
             'BEGIN:VCALENDAR',
@@ -23,13 +23,17 @@ export class CalendarUtils {
             `DTSTART;VALUE=DATE:${date}`,
             `DTEND;VALUE=DATE:${date}`,
             `SUMMARY:${title}`,
-            `DESCRIPTION:공지사항 전체 내용 보기: ${link}`,
+            `DESCRIPTION:${this.description(link, dateNote).replace(/\\/g, '\\\\').replace(/\r?\n/g, '\\n').replace(/,/g, '\\,').replace(/;/g, '\\;')}`,
             `URL:${link}`,
             'END:VEVENT',
             'END:VCALENDAR'
         ].join('\r\n');
 
         return `data:text/calendar;charset=utf-8,${encodeURIComponent(icsContent)}`;
+    }
+
+    private static description(link: string, dateNote?: string): string {
+        return [dateNote, `공지사항 전체 내용 보기: ${link}`].filter(Boolean).join('\n\n');
     }
 
     /**

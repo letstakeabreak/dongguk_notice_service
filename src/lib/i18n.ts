@@ -1,3 +1,5 @@
+import type { NoticeCategoryKey } from "./notice-categories";
+
 export const locales = ["ko", "en", "ja", "zh-CN", "vi"] as const;
 export type Locale = (typeof locales)[number];
 
@@ -10,10 +12,15 @@ export const localeNames: Record<Locale, string> = {
 };
 
 const ko = {
+  appearance: "화면 모드",
+  themeSystem: "시스템 설정",
+  themeLight: "라이트",
+  themeDark: "다크",
   mainNavigation: "주요 네비게이션",
   universityName: "동국대학교",
   noticesHeading: "공지사항",
   generalNotices: "일반공지",
+  noticeCategory: "공지 분류",
   noticeStatistics: "공지 통계",
   allNotices: "전체 공지",
   todayNotices: "오늘의 소식",
@@ -26,6 +33,7 @@ const ko = {
   noAttachmentsMessage: "첨부파일이 없습니다.",
   attachments: "첨부파일",
   addToCalendar: "일정 추가",
+  calendarDateNote: "게시일 기준이에요. 실제 일정은 원문을 확인해 주세요.",
   googleCalendar: "Google 캘린더",
   appleCalendar: "Apple 캘린더 (.ics)",
   viewOnWebsite: "원문 보기",
@@ -76,10 +84,15 @@ export type Messages = Record<MessageKey, string>;
 export const messages: Record<Locale, Messages> = {
   ko,
   en: {
+    appearance: "Appearance",
+    themeSystem: "System",
+    themeLight: "Light",
+    themeDark: "Dark",
     mainNavigation: "Main navigation",
     universityName: "Dongguk University",
     noticesHeading: "Notices",
     generalNotices: "General notices",
+    noticeCategory: "Notice category",
     noticeStatistics: "Notice statistics",
     allNotices: "All notices",
     todayNotices: "Today’s notices",
@@ -92,6 +105,7 @@ export const messages: Record<Locale, Messages> = {
     noAttachmentsMessage: "There are no attachments.",
     attachments: "Attachments",
     addToCalendar: "Add to calendar",
+    calendarDateNote: "Uses the publication date. Check the original notice for the actual schedule.",
     googleCalendar: "Google Calendar",
     appleCalendar: "Apple Calendar (.ics)",
     viewOnWebsite: "View original",
@@ -136,10 +150,15 @@ export const messages: Record<Locale, Messages> = {
     mealsOriginalNote: "Menus, prices and hours are shown in the original Korean.",
   },
   ja: {
+    appearance: "外観",
+    themeSystem: "システム設定",
+    themeLight: "ライト",
+    themeDark: "ダーク",
     mainNavigation: "メインナビゲーション",
     universityName: "東国大学",
     noticesHeading: "お知らせ",
     generalNotices: "一般のお知らせ",
+    noticeCategory: "お知らせの分類",
     noticeStatistics: "お知らせの件数",
     allNotices: "すべてのお知らせ",
     todayNotices: "今日のお知らせ",
@@ -152,6 +171,7 @@ export const messages: Record<Locale, Messages> = {
     noAttachmentsMessage: "添付ファイルはありません。",
     attachments: "添付ファイル",
     addToCalendar: "カレンダーに追加",
+    calendarDateNote: "掲載日を使います。実際の日程は原文で確認してください。",
     googleCalendar: "Google カレンダー",
     appleCalendar: "Apple カレンダー (.ics)",
     viewOnWebsite: "原文を見る",
@@ -196,10 +216,15 @@ export const messages: Record<Locale, Messages> = {
     mealsOriginalNote: "メニュー・価格・営業時間は韓国語の原文で表示します。",
   },
   "zh-CN": {
+    appearance: "外观",
+    themeSystem: "跟随系统",
+    themeLight: "浅色",
+    themeDark: "深色",
     mainNavigation: "主导航",
     universityName: "东国大学",
     noticesHeading: "通知公告",
     generalNotices: "一般通知",
+    noticeCategory: "通知分类",
     noticeStatistics: "通知数量",
     allNotices: "全部通知",
     todayNotices: "今日通知",
@@ -212,6 +237,7 @@ export const messages: Record<Locale, Messages> = {
     noAttachmentsMessage: "没有附件。",
     attachments: "附件",
     addToCalendar: "添加到日历",
+    calendarDateNote: "使用发布日期。实际日程请查看原文。",
     googleCalendar: "Google 日历",
     appleCalendar: "Apple 日历 (.ics)",
     viewOnWebsite: "查看原文",
@@ -256,10 +282,15 @@ export const messages: Record<Locale, Messages> = {
     mealsOriginalNote: "菜单、价格和营业时间保留韩语原文。",
   },
   vi: {
+    appearance: "Giao diện",
+    themeSystem: "Theo hệ thống",
+    themeLight: "Sáng",
+    themeDark: "Tối",
     mainNavigation: "Điều hướng chính",
     universityName: "Đại học Dongguk",
     noticesHeading: "Thông báo",
     generalNotices: "Thông báo chung",
+    noticeCategory: "Loại thông báo",
     noticeStatistics: "Số lượng thông báo",
     allNotices: "Tất cả thông báo",
     todayNotices: "Thông báo hôm nay",
@@ -272,6 +303,7 @@ export const messages: Record<Locale, Messages> = {
     noAttachmentsMessage: "Không có tệp đính kèm.",
     attachments: "Tệp đính kèm",
     addToCalendar: "Thêm vào lịch",
+    calendarDateNote: "Dùng ngày đăng. Xem thông báo gốc để biết lịch thực tế.",
     googleCalendar: "Lịch Google",
     appleCalendar: "Lịch Apple (.ics)",
     viewOnWebsite: "Xem bản gốc",
@@ -315,4 +347,12 @@ export const messages: Record<Locale, Messages> = {
     mealWeekLabel: "Ngày trong thực đơn tuần chính thức",
     mealsOriginalNote: "Thực đơn, giá và giờ phục vụ được giữ nguyên bằng tiếng Hàn.",
   },
+};
+
+export const noticeCategoryLabels: Record<Locale, Record<NoticeCategoryKey, string>> = {
+  ko: { general: "일반공지", academic: "학사공지", admissions: "입시공지", scholarship: "장학공지", bid: "입찰공지", international: "국제교류공지", "international-students": "유학생공지", "academic-events": "학술공지", safety: "안전공지", events: "행사공지" },
+  en: { general: "General notices", academic: "Academic affairs", admissions: "Admissions", scholarship: "Scholarships", bid: "Bids and tenders", international: "International exchange", "international-students": "International students", "academic-events": "Academic events", safety: "Safety", events: "Events" },
+  ja: { general: "一般のお知らせ", academic: "学事のお知らせ", admissions: "入試のお知らせ", scholarship: "奨学金のお知らせ", bid: "入札のお知らせ", international: "国際交流のお知らせ", "international-students": "留学生のお知らせ", "academic-events": "学術のお知らせ", safety: "安全のお知らせ", events: "行事のお知らせ" },
+  "zh-CN": { general: "一般通知", academic: "教务通知", admissions: "招生通知", scholarship: "奖学金通知", bid: "招标通知", international: "国际交流通知", "international-students": "留学生通知", "academic-events": "学术通知", safety: "安全通知", events: "活动通知" },
+  vi: { general: "Thông báo chung", academic: "Học vụ", admissions: "Tuyển sinh", scholarship: "Học bổng", bid: "Đấu thầu", international: "Trao đổi quốc tế", "international-students": "Sinh viên quốc tế", "academic-events": "Hoạt động học thuật", safety: "An toàn", events: "Sự kiện" },
 };

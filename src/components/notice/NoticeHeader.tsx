@@ -1,5 +1,6 @@
 import { locales, localeNames, type Locale, type Messages } from "@/lib/i18n";
 import { NoticeIcon, UniversitySymbol } from "./NoticeIcon";
+import { ThemeControl } from "./ThemeControl";
 
 type Props = {
   locale: Locale;
@@ -22,9 +23,10 @@ export function NoticeHeader({ locale, t, refreshing, pushBusy, subscribed, onLo
         <button className={`text-action header-action${refreshing ? " is-refreshing" : ""}`} onClick={onRefresh} disabled={refreshing} aria-label={refreshing ? t.refreshing : t.refresh} title={t.refresh}>
           <NoticeIcon name="refresh" /><span className="header-action-label">{t.refresh}</span>
         </button>
-        <button className={`text-action header-action${subscribed ? " is-subscribed" : ""}`} onClick={onSubscribe} disabled={pushBusy || subscribed} aria-busy={pushBusy} aria-label={subscribed ? `${t.notifications}: ${t.notificationsOn}` : t.enableNotifications} title={subscribed ? t.notificationsOn : t.enableNotifications}>
+        <button className={`text-action header-action${subscribed ? " is-subscribed" : ""}`} onClick={onSubscribe} disabled={pushBusy || subscribed} aria-busy={pushBusy} aria-label={`${t.generalNotices} · ${subscribed ? `${t.notifications}: ${t.notificationsOn}` : t.enableNotifications}`} title={`${t.generalNotices} · ${subscribed ? t.notificationsOn : t.enableNotifications}`}>
           <span className="notification-icon"><NoticeIcon name="bell" /></span><span className="header-action-label">{subscribed ? t.notificationsOn : t.notifications}</span>
         </button>
+        <ThemeControl t={t} />
         <label className="locale-control">
           <NoticeIcon name="globe" />
           <span className="locale-name" lang={locale}>{localeNames[locale]}</span>

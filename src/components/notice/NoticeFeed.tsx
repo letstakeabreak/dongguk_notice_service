@@ -1,10 +1,12 @@
 import { useRef } from "react";
 import type { Notice } from "@/lib/NoticeScraper";
-import type { Messages } from "@/lib/i18n";
+import { noticeCategoryLabels, type Locale, type Messages } from "@/lib/i18n";
+import { NOTICE_CATEGORIES, type NoticeCategoryKey } from "@/lib/notice-categories";
+import { NoticeIcon } from "./NoticeIcon";
 
-type Props = { notices: Notice[]; selectedId: string | null; loading: boolean; error: boolean; t: Messages; onSelect: (notice: Notice, button: HTMLButtonElement) => void; onRefresh: () => void };
+type Props = { notices: Notice[]; category: NoticeCategoryKey; locale: Locale; selectedId: string | null; loading: boolean; error: boolean; t: Messages; onCategoryChange: (category: NoticeCategoryKey) => void; onSelect: (notice: Notice, button: HTMLButtonElement) => void; onRefresh: () => void };
 
-export function NoticeFeed({ notices, selectedId, loading, error, t, onSelect, onRefresh }: Props) {
+export function NoticeFeed({ notices, category, locale, selectedId, loading, error, t, onCategoryChange, onSelect, onRefresh }: Props) {
   const scrollTop = useRef(0);
   const lastRefresh = useRef(0);
   return (
@@ -13,7 +15,16 @@ export function NoticeFeed({ notices, selectedId, loading, error, t, onSelect, o
       if (top <= 0 && scrollTop.current > 0 && Date.now() - lastRefresh.current > 30_000) { lastRefresh.current = Date.now(); onRefresh(); }
       scrollTop.current = top;
     }}>
-      <h2 className="feed-heading">{t.generalNotices}</h2>
+      <div className="feed-heading">
+        <h2 className="sr-only">{noticeCategoryLabels[locale][category]}</h2>
+        <label className="notice-category-control">
+          <span>{noticeCategoryLabels[locale][category]}</span>
+          <span className="category-chevron"><NoticeIcon name="chevron" /></span>
+          <select aria-label={t.noticeCategory} value={category} onChange={(event) => onCategoryChange(event.target.value as NoticeCategoryKey)}>
+            {NOTICE_CATEGORIES.map(({ key }) => <option key={key} value={key}>{noticeCategoryLabels[locale][key]}</option>)}
+          </select>
+        </label>
+      </div>
       {loading ? <p className="notice-status" role="status">{t.loadingNotices}</p> : error ? (
         <div className="notice-status" role="alert"><p>{t.noticesUnavailable}</p><button className="text-action" onClick={onRefresh}>{t.refresh}</button></div>
       ) : notices.length === 0 ? <p className="notice-status" role="status">{t.emptyNotices}</p> : (

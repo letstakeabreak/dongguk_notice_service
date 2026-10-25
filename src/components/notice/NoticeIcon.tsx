@@ -4,7 +4,10 @@ export type NoticeIconName = "refresh" | "bell" | "globe" | "chevron" | "file" |
 
 export function NoticeIcon({ name }: { name: NoticeIconName }) {
   const size = name === "chevron" ? 12 : 20;
-  return <Image className="notice-icon" src={`/renewal/${name}.svg`} alt="" width={size} height={size} aria-hidden="true" />;
+  return <span className="notice-icon" style={{ width: size, height: size }} aria-hidden="true">
+    <Image className="notice-icon-light" src={`/renewal/${name}.svg`} alt="" width={size} height={size} />
+    <Image className="notice-icon-dark" src={`/renewal/dark/${name}.svg`} alt="" width={size} height={size} />
+  </span>;
 }
 
 export function UniversitySymbol() {

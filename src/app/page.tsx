@@ -2,94 +2,96 @@
 
 import { Suspense, useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { useSearchParams } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import type { Notice } from "@/lib/NoticeScraper";
-import { messages, type Locale, type MessageKey } from "@/lib/i18n";
+import { messages, noticeCategoryLabels, type Locale, type MessageKey } from "@/lib/i18n";
+import { getNoticeCategory, type NoticeCategoryKey } from "@/lib/notice-categories";
 import { NoticeHeader } from "@/components/notice/NoticeHeader";
 import { NoticeFeed } from "@/components/notice/NoticeFeed";
 import { NoticeDetail } from "@/components/notice/NoticeDetail";
 import { getPushRegistration, noticeIdFromSearch, restorePushSubscription, savePushSubscription } from "@/components/notice/notifications";
 import { MealsView } from "@/components/meals/MealsView";
 
-type DetailResult = { id: string; data?: Pick<Notice, "content" | "attachments">; error?: MessageKey };
+type DetailResult = { id: string; category: NoticeCategoryKey; data?: Pick<Notice, "content" | "attachments">; error?: MessageKey };
 
 export default function Page() {
   return <Suspense fallback={<div className="notice-app"><p className="notice-status" role="status">{messages.ko.loadingNotices}</p></div>}><Home /></Suspense>;
 }
 
 function Home() {
-  const isMeals = useSearchParams().get("view") === "meals";
+  const searchParams = useSearchParams();
+  const router = useRouter();
+  const isMeals = searchParams.get("view") === "meals";
+  const category = (getNoticeCategory(searchParams.get("category")) ?? getNoticeCategory(null)!).key;
   const [locale, setLocale] = useState<Locale>("ko");
   const t = messages[locale];
   const [mealRefreshVersion, setMealRefreshVersion] = useState(0);
   const [mealLoading, setMealLoading] = useState(true);
-  const [notices, setNotices] = useState<Notice[]>([]);
+  const [listResult, setListResult] = useState<{ category: NoticeCategoryKey; data: Notice[]; error?: boolean } | null>(null);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [detailResult, setDetailResult] = useState<DetailResult | null>(null);
   const [mobileDetail, setMobileDetail] = useState(false);
-  const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
   const [refreshVersion, setRefreshVersion] = useState(0);
-  const [listError, setListError] = useState(false);
   const [subscribed, setSubscribed] = useState(false);
   const [pushBusy, setPushBusy] = useState(false);
   const listRequest = useRef<AbortController | null>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
   const lastSelectedButton = useRef<HTMLButtonElement | null>(null);
-  const deepLinkHandled = useRef(false);
+  const currentList = listResult?.category === category ? listResult : null;
+  const notices = currentList?.data ?? [];
+  const loading = !currentList;
+  const listError = currentList?.error ?? false;
   const summary = notices.find((notice) => notice.id === selectedId) ?? null;
-  const result = detailResult?.id === summary?.id ? detailResult : null;
+  const result = detailResult?.category === category && detailResult?.id === summary?.id ? detailResult : null;
   const selectedNotice = summary ? { ...summary, ...result?.data } : null;
 
   useEffect(() => {
     document.documentElement.lang = locale;
-    document.title = `${isMeals ? t.navMeals : t.noticesHeading} · ${t.universityName}`;
-  }, [locale, isMeals, t.navMeals, t.noticesHeading, t.universityName]);
+    document.title = `${isMeals ? t.navMeals : noticeCategoryLabels[locale][category]} · ${t.universityName}`;
+  }, [locale, category, isMeals, t.navMeals, t.universityName]);
 
   useEffect(() => {
     if (isMeals) return;
     const controller = new AbortController();
     listRequest.current = controller;
-    fetch("/api/scrape", { signal: controller.signal }).then(async (response) => {
+    fetch(`/api/scrape?category=${category}`, { signal: controller.signal }).then(async (response) => {
       const payload = await response.json();
       if (controller.signal.aborted) return;
       if (!response.ok || !payload.success || !Array.isArray(payload.data)) throw new Error("Notice list unavailable");
       const latest = payload.latestNotice as Notice | null;
       const data: Notice[] = payload.data.map((notice: Notice) => latest?.id === notice.id ? { ...notice, ...latest } : notice);
-      const requestedId = !deepLinkHandled.current ? noticeIdFromSearch(window.location.search) : null;
+      const requestedId = noticeIdFromSearch(window.location.search);
       const linkedNotice = data.find((notice) => notice.id === requestedId);
-      setNotices(data);
+      setListResult({ category, data });
       setSelectedId((current) => linkedNotice?.id ?? (current && data.some((notice) => notice.id === current) ? current : data[0]?.id ?? null));
-      if (linkedNotice) setMobileDetail(true);
-      deepLinkHandled.current = true;
-      if (data.length === 0) setMobileDetail(false);
-      setListError(false);
+      setMobileDetail(!!linkedNotice);
     }).catch((error) => {
-      if (!controller.signal.aborted) { console.error("Failed to load notices:", error); setListError(true); }
+      if (!controller.signal.aborted) { console.error("Failed to load notices:", error); setListResult({ category, data: [], error: true }); }
     }).finally(() => {
-      if (!controller.signal.aborted) { setLoading(false); setRefreshing(false); }
+      if (!controller.signal.aborted) setRefreshing(false);
       if (listRequest.current === controller) listRequest.current = null;
     });
     return () => { controller.abort(); if (listRequest.current === controller) listRequest.current = null; };
-  }, [refreshVersion, isMeals]);
+  }, [refreshVersion, isMeals, category]);
 
   useEffect(() => {
     if (isMeals || !summary || summary.content) return;
     const controller = new AbortController();
     const id = summary.id;
-    fetch(`/api/scrape/${encodeURIComponent(id)}`, { signal: controller.signal }).then(async (response) => {
+    fetch(`/api/scrape/${encodeURIComponent(id)}?category=${category}`, { signal: controller.signal }).then(async (response) => {
       const payload = await response.json();
       if (controller.signal.aborted) return;
-      if (response.ok && payload.success && payload.data) setDetailResult({ id, data: payload.data });
-      else setDetailResult({ id, error: summary.attachments?.length ? "detailUnavailableAttachments" : "detailUnavailableRetry" });
+      if (response.ok && payload.success && payload.data) setDetailResult({ id, category, data: payload.data });
+      else setDetailResult({ id, category, error: summary.attachments?.length ? "detailUnavailableAttachments" : "detailUnavailableRetry" });
     }).catch((error) => {
       if (!controller.signal.aborted) {
         console.error("Failed to load notice details:", error);
-        setDetailResult({ id, error: summary.attachments?.length ? "detailUnavailableAttachments" : "detailUnavailableNetwork" });
+        setDetailResult({ id, category, error: summary.attachments?.length ? "detailUnavailableAttachments" : "detailUnavailableNetwork" });
       }
     });
     return () => controller.abort();
-  }, [summary, isMeals]);
+  }, [summary, isMeals, category]);
 
   useEffect(() => {
     if (!isMeals && mobileDetail && window.matchMedia("(max-width: 719px)").matches) headingRef.current?.focus();
@@ -134,14 +136,21 @@ function Home() {
     <div className="notice-app" lang={locale}>
       <NoticeHeader locale={locale} t={t} refreshing={isMeals ? mealLoading : refreshing || loading} pushBusy={pushBusy} subscribed={subscribed} onLocaleChange={setLocale} onRefresh={handleRefresh} onSubscribe={() => void subscribe()} />
       <nav className="primary-navigation" aria-label={t.mainNavigation}>
-        <Link className="text-action" href="/" scroll={false} aria-current={!isMeals ? "page" : undefined}>{t.navNotices}</Link>
-        <Link className="text-action" href="/?view=meals" scroll={false} aria-current={isMeals ? "page" : undefined}>{t.navMeals}</Link>
+        <Link className="text-action" href={category === "general" ? "/" : `/?category=${category}`} scroll={false} aria-current={!isMeals ? "page" : undefined}>{t.navNotices}</Link>
+        <Link className="text-action" href={`/?view=meals&category=${category}`} scroll={false} aria-current={isMeals ? "page" : undefined}>{t.navMeals}</Link>
       </nav>
       <main className={`notice-workspace${mobileDetail && selectedNotice ? " is-detail" : ""}`} hidden={isMeals}>
-        <NoticeFeed notices={notices} selectedId={selectedId} loading={loading} error={listError} t={t} onRefresh={handleRefresh} onSelect={(notice, button) => {
+        <NoticeFeed notices={notices} category={category} locale={locale} selectedId={selectedId} loading={loading} error={listError} t={t} onRefresh={handleRefresh} onCategoryChange={(nextCategory) => {
+          setMobileDetail(false);
+          lastSelectedButton.current = null;
+          router.push(nextCategory === "general" ? "/" : `/?category=${nextCategory}`, { scroll: false });
+        }} onSelect={(notice, button) => {
           lastSelectedButton.current = button;
           setSelectedId(notice.id);
           setMobileDetail(true);
+          const url = new URL(window.location.href);
+          url.searchParams.set("notice", notice.id);
+          window.history.replaceState(window.history.state, "", url);
           requestAnimationFrame(() => headingRef.current?.focus());
         }} />
         <NoticeDetail key={selectedId} notice={selectedNotice} loading={!!summary && !summary.content && !result} error={result?.error ?? null} t={t} headingRef={headingRef} onBack={() => {

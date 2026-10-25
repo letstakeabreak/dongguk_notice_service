@@ -11,13 +11,13 @@ export function NoticeDetail({ notice, loading, error, t, headingRef, onBack }: 
   const closeCalendar = () => { if (calendarRef.current) calendarRef.current.open = false; };
   const addGoogleCalendar = () => {
     if (!notice) return;
-    window.open(CalendarUtils.generateGoogleCalendarUrl(notice.title, notice.date, notice.link), "_blank", "noopener,noreferrer");
+    window.open(CalendarUtils.generateGoogleCalendarUrl(notice.title, notice.date, notice.link, t.calendarDateNote), "_blank", "noopener,noreferrer");
     closeCalendar();
   };
   const addAppleCalendar = () => {
     if (!notice) return;
     const link = document.createElement("a");
-    link.href = CalendarUtils.generateIcsDataUri(notice.title, notice.date, notice.link);
+    link.href = CalendarUtils.generateIcsDataUri(notice.title, notice.date, notice.link, t.calendarDateNote);
     link.download = `dongguk-notice-${notice.id}.ics`;
     link.click();
     closeCalendar();
@@ -27,7 +27,19 @@ export function NoticeDetail({ notice, loading, error, t, headingRef, onBack }: 
       {notice && <article className="detail-content">
         <button className="text-action back-action" onClick={onBack}><NoticeIcon name="back" />{t.backToList}</button>
         <h1 className="detail-title" lang="ko" ref={headingRef} tabIndex={-1}>{notice.title}</h1>
-        <time className="notice-date" lang="ko">{notice.date}</time><hr />
+        <div className="detail-metadata">
+          <time className="notice-date" lang="ko">{notice.date}</time>
+          <div className="detail-actions">
+            <details className="calendar-menu" ref={calendarRef} onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) closeCalendar(); }} onKeyDown={(event) => {
+              if (event.key === "Escape") { closeCalendar(); calendarRef.current?.querySelector("summary")?.focus(); }
+            }}>
+              <summary className="text-action" aria-describedby="calendar-date-note"><NoticeIcon name="calendar" /><span>{t.addToCalendar}</span></summary>
+              <div className="calendar-options"><p className="calendar-date-note" id="calendar-date-note">{t.calendarDateNote}</p><button onClick={addGoogleCalendar}>{t.googleCalendar}</button><button onClick={addAppleCalendar}>{t.appleCalendar}</button></div>
+            </details>
+            <a className="text-action source-action" href={notice.link} target="_blank" rel="noopener noreferrer"><NoticeIcon name="external" /><span>{t.viewOnWebsite}</span></a>
+          </div>
+        </div>
+        <hr />
         <span className="sr-only">{t.originalContentNote}</span>
         {loading ? <p className="notice-status detail-status" role="status">{t.loadingDetail}</p> : <>
           {error && <p className="detail-error" role="alert">{t[error]}</p>}
@@ -43,16 +55,6 @@ export function NoticeDetail({ notice, loading, error, t, headingRef, onBack }: 
             </li>)}
           </ul>
         </>}
-        <hr />
-        <div className="detail-actions">
-          <details className="calendar-menu" ref={calendarRef} onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) closeCalendar(); }} onKeyDown={(event) => {
-            if (event.key === "Escape") { closeCalendar(); calendarRef.current?.querySelector("summary")?.focus(); }
-          }}>
-            <summary className="text-action"><NoticeIcon name="calendar" /><span>{t.addToCalendar}</span></summary>
-            <div className="calendar-options"><button onClick={addGoogleCalendar}>{t.googleCalendar}</button><button onClick={addAppleCalendar}>{t.appleCalendar}</button></div>
-          </details>
-          <a className="text-action source-action" href={notice.link} target="_blank" rel="noopener noreferrer"><NoticeIcon name="external" /><span>{t.viewOnWebsite}</span></a>
-        </div>
       </article>}
     </section>
   );
