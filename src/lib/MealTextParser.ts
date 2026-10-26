@@ -47,9 +47,11 @@ export function parseDflexMealRuns(input: MealTextRun[], week: MealWeek): NonNul
     const weekdays = runs.filter(run => run.y < header.y && run.y > header.y - 40 && /^(월|화|수|목|금|토|일)요일$/.test(run.text));
     if (weekdays.length !== 5 || weekdays.sort((a, b) => a.x - b.x).some((run, index) => run.text !== '일월화수목금토'[new Date(dates[index]).getUTCDay()] + '요일' || Math.abs(run.x + run.width / 2 - centers[index]) > spacing / 4)) throw new Error('Meal weekdays mismatch');
     const labels = runs.filter(run => run.x < left && run.y < header.y - 40);
-    const prices = lines(labels).flatMap(row => {
-        const price = row.text.match(/([1-9]\d{0,2}(?:,\d{3})|[1-9]\d{2,4})원/);
-        return price ? [{ y: row.y, price: price[1] + '원' }] : [];
+    const prices = lines(labels.filter(run => /^[\d,]+$|^원$/.test(run.text))).flatMap(row => {
+        if (!row.text.includes('원')) return [];
+        const price = row.text.match(/^([1-9]\d{0,2}(?:,\d{3})*|[1-9]\d{2,4})원$/);
+        if (!price) throw new Error('Invalid meal prices');
+        return [{ y: row.y, price: price[1] + '원' }];
     });
     if (prices.length !== 3 || prices.some(row => Number(row.price.replace(/\D/g, '')) > 50_000)) throw new Error('Meal prices missing');
     const [a, b, dinner] = prices;
@@ -71,6 +73,9 @@ export function parseDflexMealRuns(input: MealTextRun[], week: MealWeek): NonNul
     };
     const lunchHours = hoursIn(upper, lower);
     const dinnerHours = hoursIn(lower, bottom);
+    const footer = runs.find(run => /알레르기/.test(run.text) && run.y < dinner.y);
+    if (!footer || footer.y >= bottom || runs.some(run => run.x + run.width / 2 >= left && run.x + run.width / 2 <= right &&
+        run.y < Math.min(...weekdays.map(day => day.y)) - 2 && run.y > footer.y + 2 && (run.y >= upper || run.y <= bottom))) throw new Error('Unassigned meal text outside sections');
     const body = runs.filter(run => run.x + run.width / 2 >= left && run.x + run.width / 2 <= right && run.y < upper && run.y > bottom);
     const columnFor = (run: MealTextRun) => centers.reduce((nearest, center, index) => Math.abs(center - run.x - run.width / 2) < Math.abs(centers[nearest] - run.x - run.width / 2) ? index : nearest, 0);
     if (body.some(run => {

@@ -54,6 +54,10 @@ assert.equal(namsan.restaurants[0].weeklyMenu.text.status, 'pending');
 assert.equal(namsan.restaurants[0].weeklyMenu.text.reason, 'ocr-not-configured');
 assert.equal(namsan.restaurants[0].meals.length, 0);
 assert.equal(namsan.restaurants[0].weeklyMenu.images.length, 1);
+const previous = get('dflex-previous', '/api/meals?source=dflex&date=2026-10-20');
+assert.equal(previous.restaurants[0].weeklyMenu.text.status, 'ready');
+assert.equal(previous.restaurants[0].weeklyMenu.text.fingerprint, '818b966f60a3bab0f3fc11b2789c1bd552931f83d0c256e5409b47dc8fd44f3d');
+assert.equal(previous.restaurants[0].meals[0].items[0], '(뚝)순살돼지갈비찜');
 for (const source of ['dflex', 'namsan']) {
     const outside = get(`${source}-outside`, `/api/meals?source=${source}&date=2026-10-31`);
     assert.equal(outside.isInSourceWeek, false);

@@ -48,9 +48,14 @@ export async function fetchWeeklyMealWithText(provider: WeeklyMealProvider, date
     const document = await fetchWeeklyMealDocument(provider, date);
     const method = provider === 'dflex' ? 'pdf-text' : 'google-vision';
     const pdf = document.attachments[0];
-    const bytes = provider === 'dflex'
-        ? pdf ? await sourceBytes(await fetchUniversityAttachment(pdf.url)) : null
-        : await sourceBytes(await fetchMealImage(provider, document.images[0].url));
+    let bytes: Uint8Array | null;
+    try {
+        bytes = provider === 'dflex'
+            ? pdf ? await sourceBytes(await fetchUniversityAttachment(pdf.url)) : null
+            : await sourceBytes(await fetchMealImage(provider, document.images[0].url));
+    } catch {
+        return { ...document, text: { status: 'unavailable', method, fingerprint: createHash('sha256').update(JSON.stringify(document)).digest('hex'), reason: 'text-source-unavailable' } };
+    }
     const fingerprint = createHash('sha256').update(bytes ?? JSON.stringify(document)).digest('hex');
     const sameDocument = previous?.sourceUrl === document.sourceUrl && previous.week.start === document.week.start && previous.week.end === document.week.end;
     if (sameDocument && previous.text?.fingerprint === fingerprint && previous.text.status === 'ready') {

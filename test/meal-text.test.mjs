@@ -74,6 +74,16 @@ test('missing prices or opening hours cannot become plausible successful section
     ]) assert.throws(() => parseDflexMealRuns(filtered, cases[0].week), /prices|hours/i);
 });
 
+test('an oversized price cannot be accepted by matching only its final digits', () => {
+    const runs = runsFor('dflex').map(run => run.text === '7,500' ? { ...run, text: '1,000,500' } : run);
+    assert.throws(() => parseDflexMealRuns(runs, cases[0].week), /price/i);
+});
+
+test('a main dish moved above the inferred section cannot silently disappear', () => {
+    const runs = runsFor('dflex').map(run => run.text === '제육볶음비빔밥' ? { ...run, y: 640 } : run);
+    assert.throws(() => parseDflexMealRuns(runs, cases[0].week), /unassigned|section/i);
+});
+
 test('an empty daily section and missing section identity fail closed', () => {
     const runs = runsFor('dflex');
     const emptyTuesdayLunch = runs.filter(run => !(run.x + run.width / 2 > 420 && run.x + run.width / 2 < 590 && run.y < 636 && run.y > 500));
@@ -88,25 +98,25 @@ test('text crossing a date-column boundary and nonfinite coordinates fail closed
     assert.throws(() => parseDflexMealRuns([{ ...runs[0], x: Number.NaN }, ...runs.slice(1)], cases[0].week), /Unsupported/i);
 });
 
-function pdfExtractor() {
+function weeklyTextModule({ document, media, recognize, reserve, configured = false } = {}) {
     const source = readFileSync(new URL('../src/lib/WeeklyMealText.ts', import.meta.url), 'utf8');
     const js = ts.transpileModule(source, { fileName: 'WeeklyMealText.cts', compilerOptions: { module: ts.ModuleKind.NodeNext, target: ts.ScriptTarget.ES2022, esModuleInterop: true } }).outputText;
     const compiled = { exports: {} };
-    vm.runInNewContext(js, { module: compiled, exports: compiled.exports, Buffer, URL, Uint8Array, AbortSignal, setTimeout, clearTimeout, process: { env: {} }, console,
+    vm.runInNewContext(js, { module: compiled, exports: compiled.exports, Buffer, URL, Uint8Array, AbortSignal, setTimeout, clearTimeout, process: { env: configured ? { GOOGLE_CLOUD_VISION_API_KEY: 'unit-test-only' } : {} }, console,
         require(name) {
             if (name === './MealTextParser') return { parseDflexMealRuns };
-            if (name === './WeeklyMealSource') return { fetchWeeklyMealDocument() { throw new Error('PDF fixture extraction must not request a board'); } };
-            if (name === './RequestSecurity') return {};
-            if (name === './MealMedia') return {};
-            if (name === './MealVision') return {};
-            if (name === './MealDocumentStore') return {};
+            if (name === './WeeklyMealSource') return { fetchWeeklyMealDocument() { if (document) return document; throw new Error('PDF fixture extraction must not request a board'); } };
+            if (name === './RequestSecurity') return { fetchUniversityAttachment: media };
+            if (name === './MealMedia') return { fetchMealImage: media };
+            if (name === './MealVision') return { recognizeNamsanMeals: recognize };
+            if (name === './MealDocumentStore') return { getMealDocumentStore: () => ({ reserveOcrRequest: reserve }) };
             return require(name);
         } }, { filename: 'src/lib/WeeklyMealText.ts', importModuleDynamically: vm.constants.USE_MAIN_CONTEXT_DEFAULT_LOADER });
-    return compiled.exports.extractDflexPdf;
+    return compiled.exports;
 }
 
 test('actual official PDF files extract the same complete menus as the captured coordinate fixtures', async () => {
-    const extractDflexPdf = pdfExtractor();
+    const { extractDflexPdf } = weeklyTextModule();
     for (const fixture of cases) {
         const bytes = new Uint8Array(readFileSync(new URL(`${fixture.name}.pdf`, fixtures)));
         const days = normalized(await extractDflexPdf(bytes, fixture.week));
@@ -116,7 +126,52 @@ test('actual official PDF files extract the same complete menus as the captured 
 });
 
 test('actual PDF extraction rejects another publication period and non-PDF bytes', async () => {
-    const extractDflexPdf = pdfExtractor();
+    const { extractDflexPdf } = weeklyTextModule();
     await assert.rejects(extractDflexPdf(new Uint8Array(readFileSync(new URL('dflex.pdf', fixtures))), cases[1].week));
     await assert.rejects(extractDflexPdf(new Uint8Array(Buffer.from('<html>not a menu</html>')), cases[0].week));
+});
+
+test('failed replacement media keeps the new original document without previous dishes or OCR calls', async () => {
+    for (const provider of ['dflex', 'namsan']) for (const failure of ['transport', 'oversized']) {
+        const origin = provider === 'dflex' ? 'https://www.dongguk.edu' : 'https://dorm.dongguk.edu';
+        const board = provider === 'dflex' ? 'FOODDFLEX' : 'food';
+        const document = {
+            title: 'Replacement weekly menu', publishedDate: '2026-10-27', week: cases[0].week,
+            sourceUrl: `${origin}/article/${board}/detail/222`,
+            images: [{ url: `${origin}/replacement.png`, alt: 'Replacement menu' }],
+            attachments: [{ url: `${origin}/replacement.pdf`, name: 'Replacement menu.pdf' }],
+        };
+        const previous = {
+            ...document, title: 'Previous weekly menu', sourceUrl: `${origin}/article/${board}/detail/111`,
+            days: [{ date: '2026-10-27', meals: [{ period: '중식', corner: '', status: 'available', items: ['Old dish must not survive'], price: '6,500원', hours: ['11:30~14:00'] }] }],
+            text: { status: 'ready', method: provider === 'dflex' ? 'pdf-text' : 'google-vision', fingerprint: 'a'.repeat(64) },
+        };
+        let mediaCalls = 0;
+        let ocrCalls = 0;
+        let reservations = 0;
+        const { fetchWeeklyMealWithText } = weeklyTextModule({
+            document, configured: true,
+            media: async () => {
+                mediaCalls++;
+                if (failure === 'transport') throw new Error('Replacement download failed');
+                return new Response('too large', { headers: { 'content-length': String(4 * 1024 * 1024 + 1) } });
+            },
+            recognize: async () => { ocrCalls++; throw new Error('OCR must not receive failed source media'); },
+            reserve: async () => { reservations++; return true; },
+        });
+        const result = normalized(await fetchWeeklyMealWithText(provider, '2026-10-27', previous));
+        assert.equal(mediaCalls, 1);
+        assert.equal(result.sourceUrl, document.sourceUrl);
+        assert.equal(result.title, document.title);
+        assert.deepEqual(result.images, document.images);
+        assert.deepEqual(result.attachments, document.attachments);
+        assert.equal(Object.hasOwn(result, 'days'), false);
+        assert.equal(result.text.status, 'unavailable');
+        assert.equal(result.text.reason, 'text-source-unavailable');
+        assert.match(result.text.fingerprint, /^[a-f0-9]{64}$/);
+        assert.notEqual(result.text.fingerprint, previous.text.fingerprint);
+        assert.equal(JSON.stringify(result).includes('Old dish must not survive'), false);
+        assert.equal(ocrCalls, 0);
+        assert.equal(reservations, 0);
+    }
 });
