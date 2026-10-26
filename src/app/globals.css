@@ -211,6 +211,14 @@ button:disabled { cursor: default; }
 .meal-mobile-only { display: none; }
 .meal-restaurant-select { position: relative; align-items: center; gap: var(--space-8); min-height: 44px; padding: 0 var(--space-8); font-size: 14px; font-weight: 500; line-height: 22px; }
 .meal-source-meta { display: flex; flex-direction: column; }
+.meal-refresh-notice { padding: var(--space-12); border: 1px solid var(--card-border); }
+.meal-original { min-width: 0; }
+.meal-original > summary { justify-content: space-between; color: var(--accent-text); list-style: none; cursor: pointer; white-space: normal; }
+.meal-original > summary::-webkit-details-marker { display: none; }
+.meal-original > summary > span:not(.notice-icon) { min-width: 0; overflow-wrap: anywhere; }
+.meal-original[open] > summary .notice-icon { transform: rotate(180deg); }
+.meal-original-content { display: flex; flex-direction: column; gap: var(--space-12); padding-top: var(--space-12); }
+.meal-original:not([open]) > .meal-original-content { display: none; }
 .weekly-meal-menu, .weekly-meal-figure { display: flex; flex-direction: column; gap: var(--space-12); min-width: 0; }
 .weekly-meal-menu h3 { margin: 0; font-size: 14px; font-weight: 500; line-height: 22px; }
 .weekly-meal-figure { margin: 0; }

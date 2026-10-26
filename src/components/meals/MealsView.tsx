@@ -14,13 +14,14 @@ const providerFor = (id: MealRestaurant["id"]): MealProvider => id === "namsan" 
 const menuImageUrl = (provider: WeeklyMealProvider, url: string) => "/api/meals/image?" + new URLSearchParams({ source: provider, url });
 const weekLabel = (menu: WeeklyMealDocument) => menu.week.start.replaceAll("-", ".") + " – " + menu.week.end.replaceAll("-", ".");
 
-function MealSection({ meal, t }: { meal: Meal; t: Messages }) {
+function MealSection({ meal, t, showHours = false }: { meal: Meal; t: Messages; showHours?: boolean }) {
   return (
     <section className="meal-section">
       <div className="meal-label-price" lang="ko">
         <h3>{[meal.period, meal.corner].filter(Boolean).join(" · ")}</h3>
         {meal.price && <span className="meal-price">{meal.price}</span>}
       </div>
+      {showHours && meal.hours.length > 0 && <p className="meal-meta" lang="ko">{meal.hours.join(" · ")}</p>}
       {meal.status === "available" ? <ul className="meal-items" lang="ko">{meal.items.map((item, index) => <li key={index + "-" + item}>{item}</li>)}</ul> : <p className="meal-meta">{meal.status === "closed" ? t.mealsClosed : t.mealsUnavailable}</p>}
     </section>
   );
@@ -44,7 +45,7 @@ function WeeklyMenu({ active, menu, provider, restaurantName, t }: { active: boo
     {menu.images.map((item, index) => <figure className="weekly-meal-figure" key={item.url}>
       {failedImages.includes(item.url) ? <p className="meal-state" role="alert">{t.mealImageLoadError}</p> : (
         // eslint-disable-next-line @next/next/no-img-element -- Official images have variable intrinsic dimensions and use a validated same-origin proxy.
-        <img className="weekly-meal-image" src={menuImageUrl(provider, item.url)} alt={imageAlt} onError={() => failed(item.url)} />
+        <img className="weekly-meal-image" src={menuImageUrl(provider, item.url)} alt={imageAlt} loading="lazy" onError={() => failed(item.url)} />
       )}
       <button type="button" className="text-action meal-image-expand" disabled={failedImages.includes(item.url)} aria-haspopup="dialog" onClick={(event) => {
         returnFocus.current = event.currentTarget;
@@ -87,6 +88,8 @@ export function MealsView({ active, locale, t, refreshVersion, onRefresh, onLoad
   const data = payload?.success ? payload : null;
   const restaurant = data?.restaurants.find((item) => item.id === restaurantId);
   const weeklyMenu = restaurant?.weeklyMenu;
+  const hasDailyMenu = !!weeklyMenu && !!data?.isInSourceWeek && !!restaurant?.meals.length;
+  const checkedAt = data?.collection?.checkedAt;
   const options = [
     { value: "sangrok-3f", label: "상록원3층식당", lang: "ko" },
     { value: "sangrok-2f", label: "상록원2층식당", lang: "ko" },
@@ -148,11 +151,25 @@ export function MealsView({ active, locale, t, refreshVersion, onRefresh, onLoad
             <p className="meal-meta">{t.mealPublishedPeriod} · {weekLabel(weeklyMenu)}</p>
             <p className="meal-meta">{t.mealPublishedDate} · {weeklyMenu.publishedDate.replaceAll("-", ".")}</p>
           </div> : <p className="meal-meta">{t.officialMeals} · {data.sourceDate.replaceAll("-", ".")}</p>)}
+          {data?.collection?.stale && checkedAt && <p className="meal-meta meal-refresh-notice" role="status">{t.mealRefreshDelayed}<br />{t.mealLastChecked} · <time dateTime={checkedAt}>{new Intl.DateTimeFormat(locale, { timeZone: "Asia/Seoul", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hour12: false, timeZoneName: "short" }).format(new Date(checkedAt))}</time></p>}
           <span className="sr-only">{t.mealsOriginalNote}</span>
           <span className="sr-only" role="status" aria-atomic="true">{active && !loading && !failed && data && <><span lang="ko">{restaurant?.name}</span>{" · "}{mealDateLabel(data.date, locale)}{" · "}{resultStatus}</>}</span>
           {loading ? <p className="meal-state" role="status">{t.mealsLoading}</p> : failed ? <p className="meal-state" role="alert">{t.mealsFetchError}</p> : weeklyMenu && provider !== "sangrok" ? <>
             {!data?.isInSourceWeek && <p className="meal-state meal-reference-notice" role="status">{t.mealDateOutsideRange}<br />{t.mealLatestReference}</p>}
-            <WeeklyMenu key={provider + ":" + weeklyMenu.sourceUrl + ":" + refreshVersion} active={active} menu={weeklyMenu} provider={provider} restaurantName={restaurantName} t={t} />
+            {hasDailyMenu && restaurant && data ? <>
+              {weeklyMenu.text?.method === "google-vision" && <p className="meal-meta">{t.mealRecognizedTextNote}</p>}
+              <div className="meal-sections" key={restaurant.id + "-" + data.date}>{restaurant.meals.map((meal, index) => <MealSection key={meal.period + "-" + meal.corner + "-" + index} meal={meal} t={t} showHours />)}</div>
+              <details className="meal-original" key={provider + ":" + weeklyMenu.sourceUrl + ":" + refreshVersion}>
+                <summary className="text-action"><span>{t.mealOriginalWeeklyMenu}</span><NoticeIcon name="chevron" /></summary>
+                <div className="meal-original-content">
+                  <p className="meal-meta">{t.mealOriginalDetailsNote}</p>
+                  <WeeklyMenu active={active} menu={weeklyMenu} provider={provider} restaurantName={restaurantName} t={t} />
+                </div>
+              </details>
+            </> : <>
+              {data?.isInSourceWeek && <p className="meal-meta">{weeklyMenu.text?.status === "pending" ? t.mealTextPending : t.mealTextUnavailable}</p>}
+              <WeeklyMenu key={provider + ":" + weeklyMenu.sourceUrl + ":" + refreshVersion} active={active} menu={weeklyMenu} provider={provider} restaurantName={restaurantName} t={t} />
+            </>}
           </> : !data?.isInSourceWeek ? <p className="meal-state">{t.weekUnconfirmed}</p> : restaurant?.status !== "available" ? <p className="meal-state">{restaurant?.status === "closed" ? t.mealsClosed : t.mealsUnavailable}</p> : (
             <div className="meal-sections" key={restaurant.id + "-" + data.date}>{restaurant.meals.map((meal, index) => <MealSection key={meal.period + "-" + meal.corner + "-" + index} meal={meal} t={t} />)}</div>
           )}
