@@ -3,6 +3,10 @@
 대상: **Miro's projects / dongguk-notice-service** (`prj_rckTDgOGtnCHXxnDm1g5OOl2Kb3o`).
 운영 주소: https://dongguk-notice-service.vercel.app
 
+## 2026-10-27 날짜별 식단 텍스트·저장·갱신
+
+`dpl_6feGV3zWEEFzoVUBoh5dvFQzrLPD` / 소스 `bcfb5f7005462845eb8395f8d7e0f874fd0d3e0f`를 준비 검증한 뒤 운영으로 승격했다. 기본 브랜치에도 검증 소스를 반영했고 식단 갱신 workflow의 등록과 실제 수동 실행을 확인했다. D-flex는 PDF 글자를 날짜별로 표시하며 남산학사는 OCR 인증 보류로 원본 표를 유지한다. [전체 검증·경계](MEAL_TEXT_PIPELINE_20261027_KO.md).
+
 ## 남산학사·D-flex 식단 후속 배포
 
 현재 UI·API는 `dpl_Bw6WbHChSyDQHQDaKgYR1DFYVUB4`(소스 `d2ca94f`)다. 두 식당의 공식 주간표를 사이트 안에서 확대해 보고 PDF를 내려받도록 연결했다. 단위 88개·API 통합 9개, 준비/운영 HTTP 각 14개와 실제 브라우저 확인을 마쳤다. [파이프라인과 검증 기록](MEAL_PROVIDERS_20261026_KO.md). 아래 ID는 이전 배포 단계다.

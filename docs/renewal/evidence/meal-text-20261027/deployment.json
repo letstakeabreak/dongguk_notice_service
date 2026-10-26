@@ -1,0 +1,26 @@
+{
+  "recordedAt": "2026-10-26T17:01:22.187Z",
+  "projectId": "prj_rckTDgOGtnCHXxnDm1g5OOl2Kb3o",
+  "teamId": "team_0clUjTbkxpD7Bdmlx4QyXqin",
+  "deploymentId": "dpl_6feGV3zWEEFzoVUBoh5dvFQzrLPD",
+  "sourceCommit": "bcfb5f7005462845eb8395f8d7e0f874fd0d3e0f",
+  "productionUrl": "https://dongguk-notice-service.vercel.app/?view=meals",
+  "stagedUrl": "https://dongguk-notice-service-6bqcsftvq-miros-projects-2a08ca58.vercel.app",
+  "state": "READY",
+  "region": "icn1",
+  "defaultBranch": "main",
+  "defaultBranchCommit": "bcfb5f7005462845eb8395f8d7e0f874fd0d3e0f",
+  "tests": 125,
+  "routeTests": 10,
+  "httpChecks": {
+    "local": 13,
+    "staged": 13,
+    "production": 13
+  },
+  "ocr": {
+    "status": "not-connected-user-deferred",
+    "cloudProject": "dongguk-notice-service",
+    "actualApiCalls": 0
+  },
+  "workflowRun": 40363926481
+}

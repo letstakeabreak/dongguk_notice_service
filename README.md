@@ -8,6 +8,7 @@
 - 디자인 및 Figma: [디자인 기록](docs/renewal/DESIGN_KO.md)
 - 공통 UI 에셋·선택 메뉴·첨부파일 표시: [커스텀 컨트롤 기록](docs/renewal/CUSTOM_CONTROLS_20261026_KO.md)
 - 식단 수집·원본 표·확대·PDF: [남산학사·D-flex 파이프라인](docs/renewal/MEAL_PROVIDERS_20261026_KO.md)
+- 날짜별 식단 텍스트·저장·정기 갱신: [텍스트 수집 기록](docs/renewal/MEAL_TEXT_PIPELINE_20261027_KO.md). D-flex 텍스트 제공, 남산학사 OCR 연결은 보류 중.
 - 연꽃 아이콘 후보: [Figma 레이어·Icon Composer 원본·6개 외형](design/lotus-icon-20261026/README_KO.md). 운영 아이콘과 별도로 검토 중.
 
 ## 실행과 검증

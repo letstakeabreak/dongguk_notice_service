@@ -1,0 +1,537 @@
+{
+  "at": "2026-10-26T16:54:22.795Z",
+  "base": "http://127.0.0.1:3000",
+  "mode": "local",
+  "checks": 13,
+  "result": "passed",
+  "observations": [
+    {
+      "label": "home",
+      "path": "/?view=meals",
+      "status": 200,
+      "ms": 33
+    },
+    {
+      "label": "dflex-2026-10-26",
+      "path": "/api/meals?source=dflex&date=2026-10-26",
+      "status": 200,
+      "ms": 304,
+      "collection": {
+        "checkedAt": "2026-10-26T16:37:58.760Z",
+        "stale": false,
+        "refreshError": false
+      },
+      "sourceWeek": {
+        "start": "2026-10-26",
+        "end": "2026-10-30"
+      },
+      "text": {
+        "status": "ready",
+        "method": "pdf-text",
+        "fingerprint": "bb5881d1c2a5b1d284591e59196df3153386e785bd1f8449f5292ef4f23e5b65"
+      },
+      "meals": [
+        {
+          "period": "중식",
+          "corner": "일반식 · A코너",
+          "status": "available",
+          "items": [
+            "(뚝)순살감자탕",
+            "&수제비사리",
+            "쌀밥",
+            "새우커틀렛",
+            "피망잡채",
+            "배추김치"
+          ],
+          "price": "6,500원",
+          "hours": [
+            "11:30~14:00"
+          ]
+        },
+        {
+          "period": "중식",
+          "corner": "특별식 · B코너",
+          "status": "available",
+          "items": [
+            "고구마카레라이스",
+            "&그릴소시지구이",
+            "미역국",
+            "메추리알장조림",
+            "올리브샐러드",
+            "배추김치"
+          ],
+          "price": "7,500원",
+          "hours": [
+            "11:30~14:00"
+          ]
+        },
+        {
+          "period": "석식",
+          "corner": "",
+          "status": "available",
+          "items": [
+            "(뚝)돼지고기김치찌개",
+            "&라면사리",
+            "쌀밥&계란후라이",
+            "꼬마돈가스",
+            "매콤떡볶이",
+            "무말랭이무침"
+          ],
+          "price": "6,500원",
+          "hours": [
+            "17:00~19:00",
+            "Last Order 18:30"
+          ]
+        }
+      ]
+    },
+    {
+      "label": "dflex-2026-10-27",
+      "path": "/api/meals?source=dflex&date=2026-10-27",
+      "status": 200,
+      "ms": 67,
+      "collection": {
+        "checkedAt": "2026-10-26T16:37:58.760Z",
+        "stale": false,
+        "refreshError": false
+      },
+      "sourceWeek": {
+        "start": "2026-10-26",
+        "end": "2026-10-30"
+      },
+      "text": {
+        "status": "ready",
+        "method": "pdf-text",
+        "fingerprint": "bb5881d1c2a5b1d284591e59196df3153386e785bd1f8449f5292ef4f23e5b65"
+      },
+      "meals": [
+        {
+          "period": "중식",
+          "corner": "일반식 · A코너",
+          "status": "available",
+          "items": [
+            "제육볶음비빔밥",
+            "멸치육수떡국",
+            "오징어핫바",
+            "새송이버섯볶음",
+            "배추김치"
+          ],
+          "price": "6,500원",
+          "hours": [
+            "11:30~14:00"
+          ]
+        },
+        {
+          "period": "중식",
+          "corner": "특별식 · B코너",
+          "status": "available",
+          "items": [
+            "고구마카레라이스",
+            "&그릴소시지구이",
+            "미역국",
+            "메추리알장조림",
+            "올리브샐러드",
+            "배추김치"
+          ],
+          "price": "7,500원",
+          "hours": [
+            "11:30~14:00"
+          ]
+        },
+        {
+          "period": "석식",
+          "corner": "",
+          "status": "available",
+          "items": [
+            "뚝배기불고기",
+            "&당면사리",
+            "쌀밥",
+            "삼색계란찜",
+            "오이생채",
+            "배추김치"
+          ],
+          "price": "6,500원",
+          "hours": [
+            "17:00~19:00",
+            "Last Order 18:30"
+          ]
+        }
+      ]
+    },
+    {
+      "label": "dflex-2026-10-28",
+      "path": "/api/meals?source=dflex&date=2026-10-28",
+      "status": 200,
+      "ms": 64,
+      "collection": {
+        "checkedAt": "2026-10-26T16:37:58.760Z",
+        "stale": false,
+        "refreshError": false
+      },
+      "sourceWeek": {
+        "start": "2026-10-26",
+        "end": "2026-10-30"
+      },
+      "text": {
+        "status": "ready",
+        "method": "pdf-text",
+        "fingerprint": "bb5881d1c2a5b1d284591e59196df3153386e785bd1f8449f5292ef4f23e5b65"
+      },
+      "meals": [
+        {
+          "period": "중식",
+          "corner": "일반식 · A코너",
+          "status": "available",
+          "items": [
+            "(뚝)매콤치즈불닭",
+            "&라면사리",
+            "쌀밥",
+            "비엔나소시지채소볶음",
+            "콩나물부추무침",
+            "배추김치"
+          ],
+          "price": "6,500원",
+          "hours": [
+            "11:30~14:00"
+          ]
+        },
+        {
+          "period": "중식",
+          "corner": "특별식 · B코너",
+          "status": "available",
+          "items": [
+            "마제소바&반숙란",
+            "계란볶음밥",
+            "왕교자만두튀김",
+            "배추김치",
+            "음료(사과주스)"
+          ],
+          "price": "7,500원",
+          "hours": [
+            "11:30~14:00"
+          ]
+        },
+        {
+          "period": "석식",
+          "corner": "",
+          "status": "available",
+          "items": [
+            "(뚝)나가사키짬뽕탕",
+            "&중화면사리",
+            "쌀밥",
+            "깐풍기",
+            "미역줄기볶음",
+            "배추김치"
+          ],
+          "price": "6,500원",
+          "hours": [
+            "17:00~19:00",
+            "Last Order 18:30"
+          ]
+        }
+      ]
+    },
+    {
+      "label": "dflex-2026-10-29",
+      "path": "/api/meals?source=dflex&date=2026-10-29",
+      "status": 200,
+      "ms": 66,
+      "collection": {
+        "checkedAt": "2026-10-26T16:37:58.760Z",
+        "stale": false,
+        "refreshError": false
+      },
+      "sourceWeek": {
+        "start": "2026-10-26",
+        "end": "2026-10-30"
+      },
+      "text": {
+        "status": "ready",
+        "method": "pdf-text",
+        "fingerprint": "bb5881d1c2a5b1d284591e59196df3153386e785bd1f8449f5292ef4f23e5b65"
+      },
+      "meals": [
+        {
+          "period": "중식",
+          "corner": "일반식 · A코너",
+          "status": "available",
+          "items": [
+            "뚝)우삼겹순두부찌개",
+            "&쫄면사리",
+            "쌀밥",
+            "데리야끼미트볼조림",
+            "파프리카감자채볶음",
+            "배추김치"
+          ],
+          "price": "6,500원",
+          "hours": [
+            "11:30~14:00"
+          ]
+        },
+        {
+          "period": "중식",
+          "corner": "특별식 · B코너",
+          "status": "available",
+          "items": [
+            "꼬치어묵우동",
+            "김치볶음밥",
+            "등심돈가스",
+            "양배추샐러드&검은깨D",
+            "단무지/배추김치"
+          ],
+          "price": "7,500원",
+          "hours": [
+            "11:30~14:00"
+          ]
+        },
+        {
+          "period": "석식",
+          "corner": "",
+          "status": "available",
+          "items": [
+            "(뚝)제육고추장볶음",
+            "콩나물&당면사리",
+            "쌀밥",
+            "집게맛살튀김",
+            "숙주나물",
+            "배추김치"
+          ],
+          "price": "6,500원",
+          "hours": [
+            "17:00~19:00",
+            "Last Order 18:30"
+          ]
+        }
+      ]
+    },
+    {
+      "label": "dflex-2026-10-30",
+      "path": "/api/meals?source=dflex&date=2026-10-30",
+      "status": 200,
+      "ms": 124,
+      "collection": {
+        "checkedAt": "2026-10-26T16:37:58.760Z",
+        "stale": false,
+        "refreshError": false
+      },
+      "sourceWeek": {
+        "start": "2026-10-26",
+        "end": "2026-10-30"
+      },
+      "text": {
+        "status": "ready",
+        "method": "pdf-text",
+        "fingerprint": "bb5881d1c2a5b1d284591e59196df3153386e785bd1f8449f5292ef4f23e5b65"
+      },
+      "meals": [
+        {
+          "period": "중식",
+          "corner": "일반식 · A코너",
+          "status": "available",
+          "items": [
+            "(뚝)주꾸미샤브샤브",
+            "&칼국수사리",
+            "쌀밥",
+            "계란장조림",
+            "매콤어묵볶음",
+            "배추김치"
+          ],
+          "price": "6,500원",
+          "hours": [
+            "11:30~14:00"
+          ]
+        },
+        {
+          "period": "중식",
+          "corner": "특별식 · B코너",
+          "status": "available",
+          "items": [
+            "꼬치어묵우동",
+            "김치볶음밥",
+            "등심돈가스",
+            "양배추샐러드&검은깨D",
+            "단무지/배추김치"
+          ],
+          "price": "7,500원",
+          "hours": [
+            "11:30~14:00"
+          ]
+        },
+        {
+          "period": "석식",
+          "corner": "",
+          "status": "available",
+          "items": [
+            "잡채밥&자장소스",
+            "얼큰콩나물국",
+            "탕수육",
+            "마카로니콘샐러드",
+            "배추김치"
+          ],
+          "price": "6,500원",
+          "hours": [
+            "17:00~19:00",
+            "Last Order 18:30"
+          ]
+        }
+      ]
+    },
+    {
+      "label": "namsan-pending",
+      "path": "/api/meals?source=namsan&date=2026-10-27",
+      "status": 200,
+      "ms": 80,
+      "collection": {
+        "checkedAt": "2026-10-26T16:37:59.429Z",
+        "stale": false,
+        "refreshError": false
+      },
+      "sourceWeek": {
+        "start": "2026-10-26",
+        "end": "2026-10-30"
+      },
+      "text": {
+        "status": "pending",
+        "method": "google-vision",
+        "fingerprint": "cb81e5b119459533de61719776e713eaa1972510301de5fc79f58e76626b6b5c",
+        "reason": "ocr-not-configured"
+      },
+      "meals": []
+    },
+    {
+      "label": "dflex-previous",
+      "path": "/api/meals?source=dflex&date=2026-10-20",
+      "status": 200,
+      "ms": 69,
+      "collection": {
+        "checkedAt": "2026-10-26T16:54:00.910Z",
+        "stale": false,
+        "refreshError": false
+      },
+      "sourceWeek": {
+        "start": "2026-10-19",
+        "end": "2026-10-23"
+      },
+      "text": {
+        "status": "ready",
+        "method": "pdf-text",
+        "fingerprint": "818b966f60a3bab0f3fc11b2789c1bd552931f83d0c256e5409b47dc8fd44f3d"
+      },
+      "meals": [
+        {
+          "period": "중식",
+          "corner": "일반식 · A코너",
+          "status": "available",
+          "items": [
+            "(뚝)순살돼지갈비찜",
+            "&당면사리",
+            "쌀밥",
+            "양파떡갈비구이",
+            "시오콘부오이무침",
+            "배추김치"
+          ],
+          "price": "6,500원",
+          "hours": [
+            "11:30~14:00"
+          ]
+        },
+        {
+          "period": "중식",
+          "corner": "특별식 · B코너",
+          "status": "available",
+          "items": [
+            "함박오므라이스",
+            "&해쉬브라운",
+            "콩나물국",
+            "로제소스떡볶이",
+            "그린샐러드&발사믹D",
+            "배추김치"
+          ],
+          "price": "7,500원",
+          "hours": [
+            "11:30~14:00"
+          ]
+        },
+        {
+          "period": "석식",
+          "corner": "",
+          "status": "available",
+          "items": [
+            "(뚝)채선당샤브전골",
+            "&칼국수사리",
+            "쌀밥",
+            "청파래생선가스",
+            "유채나물",
+            "배추김치"
+          ],
+          "price": "6,500원",
+          "hours": [
+            "17:00~19:00",
+            "Last Order 18:30"
+          ]
+        }
+      ]
+    },
+    {
+      "label": "dflex-outside",
+      "path": "/api/meals?source=dflex&date=2026-10-31",
+      "status": 200,
+      "ms": 69,
+      "collection": {
+        "checkedAt": "2026-10-26T16:37:58.760Z",
+        "stale": false,
+        "refreshError": false
+      },
+      "sourceWeek": {
+        "start": "2026-10-26",
+        "end": "2026-10-30"
+      },
+      "text": {
+        "status": "ready",
+        "method": "pdf-text",
+        "fingerprint": "bb5881d1c2a5b1d284591e59196df3153386e785bd1f8449f5292ef4f23e5b65"
+      },
+      "meals": []
+    },
+    {
+      "label": "namsan-outside",
+      "path": "/api/meals?source=namsan&date=2026-10-31",
+      "status": 200,
+      "ms": 69,
+      "collection": {
+        "checkedAt": "2026-10-26T16:37:59.429Z",
+        "stale": false,
+        "refreshError": false
+      },
+      "sourceWeek": {
+        "start": "2026-10-26",
+        "end": "2026-10-30"
+      },
+      "text": {
+        "status": "pending",
+        "method": "google-vision",
+        "fingerprint": "cb81e5b119459533de61719776e713eaa1972510301de5fc79f58e76626b6b5c",
+        "reason": "ocr-not-configured"
+      },
+      "meals": []
+    },
+    {
+      "label": "refresh-unauthorized",
+      "path": "/api/meals/refresh",
+      "status": 401,
+      "ms": 18
+    },
+    {
+      "label": "invalid-date",
+      "path": "/api/meals?source=dflex&date=2026-02-30",
+      "status": 400,
+      "ms": 13
+    },
+    {
+      "label": "ambiguous-source",
+      "path": "/api/meals?source=dflex&source=namsan",
+      "status": 400,
+      "ms": 12
+    }
+  ]
+}

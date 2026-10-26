@@ -1,5 +1,7 @@
 # 남산학사·D-flex 식단 파이프라인
 
+2026-10-27 후속: [날짜별 텍스트·Redis 저장·갱신 기록](MEAL_TEXT_PIPELINE_20261027_KO.md). 아래는 이미지·PDF를 처음 연결한 시점의 기록이며, D-flex의 현재 표시와 수집 캐시는 후속 문서를 기준으로 읽는다.
+
 2026-10-26. 식당 선택의 고정 5항목에서 상록원 3곳, 남산학사, D-flex 식단을 사이트 안에서 확인하도록 연결했다. [Figma 선행 화면](https://www.figma.com/design/EpPPumw1rAiFW8B5bWLxG3?node-id=102-1136)과 [UI 제작 기록](evidence/meal-providers-20261026/UI_KO.md)을 기준으로 구현했다.
 
 ## 원본과 표시 방식

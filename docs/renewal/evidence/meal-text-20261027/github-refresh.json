@@ -1,0 +1,100 @@
+{
+  "registration": {
+    "html_url": "https://github.com/letstakeabreak/dongguk_notice_service/blob/main/.github/workflows/meal-refresh.yml",
+    "id": 397315675,
+    "name": "Refresh Official Meal Menus",
+    "path": ".github/workflows/meal-refresh.yml",
+    "state": "active"
+  },
+  "run": {
+    "conclusion": "success",
+    "createdAt": "2026-10-26T16:56:32Z",
+    "headSha": "bcfb5f7005462845eb8395f8d7e0f874fd0d3e0f",
+    "jobs": [
+      {
+        "completedAt": "2026-10-26T16:56:40Z",
+        "conclusion": "success",
+        "databaseId": 121716384147,
+        "name": "refresh",
+        "startedAt": "2026-10-26T16:56:36Z",
+        "status": "completed",
+        "steps": [
+          {
+            "completedAt": "2026-10-26T16:56:37Z",
+            "conclusion": "success",
+            "name": "Set up job",
+            "number": 1,
+            "startedAt": "2026-10-26T16:56:37Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-10-26T16:56:39Z",
+            "conclusion": "success",
+            "name": "Refresh Namsan and D-flex menus",
+            "number": 2,
+            "startedAt": "2026-10-26T16:56:37Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-10-26T16:56:39Z",
+            "conclusion": "success",
+            "name": "Complete job",
+            "number": 3,
+            "startedAt": "2026-10-26T16:56:39Z",
+            "status": "completed"
+          }
+        ],
+        "url": "https://github.com/letstakeabreak/dongguk_notice_service/actions/runs/40363926481/job/121716384147"
+      }
+    ],
+    "status": "completed",
+    "updatedAt": "2026-10-26T16:56:41Z",
+    "url": "https://github.com/letstakeabreak/dongguk_notice_service/actions/runs/40363926481"
+  },
+  "response": {
+    "success": true,
+    "date": "2026-10-27",
+    "results": [
+      {
+        "provider": "namsan",
+        "success": true,
+        "state": "refreshed",
+        "storage": "redis",
+        "stale": false,
+        "refreshError": false,
+        "fetchedAt": "2026-10-26T16:37:59.429Z",
+        "lastCheckedAt": "2026-10-26T16:56:38.785Z",
+        "lastAttemptAt": "2026-10-26T16:56:38.785Z",
+        "fingerprint": "826fedf7d1cb81f5f31b67b3fc45fc2ccae76807f591351dfd8752d65046ced4",
+        "sourceUrl": "https://dorm.dongguk.edu/article/food/detail/216072",
+        "week": {
+          "start": "2026-10-26",
+          "end": "2026-10-30"
+        }
+      },
+      {
+        "provider": "dflex",
+        "success": true,
+        "state": "refreshed",
+        "storage": "redis",
+        "stale": false,
+        "refreshError": false,
+        "fetchedAt": "2026-10-26T16:37:58.760Z",
+        "lastCheckedAt": "2026-10-26T16:56:38.922Z",
+        "lastAttemptAt": "2026-10-26T16:56:38.922Z",
+        "fingerprint": "62f44b58ce11fea7e4d4cb875e96ffb3306ddb909b59aad35e5f66b309d70fae",
+        "sourceUrl": "https://www.dongguk.edu/article/FOODDFLEX/detail/26766712",
+        "week": {
+          "start": "2026-10-26",
+          "end": "2026-10-30"
+        }
+      }
+    ]
+  },
+  "firstAttempt": {
+    "runId": 40363662701,
+    "conclusion": "failure",
+    "reason": "HTTP 404 before the new route was promoted"
+  },
+  "verificationScope": "workflow_dispatch succeeded; future scheduled executions have not been observed"
+}
