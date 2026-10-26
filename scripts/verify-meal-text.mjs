@@ -1,7 +1,7 @@
 // Frozen acceptance checks for the official 2026-10-26..30 menus.
-const { spawnSync } = require('node:child_process');
-const { readFileSync, writeFileSync } = require('node:fs');
-const assert = require('node:assert/strict');
+import { spawnSync } from 'node:child_process';
+import { readFileSync, writeFileSync } from 'node:fs';
+import assert from 'node:assert/strict';
 const base = process.argv[2];
 const mode = process.argv[3];
 assert.ok(['local', 'staged', 'production'].includes(mode));
