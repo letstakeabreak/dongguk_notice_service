@@ -1,21 +1,18 @@
-import { useEffect, useState } from "react";
-import type { Meal, MealRestaurant, MealsResponse } from "@/types/meals";
+import { useEffect, useId, useRef, useState } from "react";
+import type { Meal, MealProvider, MealRestaurant, MealsResponse, WeeklyMealDocument, WeeklyMealProvider } from "@/types/meals";
 import type { Locale, Messages } from "@/lib/i18n";
 import { NoticeIcon } from "@/components/notice/NoticeIcon";
 import { CustomSelect } from "@/components/notice/CustomSelect";
 import { mealDateLabel, sourceWeekDates } from "./dates";
 
-const COOP_SOURCE = "https://dgucoop.dongguk.edu:44649/store/store.php?w=4";
-const OTHER_RESTAURANTS = [
-  { key: "namsanMeals", url: "https://dorm.dongguk.edu/article/food/list" },
-  { key: "dflexMeals", url: "https://www.dongguk.edu/article/FOODDFLEX/list" },
-] as const;
-
-function OtherRestaurants({ t }: { t: Messages }) {
-  return <>
-    {OTHER_RESTAURANTS.map(({ key, url }) => <a key={key} className="text-action" href={url} target="_blank" rel="noopener noreferrer"><NoticeIcon name="external" /><span>{t[key]}</span></a>)}
-  </>;
-}
+const SOURCE_URLS: Record<MealProvider, string> = {
+  sangrok: "https://dgucoop.dongguk.edu:44649/store/store.php?w=4",
+  namsan: "https://dorm.dongguk.edu/article/food/list",
+  dflex: "https://www.dongguk.edu/article/FOODDFLEX/list",
+};
+const providerFor = (id: MealRestaurant["id"]): MealProvider => id === "namsan" || id === "dflex" ? id : "sangrok";
+const menuImageUrl = (provider: WeeklyMealProvider, url: string) => "/api/meals/image?" + new URLSearchParams({ source: provider, url });
+const weekLabel = (menu: WeeklyMealDocument) => menu.week.start.replaceAll("-", ".") + " – " + menu.week.end.replaceAll("-", ".");
 
 function MealSection({ meal, t }: { meal: Meal; t: Messages }) {
   return (
@@ -24,9 +21,56 @@ function MealSection({ meal, t }: { meal: Meal; t: Messages }) {
         <h3>{[meal.period, meal.corner].filter(Boolean).join(" · ")}</h3>
         {meal.price && <span className="meal-price">{meal.price}</span>}
       </div>
-      {meal.status === "available" ? <ul className="meal-items" lang="ko">{meal.items.map((item, index) => <li key={`${index}-${item}`}>{item}</li>)}</ul> : <p className="meal-meta">{meal.status === "closed" ? t.mealsClosed : t.mealsUnavailable}</p>}
+      {meal.status === "available" ? <ul className="meal-items" lang="ko">{meal.items.map((item, index) => <li key={index + "-" + item}>{item}</li>)}</ul> : <p className="meal-meta">{meal.status === "closed" ? t.mealsClosed : t.mealsUnavailable}</p>}
     </section>
   );
+}
+
+function WeeklyMenu({ active, menu, provider, restaurantName, t }: { active: boolean; menu: WeeklyMealDocument; provider: WeeklyMealProvider; restaurantName: string; t: Messages }) {
+  const dialog = useRef<HTMLDialogElement>(null);
+  const returnFocus = useRef<HTMLButtonElement | null>(null);
+  const [expandedImage, setExpandedImage] = useState(0);
+  const [failedImages, setFailedImages] = useState<string[]>([]);
+  const id = useId();
+  const image = menu.images[expandedImage];
+  const imageAlt = restaurantName + " · " + t.weeklyMenuTitle + " · " + weekLabel(menu);
+  const failed = (url: string) => setFailedImages((current) => current.includes(url) ? current : [...current, url]);
+
+  useEffect(() => { if (!active) dialog.current?.close(); }, [active]);
+
+  return <section className="weekly-meal-menu" aria-label={t.weeklyMenuTitle}>
+    <h3>{t.weeklyMenuTitle}</h3>
+    <p className="meal-meta">{t.weeklyMenuImageNote}</p>
+    {menu.images.map((item, index) => <figure className="weekly-meal-figure" key={item.url}>
+      {failedImages.includes(item.url) ? <p className="meal-state" role="alert">{t.mealImageLoadError}</p> : (
+        // eslint-disable-next-line @next/next/no-img-element -- Official images have variable intrinsic dimensions and use a validated same-origin proxy.
+        <img className="weekly-meal-image" src={menuImageUrl(provider, item.url)} alt={imageAlt} onError={() => failed(item.url)} />
+      )}
+      <button type="button" className="text-action meal-image-expand" disabled={failedImages.includes(item.url)} aria-haspopup="dialog" onClick={(event) => {
+        returnFocus.current = event.currentTarget;
+        setExpandedImage(index);
+        dialog.current?.showModal();
+      }}><NoticeIcon name="external" /><span>{t.mealExpandImage}</span></button>
+    </figure>)}
+    {menu.attachments.length > 0 && <ul className="attachment-list weekly-meal-attachments">
+      {menu.attachments.map((file) => <li key={file.url}><a className="text-action meal-menu-file" href={"/api/attachment?" + new URLSearchParams({ url: file.url, name: file.name })} target="_blank" rel="noopener noreferrer" download={file.name}>
+        <NoticeIcon name="file" /><span lang="ko">{file.name}</span>
+      </a></li>)}
+    </ul>}
+    <dialog className="meal-image-dialog" ref={dialog} aria-labelledby={id + "-title"} aria-describedby={id + "-hint"} onClose={() => returnFocus.current?.focus()}>
+      <div className="meal-image-toolbar">
+        <h2 id={id + "-title"}>{t.weeklyMenuTitle}</h2>
+        <button type="button" className="text-action" onClick={() => dialog.current?.close()}><NoticeIcon name="close" /><span>{t.close}</span></button>
+      </div>
+      <div className="meal-image-scroll" tabIndex={0} role="region" aria-label={t.mealImagePanHint}>
+        {image && (failedImages.includes(image.url) ? <p className="meal-state" role="alert">{t.mealImageLoadError}</p> : (
+          // eslint-disable-next-line @next/next/no-img-element -- Keep the published chart at original resolution for scrolling and reading.
+          <img className="meal-image-full" src={menuImageUrl(provider, image.url)} alt={imageAlt} onError={() => failed(image.url)} />
+        ))}
+      </div>
+      <p className="meal-meta" id={id + "-hint"}>{t.mealImagePanHint}</p>
+    </dialog>
+  </section>;
 }
 
 type Props = { active: boolean; locale: Locale; t: Messages; refreshVersion: number; onRefresh: () => void; onLoadingChange: (loading: boolean) => void };
@@ -36,61 +80,84 @@ export function MealsView({ active, locale, t, refreshVersion, onRefresh, onLoad
   const [selectedDate, setSelectedDate] = useState<string | null>(null);
   const [restaurantId, setRestaurantId] = useState<MealRestaurant["id"]>("sangrok-3f");
   const [result, setResult] = useState<Result | null>(null);
-  const requestKey = `${selectedDate ?? "today"}:${refreshVersion}`;
+  const provider = providerFor(restaurantId);
+  const requestKey = provider + ":" + (selectedDate ?? "today") + ":" + refreshVersion;
   const loading = result?.key !== requestKey;
-  const data = result?.payload?.success ? result.payload : null;
-  const restaurant = data?.restaurants.find((item) => item.id === restaurantId) ?? data?.restaurants[0];
-  const date = selectedDate ?? result?.payload?.date;
+  const payload = result?.key === requestKey ? result.payload : null;
+  const data = payload?.success ? payload : null;
+  const restaurant = data?.restaurants.find((item) => item.id === restaurantId);
+  const weeklyMenu = restaurant?.weeklyMenu;
+  const options = [
+    { value: "sangrok-3f", label: "상록원3층식당", lang: "ko" },
+    { value: "sangrok-2f", label: "상록원2층식당", lang: "ko" },
+    { value: "sangrok-1f", label: "상록원1층식당(솥앤누들)", lang: "ko" },
+    { value: "namsan", label: t.namsanMeals, lang: locale },
+    { value: "dflex", label: t.dflexMeals, lang: locale },
+  ];
+  const restaurantName = restaurant?.name ?? options.find((item) => item.value === restaurantId)!.label;
+  const date = selectedDate ?? payload?.date;
   const week = sourceWeekDates(data?.sourceWeek);
-  const sourceUrl = result?.payload?.sourceUrl ?? COOP_SOURCE;
+  const sourceUrl = weeklyMenu?.sourceUrl ?? payload?.sourceUrl ?? SOURCE_URLS[provider];
   const failed = !loading && !!result?.error;
-  const resultStatus = !data?.isInSourceWeek ? t.weekUnconfirmed : restaurant?.status === "available" ? t.mealsPublished : restaurant?.status === "closed" ? t.mealsClosed : t.mealsUnavailable;
+  const resultStatus = !data?.isInSourceWeek ? weeklyMenu ? t.mealDateOutsideRange : t.weekUnconfirmed : restaurant?.status === "available" ? t.mealsPublished : restaurant?.status === "closed" ? t.mealsClosed : t.mealsUnavailable;
+  const selectRestaurant = (value: string) => {
+    const next = value as MealRestaurant["id"];
+    if (providerFor(next) !== provider) setSelectedDate(null);
+    setRestaurantId(next);
+  };
 
   useEffect(() => { onLoadingChange(active && loading); }, [active, loading, onLoadingChange]);
 
   useEffect(() => {
     if (!active) return;
     const controller = new AbortController();
-    const url = selectedDate ? `/api/meals?date=${encodeURIComponent(selectedDate)}` : "/api/meals";
-    fetch(url, { signal: controller.signal }).then(async (response) => {
-      const payload = await response.json() as MealsResponse;
-      if (!controller.signal.aborted) setResult({ key: requestKey, payload, error: !response.ok || !payload.success });
+    const query = new URLSearchParams({ source: provider });
+    if (selectedDate) query.set("date", selectedDate);
+    fetch("/api/meals?" + query, { signal: controller.signal }).then(async (response) => {
+      const next = await response.json() as MealsResponse;
+      if (controller.signal.aborted) return;
+      const matches = (next.provider ?? "sangrok") === provider && (!selectedDate || next.date === selectedDate);
+      setResult({ key: requestKey, payload: matches ? next : null, error: !response.ok || !next.success || !matches });
     }).catch((error) => {
       if (!controller.signal.aborted) { console.error("Failed to load meals:", error); setResult({ key: requestKey, payload: null, error: true }); }
     });
     return () => controller.abort();
-  }, [active, selectedDate, requestKey]);
+  }, [active, selectedDate, requestKey, provider]);
 
   return (
     <main className="meals-workspace" hidden={!active} aria-label={t.navMeals}>
       <aside className="meal-sidebar" aria-label={t.restaurant}>
         <p className="meal-meta">{t.campusMeals}</p>
-        {data?.restaurants.map((item) => <button key={item.id} lang="ko" className={`text-action restaurant-action${restaurant?.id === item.id ? " is-selected" : ""}`} aria-current={restaurant?.id === item.id ? "true" : undefined} onClick={() => setRestaurantId(item.id)}>{item.name}</button>)}
-        <hr /><p className="meal-meta">{t.otherRestaurants}</p><OtherRestaurants t={t} />
+        {options.map((item) => <button key={item.value} lang={item.lang} className={"text-action restaurant-action" + (restaurantId === item.value ? " is-selected" : "")} aria-current={restaurantId === item.value ? "true" : undefined} onClick={() => selectRestaurant(item.value)}>{item.label}</button>)}
       </aside>
       <section className="meal-main" aria-busy={loading}>
         <div className="meal-content">
           <p className="meal-meta meal-mobile-only">{t.campusMeals}</p>
-          <CustomSelect className="meal-restaurant-select meal-mobile-only" lang="ko" label={t.restaurant} value={restaurant?.id ?? ""} disabled={!data?.restaurants.length} options={data?.restaurants.map((item) => ({ value: item.id, label: item.name, lang: "ko" })) ?? []} onChange={(value) => setRestaurantId(value as MealRestaurant["id"])} />
-          <h1 className="meal-restaurant-title" lang="ko">{restaurant?.name ?? t.navMeals}</h1>
+          <CustomSelect className="meal-restaurant-select meal-mobile-only" label={t.restaurant} value={restaurantId} options={options} onChange={selectRestaurant} />
+          <h1 className="meal-restaurant-title" lang={restaurant ? "ko" : options.find((item) => item.value === restaurantId)!.lang}>{restaurantName}</h1>
           <div className="meal-date-heading">
             <h2>{date ? mealDateLabel(date, locale) : t.navMeals}</h2>
             <button className="text-action" onClick={() => { setSelectedDate(null); onRefresh(); }}>{t.today}</button>
           </div>
           {week.length > 0 && <div className="meal-week" role="group" aria-label={t.mealWeekLabel}>
-            {week.map((day) => <button key={day} className={`meal-day${day === date ? " is-selected" : ""}`} aria-pressed={day === date} aria-label={mealDateLabel(day, locale)} onClick={() => setSelectedDate(day)}>
+            {week.map((day) => <button key={day} className={"meal-day" + (day === date ? " is-selected" : "")} aria-pressed={day === date} aria-label={mealDateLabel(day, locale)} onClick={() => setSelectedDate(day)}>
               <span>{mealDateLabel(day, locale, true)}</span><span>{Number(day.slice(8))}</span>
             </button>)}
           </div>}
-          {data && <p className="meal-meta">{t.officialMeals} · {data.sourceDate.replaceAll("-", ".")}</p>}
+          {data && (weeklyMenu ? <div className="meal-source-meta">
+            <p className="meal-meta">{t.mealPublishedPeriod} · {weekLabel(weeklyMenu)}</p>
+            <p className="meal-meta">{t.mealPublishedDate} · {weeklyMenu.publishedDate.replaceAll("-", ".")}</p>
+          </div> : <p className="meal-meta">{t.officialMeals} · {data.sourceDate.replaceAll("-", ".")}</p>)}
           <span className="sr-only">{t.mealsOriginalNote}</span>
           <span className="sr-only" role="status" aria-atomic="true">{active && !loading && !failed && data && <><span lang="ko">{restaurant?.name}</span>{" · "}{mealDateLabel(data.date, locale)}{" · "}{resultStatus}</>}</span>
-          {loading ? <p className="meal-state" role="status">{t.mealsLoading}</p> : failed ? <p className="meal-state" role="alert">{t.mealsFetchError}</p> : !data?.isInSourceWeek ? <p className="meal-state">{t.weekUnconfirmed}</p> : restaurant?.status !== "available" ? <p className="meal-state">{restaurant?.status === "closed" ? t.mealsClosed : t.mealsUnavailable}</p> : (
-            <div className="meal-sections" key={`${restaurant.id}-${data.date}`}>{restaurant.meals.map((meal, index) => <MealSection key={`${meal.period}-${meal.corner}-${index}`} meal={meal} t={t} />)}</div>
+          {loading ? <p className="meal-state" role="status">{t.mealsLoading}</p> : failed ? <p className="meal-state" role="alert">{t.mealsFetchError}</p> : weeklyMenu && provider !== "sangrok" ? <>
+            {!data?.isInSourceWeek && <p className="meal-state meal-reference-notice" role="status">{t.mealDateOutsideRange}<br />{t.mealLatestReference}</p>}
+            <WeeklyMenu key={provider + ":" + weeklyMenu.sourceUrl + ":" + refreshVersion} active={active} menu={weeklyMenu} provider={provider} restaurantName={restaurantName} t={t} />
+          </> : !data?.isInSourceWeek ? <p className="meal-state">{t.weekUnconfirmed}</p> : restaurant?.status !== "available" ? <p className="meal-state">{restaurant?.status === "closed" ? t.mealsClosed : t.mealsUnavailable}</p> : (
+            <div className="meal-sections" key={restaurant.id + "-" + data.date}>{restaurant.meals.map((meal, index) => <MealSection key={meal.period + "-" + meal.corner + "-" + index} meal={meal} t={t} />)}</div>
           )}
           <a className="text-action meal-source" href={sourceUrl} target="_blank" rel="noopener noreferrer"><NoticeIcon name="external" /><span>{t.mealSource}</span></a>
           <p className="meal-meta">{t.mealDisclaimer}</p>
-          <div className="meal-other-mobile meal-mobile-only"><OtherRestaurants t={t} /></div>
         </div>
       </section>
     </main>

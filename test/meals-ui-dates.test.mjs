@@ -17,6 +17,13 @@ test('week choices keep their real year and leap-day dates', () => {
     assert.equal(leapWeek[2], '2028-02-29');
 });
 
+test('published five-day and single-day menus expose only their confirmed date range', () => {
+    assert.deepEqual(sourceWeekDates({ start: '2026-10-26', end: '2026-10-30' }), [
+        '2026-10-26', '2026-10-27', '2026-10-28', '2026-10-29', '2026-10-30',
+    ]);
+    assert.deepEqual(sourceWeekDates({ start: '2026-10-26', end: '2026-10-26' }), ['2026-10-26']);
+});
+
 test('missing, invalid or unbounded source weeks do not create selectable dates', () => {
     for (const week of [null, undefined, { start: '2026-10-31', end: '2026-10-25' }, { start: '2026-10-25', end: '2026-11-07' }, { start: '2026-02-30', end: '2026-03-08' }]) {
         assert.deepEqual(sourceWeekDates(week), []);
