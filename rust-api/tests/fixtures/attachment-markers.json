@@ -1,0 +1,26 @@
+[
+  {
+    "key": "general",
+    "html": "<div class=\"board_list\"><ul><li><a onclick=\"goDetail('101')\"><p class=\"tit\">안내 101</p></a><div class=\"info\"><span>2026.10.26.</span></div><div class=\"etc\"><span class=\"file\" title=\"첨부파일 있음\"></span></div></li><li><a onclick=\"goDetail('102')\"><p class=\"tit\">안내 102</p></a><div class=\"info\"><span>2026.10.26.</span></div><div class=\"etc\"><span class=\"file\" title=\"첨부파일 없음\"></span></div></li><li><a onclick=\"goDetail('103')\"><p class=\"tit\">안내 103</p></a><div class=\"info\"><span>2026.10.26.</span></div><div><span class=\"file\" title=\"첨부파일 있음\"></span></div></li><li><a onclick=\"goDetail('104')\"><p class=\"tit\">안내 104</p></a><div class=\"info\"><span>2026.10.26.</span></div><div class=\"etc\"></div></li></ul></div>",
+    "positiveIds": [
+      "101"
+    ],
+    "unknownIds": [
+      "102",
+      "103",
+      "104"
+    ]
+  },
+  {
+    "key": "bid",
+    "html": "<table class=\"board\"><tbody><tr><td>201</td><td class=\"td_tit\"><a href=\"/article/bid/detail/201\">입찰 201</a></td><td>구매팀</td><td>2026.10.26.</td><td class=\"td_file\"><span class=\"has_file\" title=\"첨부파일 있음\"></span></td></tr><tr><td>202</td><td class=\"td_tit\"><a href=\"/article/bid/detail/202\">입찰 202</a></td><td>구매팀</td><td>2026.10.26.</td><td class=\"td_file\"><span class=\"has_file\" title=\"첨부파일 없음\"></span></td></tr><tr><td>203</td><td class=\"td_tit\"><a href=\"/article/bid/detail/203\">입찰 203</a></td><td>구매팀</td><td>2026.10.26.</td><td class=\"td_file\"></td></tr><tr><td>204</td><td class=\"td_tit\"><a href=\"/article/bid/detail/204\">입찰 204</a></td><td>구매팀</td><td>2026.10.26.</td><td class=\"td_file\"><span class=\"file\" title=\"첨부파일 있음\"></span></td></tr></tbody></table>",
+    "positiveIds": [
+      "201"
+    ],
+    "unknownIds": [
+      "202",
+      "203",
+      "204"
+    ]
+  }
+]

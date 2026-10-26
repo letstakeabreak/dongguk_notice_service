@@ -46,6 +46,38 @@ fn titles_exclude_only_mobile_markers_and_entities_are_decoded() {
 }
 
 #[test]
+fn attachment_markers_are_positive_only_and_unknown_is_omitted_from_json() {
+    let cases: Vec<serde_json::Value> =
+        serde_json::from_str(&fixture("attachment-markers.json")).unwrap();
+    for case in cases {
+        let category = notice_category(case["key"].as_str()).unwrap();
+        let rows = parse_category_page(case["html"].as_str().unwrap(), category).unwrap();
+        assert_eq!(rows.len(), 4);
+        for id in case["positiveIds"].as_array().unwrap() {
+            let row = rows
+                .iter()
+                .find(|row| row.id == id.as_str().unwrap())
+                .unwrap();
+            assert_eq!(row.has_attachment, Some(true));
+            assert_eq!(serde_json::to_value(row).unwrap()["hasAttachment"], true);
+        }
+        for id in case["unknownIds"].as_array().unwrap() {
+            let row = rows
+                .iter()
+                .find(|row| row.id == id.as_str().unwrap())
+                .unwrap();
+            assert_eq!(row.has_attachment, None);
+            assert!(
+                serde_json::to_value(row)
+                    .unwrap()
+                    .get("hasAttachment")
+                    .is_none()
+            );
+        }
+    }
+}
+
+#[test]
 fn invalid_pages_fail_but_real_empty_boards_remain_empty() {
     assert!(parse_page("<title>에러 페이지</title><div class=board_list></div>").is_err());
     assert!(parse_page("<h1>Service unavailable</h1>").is_err());

@@ -15,6 +15,8 @@ export interface Notice {
     date: string;
     link: string;
     category: string;
+    /** An explicit positive list marker; omission means unknown, not no attachments. */
+    hasAttachment?: boolean;
     content?: string;
     attachments?: Attachment[];
 }
@@ -61,6 +63,7 @@ export class NoticeScraper {
                     const bid = category.key === 'bid';
                     if (!$(bid ? 'table.board' : '.board_list').length) throw new Error('Notice board markup missing');
                     const currentBatchSize = notices.length;
+                    const attachmentSelector = bid ? 'td.td_file > .has_file[title="첨부파일 있음"]' : '.etc > .file[title="첨부파일 있음"]';
 
                     $(bid ? 'table.board > tbody > tr' : '.board_list ul li').each((_, element) => {
                         if (notices.length >= maxCount) return false; // break cheerio loop
@@ -90,7 +93,8 @@ export class NoticeScraper {
                                 title,
                                 date,
                                 link: `${category.origin}/article/${category.board}/detail/${id}`,
-                                category: category.board
+                                category: category.board,
+                                ...($el.find(attachmentSelector).length ? { hasAttachment: true } : {}),
                             });
                         }
                     });

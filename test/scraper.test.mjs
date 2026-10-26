@@ -92,6 +92,23 @@ test('selected notice detail retains content and attachments with a five-minute 
 
 const board = (ids) => `<div class="board_list"><ul>${ids.map(id => `<li><a onclick="goDetail('${id}')"><p class="tit">공지 ${id}</p><div class="info"><span>2026.10.25.</span></div></a></li>`).join('')}</ul></div>`;
 
+test('list attachment indicators require an explicit official marker and never fetch details', async () => {
+    const fixtures = JSON.parse(readFileSync(new URL('../rust-api/tests/fixtures/attachment-markers.json', import.meta.url), 'utf8'));
+    for (const fixture of fixtures) {
+        const urls = [];
+        const { NoticeScraper } = scraperWith(async url => {
+            urls.push(url);
+            assert.match(new URL(url).pathname, /\/list$/);
+            return { data: fixture.html };
+        });
+        const rows = await new NoticeScraper().fetchNotices(fixture.key, 4);
+        assert.equal(rows.length, 4);
+        assert.equal(urls.length, 1, 'the list request is sufficient; no per-notice requests');
+        for (const id of fixture.positiveIds) assert.equal(rows.find(row => row.id === id)?.hasAttachment, true);
+        for (const id of fixture.unknownIds) assert.equal(Object.hasOwn(rows.find(row => row.id === id), 'hasAttachment'), false, 'unmarked rows remain unknown');
+    }
+});
+
 test('parallel list pages preserve board order, pinned deduplication and the requested limit', async () => {
     const fixtures = [[99, 12, 11], [99, 10, 9], [99, 8, 7], [99, 6, 5], [99, 4, 3], [99, 2, 1]];
     let active = 0;

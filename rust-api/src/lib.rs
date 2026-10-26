@@ -110,6 +110,13 @@ pub struct Notice {
     pub date: String,
     pub link: String,
     pub category: String,
+    /// A positive official list marker; missing means unknown, not no attachments.
+    #[serde(
+        rename = "hasAttachment",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub has_attachment: Option<bool>,
 }
 
 #[derive(Debug, Serialize)]
@@ -322,6 +329,11 @@ pub fn parse_category_page(html: &str, category: &NoticeCategory) -> Result<Vec<
         selector(if bid { "td" } else { ".info span" }),
         selector(if bid { "td.td_tit a" } else { "a" }),
     );
+    let attachment_selector = selector(if bid {
+        "td.td_file > .has_file[title=\"첨부파일 있음\"]"
+    } else {
+        ".etc > .file[title=\"첨부파일 있음\"]"
+    });
     let mut notices = Vec::new();
     for row in document.select(&selector(if bid {
         "table.board > tbody > tr"
@@ -394,6 +406,7 @@ pub fn parse_category_page(html: &str, category: &NoticeCategory) -> Result<Vec<
             title: title_text,
             date,
             category: category.board.into(),
+            has_attachment: row.select(&attachment_selector).next().map(|_| true),
         });
     }
     Ok(notices)
