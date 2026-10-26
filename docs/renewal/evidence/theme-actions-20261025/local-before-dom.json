@@ -1,0 +1,46 @@
+{
+  "actions": {
+    "bottom": 1980,
+    "height": 44,
+    "left": 557,
+    "right": 1384,
+    "top": 1936,
+    "width": 827,
+    "x": 557,
+    "y": 1936
+  },
+  "body": {
+    "bottom": 1748,
+    "height": 1416,
+    "left": 557,
+    "right": 1384,
+    "top": 332,
+    "width": 827,
+    "x": 557,
+    "y": 332
+  },
+  "date": {
+    "bottom": 283,
+    "height": 20,
+    "left": 557,
+    "right": 1384,
+    "top": 263,
+    "width": 827,
+    "x": 557,
+    "y": 263
+  },
+  "detail": {
+    "bottom": 959,
+    "height": 814,
+    "left": 501,
+    "right": 1440,
+    "top": 145,
+    "width": 939,
+    "x": 501,
+    "y": 145
+  },
+  "documentWidth": 1440,
+  "themeControl": false,
+  "url": "http://localhost:3110/?category=academic&notice=26766629",
+  "width": 1440
+}

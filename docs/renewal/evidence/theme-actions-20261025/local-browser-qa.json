@@ -1,0 +1,997 @@
+{
+  "date": "2026-10-25",
+  "origin": "http://localhost:3110",
+  "checks": [
+    {
+      "test": "initial-system-theme",
+      "background": "rgb(17, 19, 21)",
+      "preference": "system",
+      "systemDark": true,
+      "theme": "dark",
+      "themeAria": "화면 모드 · 시스템 설정",
+      "url": "http://localhost:3110/?category=academic&notice=26766629"
+    },
+    {
+      "test": "1440-light-action-position",
+      "actions": {
+        "bottom": 335,
+        "height": 44,
+        "left": 557,
+        "right": 1384,
+        "top": 291,
+        "width": 827,
+        "x": 557,
+        "y": 291
+      },
+      "animationDuration": "0.15s",
+      "animationName": "content-enter",
+      "background": "rgb(255, 255, 255)",
+      "body": {
+        "bottom": 1800,
+        "height": 1416,
+        "left": 557,
+        "right": 1384,
+        "top": 384,
+        "width": 827,
+        "x": 557,
+        "y": 384
+      },
+      "date": {
+        "bottom": 283,
+        "height": 20,
+        "left": 557,
+        "right": 1384,
+        "top": 263,
+        "width": 827,
+        "x": 557,
+        "y": 263
+      },
+      "documentWidth": 1440,
+      "source": "https://www.dongguk.edu/article/HAKSANOTICE/detail/26766629",
+      "theme": "light",
+      "width": 1440
+    },
+    {
+      "test": "light-persists-reload",
+      "background": "rgb(255, 255, 255)",
+      "preference": "light",
+      "theme": "light"
+    },
+    {
+      "test": "return-to-system-current-dark",
+      "background": "rgb(17, 19, 21)",
+      "preference": "system",
+      "systemDark": true,
+      "theme": "dark"
+    },
+    {
+      "test": "dark-persists-reload",
+      "preference": "dark",
+      "theme": "dark"
+    },
+    {
+      "test": "locale-responsive-actions",
+      "actions": [
+        {
+          "label": "Thêm vào lịch",
+          "rect": {
+            "bottom": 354,
+            "height": 44,
+            "left": 24,
+            "right": 156.3828125,
+            "top": 310,
+            "width": 132.3828125,
+            "x": 24,
+            "y": 310
+          }
+        },
+        {
+          "label": "Xem bản gốc",
+          "rect": {
+            "bottom": 414,
+            "height": 44,
+            "left": 24,
+            "right": 150.90625,
+            "top": 370,
+            "width": 126.90625,
+            "x": 24,
+            "y": 370
+          }
+        }
+      ],
+      "bodyFont": "Pretendard, -apple-system, \"system-ui\", system-ui, sans-serif",
+      "bodyLang": "ko",
+      "date": {
+        "bottom": 302,
+        "height": 20,
+        "left": 24,
+        "right": 296,
+        "top": 282,
+        "width": 272,
+        "x": 24,
+        "y": 282
+      },
+      "documentWidth": 320,
+      "headerControls": [
+        {
+          "className": "text-action header-action",
+          "rect": {
+            "bottom": 54,
+            "height": 44,
+            "left": 120,
+            "right": 164,
+            "top": 10,
+            "width": 44,
+            "x": 120,
+            "y": 10
+          }
+        },
+        {
+          "className": "text-action header-action",
+          "rect": {
+            "bottom": 54,
+            "height": 44,
+            "left": 168,
+            "right": 212,
+            "top": 10,
+            "width": 44,
+            "x": 168,
+            "y": 10
+          }
+        },
+        {
+          "className": "theme-control",
+          "rect": {
+            "bottom": 54,
+            "height": 44,
+            "left": 216,
+            "right": 260,
+            "top": 10,
+            "width": 44,
+            "x": 216,
+            "y": 10
+          }
+        },
+        {
+          "className": "locale-control",
+          "rect": {
+            "bottom": 54,
+            "height": 44,
+            "left": 264,
+            "right": 308,
+            "top": 10,
+            "width": 44,
+            "x": 264,
+            "y": 10
+          }
+        }
+      ],
+      "locale": "vi",
+      "themeAria": "Giao diện · Tối",
+      "themeOptions": [
+        "Theo hệ thống",
+        "Sáng",
+        "Tối"
+      ],
+      "titleLang": "ko",
+      "uiFont": "Pretendard, -apple-system, \"system-ui\", system-ui, sans-serif",
+      "width": 320
+    },
+    {
+      "test": "locale-responsive-actions",
+      "actions": [
+        {
+          "label": "カレンダーに追加",
+          "rect": {
+            "bottom": 354,
+            "height": 44,
+            "left": 24,
+            "right": 178.8828125,
+            "top": 310,
+            "width": 154.8828125,
+            "x": 24,
+            "y": 310
+          }
+        },
+        {
+          "label": "原文を見る",
+          "rect": {
+            "bottom": 414,
+            "height": 44,
+            "left": 24,
+            "right": 138,
+            "top": 370,
+            "width": 114,
+            "x": 24,
+            "y": 370
+          }
+        }
+      ],
+      "bodyFont": "Pretendard, -apple-system, \"system-ui\", system-ui, sans-serif",
+      "bodyLang": "ko",
+      "date": {
+        "bottom": 302,
+        "height": 20,
+        "left": 24,
+        "right": 296,
+        "top": 282,
+        "width": 272,
+        "x": 24,
+        "y": 282
+      },
+      "documentWidth": 320,
+      "headerControls": [
+        {
+          "className": "text-action header-action",
+          "rect": {
+            "bottom": 54,
+            "height": 44,
+            "left": 120,
+            "right": 164,
+            "top": 10,
+            "width": 44,
+            "x": 120,
+            "y": 10
+          }
+        },
+        {
+          "className": "text-action header-action",
+          "rect": {
+            "bottom": 54,
+            "height": 44,
+            "left": 168,
+            "right": 212,
+            "top": 10,
+            "width": 44,
+            "x": 168,
+            "y": 10
+          }
+        },
+        {
+          "className": "theme-control",
+          "rect": {
+            "bottom": 54,
+            "height": 44,
+            "left": 216,
+            "right": 260,
+            "top": 10,
+            "width": 44,
+            "x": 216,
+            "y": 10
+          }
+        },
+        {
+          "className": "locale-control",
+          "rect": {
+            "bottom": 54,
+            "height": 44,
+            "left": 264,
+            "right": 308,
+            "top": 10,
+            "width": 44,
+            "x": 264,
+            "y": 10
+          }
+        }
+      ],
+      "locale": "ja",
+      "themeAria": "外観 · ダーク",
+      "themeOptions": [
+        "システム設定",
+        "ライト",
+        "ダーク"
+      ],
+      "titleLang": "ko",
+      "uiFont": "\"Yu Gothic\", YuGothic, \"Yu Gothic Medium\", \"Noto Sans JP\", sans-serif",
+      "width": 320
+    },
+    {
+      "test": "locale-responsive-actions",
+      "actions": [
+        {
+          "label": "일정 추가",
+          "rect": {
+            "bottom": 354,
+            "height": 44,
+            "left": 24,
+            "right": 119.8203125,
+            "top": 310,
+            "width": 95.8203125,
+            "x": 24,
+            "y": 310
+          }
+        },
+        {
+          "label": "원문 보기",
+          "rect": {
+            "bottom": 354,
+            "height": 44,
+            "left": 135.8203125,
+            "right": 231.640625,
+            "top": 310,
+            "width": 95.8203125,
+            "x": 135.8203125,
+            "y": 310
+          }
+        }
+      ],
+      "bodyFont": "Pretendard, -apple-system, \"system-ui\", system-ui, sans-serif",
+      "bodyLang": "ko",
+      "date": {
+        "bottom": 302,
+        "height": 20,
+        "left": 24,
+        "right": 366,
+        "top": 282,
+        "width": 342,
+        "x": 24,
+        "y": 282
+      },
+      "documentWidth": 390,
+      "headerControls": [
+        {
+          "className": "text-action header-action",
+          "rect": {
+            "bottom": 54,
+            "height": 44,
+            "left": 186,
+            "right": 230,
+            "top": 10,
+            "width": 44,
+            "x": 186,
+            "y": 10
+          }
+        },
+        {
+          "className": "text-action header-action",
+          "rect": {
+            "bottom": 54,
+            "height": 44,
+            "left": 234,
+            "right": 278,
+            "top": 10,
+            "width": 44,
+            "x": 234,
+            "y": 10
+          }
+        },
+        {
+          "className": "theme-control",
+          "rect": {
+            "bottom": 54,
+            "height": 44,
+            "left": 282,
+            "right": 326,
+            "top": 10,
+            "width": 44,
+            "x": 282,
+            "y": 10
+          }
+        },
+        {
+          "className": "locale-control",
+          "rect": {
+            "bottom": 54,
+            "height": 44,
+            "left": 330,
+            "right": 374,
+            "top": 10,
+            "width": 44,
+            "x": 330,
+            "y": 10
+          }
+        }
+      ],
+      "locale": "ko",
+      "themeAria": "화면 모드 · 다크",
+      "themeOptions": [
+        "시스템 설정",
+        "라이트",
+        "다크"
+      ],
+      "titleLang": "ko",
+      "uiFont": "Pretendard, -apple-system, \"system-ui\", system-ui, sans-serif",
+      "width": 390
+    },
+    {
+      "test": "locale-responsive-actions",
+      "actions": [
+        {
+          "label": "Add to calendar",
+          "rect": {
+            "bottom": 354,
+            "height": 44,
+            "left": 24,
+            "right": 168.9765625,
+            "top": 310,
+            "width": 144.9765625,
+            "x": 24,
+            "y": 310
+          }
+        },
+        {
+          "label": "View original",
+          "rect": {
+            "bottom": 354,
+            "height": 44,
+            "left": 184.9765625,
+            "right": 310.578125,
+            "top": 310,
+            "width": 125.6015625,
+            "x": 184.9765625,
+            "y": 310
+          }
+        }
+      ],
+      "bodyFont": "Pretendard, -apple-system, \"system-ui\", system-ui, sans-serif",
+      "bodyLang": "ko",
+      "date": {
+        "bottom": 302,
+        "height": 20,
+        "left": 24,
+        "right": 366,
+        "top": 282,
+        "width": 342,
+        "x": 24,
+        "y": 282
+      },
+      "documentWidth": 390,
+      "headerControls": [
+        {
+          "className": "text-action header-action",
+          "rect": {
+            "bottom": 54,
+            "height": 44,
+            "left": 186,
+            "right": 230,
+            "top": 10,
+            "width": 44,
+            "x": 186,
+            "y": 10
+          }
+        },
+        {
+          "className": "text-action header-action",
+          "rect": {
+            "bottom": 54,
+            "height": 44,
+            "left": 234,
+            "right": 278,
+            "top": 10,
+            "width": 44,
+            "x": 234,
+            "y": 10
+          }
+        },
+        {
+          "className": "theme-control",
+          "rect": {
+            "bottom": 54,
+            "height": 44,
+            "left": 282,
+            "right": 326,
+            "top": 10,
+            "width": 44,
+            "x": 282,
+            "y": 10
+          }
+        },
+        {
+          "className": "locale-control",
+          "rect": {
+            "bottom": 54,
+            "height": 44,
+            "left": 330,
+            "right": 374,
+            "top": 10,
+            "width": 44,
+            "x": 330,
+            "y": 10
+          }
+        }
+      ],
+      "locale": "en",
+      "themeAria": "Appearance · Dark",
+      "themeOptions": [
+        "System",
+        "Light",
+        "Dark"
+      ],
+      "titleLang": "ko",
+      "uiFont": "Pretendard, -apple-system, \"system-ui\", system-ui, sans-serif",
+      "width": 390
+    },
+    {
+      "test": "locale-responsive-actions",
+      "actions": [
+        {
+          "label": "添加到日历",
+          "rect": {
+            "bottom": 354,
+            "height": 44,
+            "left": 24,
+            "right": 138,
+            "top": 310,
+            "width": 114,
+            "x": 24,
+            "y": 310
+          }
+        },
+        {
+          "label": "查看原文",
+          "rect": {
+            "bottom": 354,
+            "height": 44,
+            "left": 154,
+            "right": 254,
+            "top": 310,
+            "width": 100,
+            "x": 154,
+            "y": 310
+          }
+        }
+      ],
+      "bodyFont": "Pretendard, -apple-system, \"system-ui\", system-ui, sans-serif",
+      "bodyLang": "ko",
+      "date": {
+        "bottom": 302,
+        "height": 20,
+        "left": 24,
+        "right": 366,
+        "top": 282,
+        "width": 342,
+        "x": 24,
+        "y": 282
+      },
+      "documentWidth": 390,
+      "headerControls": [
+        {
+          "className": "text-action header-action",
+          "rect": {
+            "bottom": 54,
+            "height": 44,
+            "left": 186,
+            "right": 230,
+            "top": 10,
+            "width": 44,
+            "x": 186,
+            "y": 10
+          }
+        },
+        {
+          "className": "text-action header-action",
+          "rect": {
+            "bottom": 54,
+            "height": 44,
+            "left": 234,
+            "right": 278,
+            "top": 10,
+            "width": 44,
+            "x": 234,
+            "y": 10
+          }
+        },
+        {
+          "className": "theme-control",
+          "rect": {
+            "bottom": 54,
+            "height": 44,
+            "left": 282,
+            "right": 326,
+            "top": 10,
+            "width": 44,
+            "x": 282,
+            "y": 10
+          }
+        },
+        {
+          "className": "locale-control",
+          "rect": {
+            "bottom": 54,
+            "height": 44,
+            "left": 330,
+            "right": 374,
+            "top": 10,
+            "width": 44,
+            "x": 330,
+            "y": 10
+          }
+        }
+      ],
+      "locale": "zh-CN",
+      "themeAria": "外观 · 深色",
+      "themeOptions": [
+        "跟随系统",
+        "浅色",
+        "深色"
+      ],
+      "titleLang": "ko",
+      "uiFont": "\"Noto Sans SC\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+      "width": 390
+    },
+    {
+      "test": "keyboard-tab-theme-focus",
+      "activeTag": "SELECT",
+      "aria": "화면 모드 · 다크",
+      "themeOutline": "solid",
+      "themeOutlineColor": "rgb(255, 179, 91)"
+    },
+    {
+      "test": "keyboard-theme-to-language",
+      "activeTag": "SELECT",
+      "aria": "언어"
+    },
+    {
+      "test": "keyboard-selection-to-top-actions",
+      "activeTag": "SUMMARY",
+      "text": "일정 추가"
+    },
+    {
+      "test": "834-dark-original-image-and-attachments",
+      "actions": {
+        "bottom": 349,
+        "height": 44,
+        "left": 307,
+        "right": 802,
+        "top": 305,
+        "width": 495,
+        "x": 307,
+        "y": 305
+      },
+      "attachments": [
+        {
+          "name": "2027-1학기 레벨테스트 고사장 길 안내.pdf",
+          "url": "/api/attachment?url=https%3A%2F%2Fwww.dongguk.edu%2Fcmmn%2FfileDown.do%3Ffilename%3D2027-1%25ED%2595%2599%25EA%25B8%25B0%2B%25EB%25A0%2588%25EB%25B2%25A8%25ED%2585%258C%25EC%258A%25A4%25ED%258A%25B8%2B%25EA%25B3%25A0%25EC%2582%25AC%25EC%259E%25A5%2B%25EA%25B8%25B8%2B%25EC%2595%2588%25EB%2582%25B4.pdf%26filepath%3D%252Ffiles%252Farticle%252FINTSTUNOTICE%252F26766732%252F%26filerealname%3DDAF7373DEC8F44668B72FEB5ED726D1A.pdf&name=2027-1%ED%95%99%EA%B8%B0%20%EB%A0%88%EB%B2%A8%ED%85%8C%EC%8A%A4%ED%8A%B8%20%EA%B3%A0%EC%82%AC%EC%9E%A5%20%EA%B8%B8%20%EC%95%88%EB%82%B4.pdf"
+        },
+        {
+          "name": "붙임 1. 홈페이지 공지사항_게시용.pdf",
+          "url": "/api/attachment?url=https%3A%2F%2Fwww.dongguk.edu%2Fcmmn%2FfileDown.do%3Ffilename%3D%25EB%25B6%2599%25EC%259E%2584%2B1.%2B%25ED%2599%2588%25ED%258E%2598%25EC%259D%25B4%25EC%25A7%2580%2B%25EA%25B3%25B5%25EC%25A7%2580%25EC%2582%25AC%25ED%2595%25AD_%25EA%25B2%258C%25EC%258B%259C%25EC%259A%25A9.pdf%26filepath%3D%252Ffiles%252Farticle%252FINTSTUNOTICE%252F26766732%252F%26filerealname%3D27A46D9E053A4B8387A949453DB0BC7E.pdf&name=%EB%B6%99%EC%9E%84%201.%20%ED%99%88%ED%8E%98%EC%9D%B4%EC%A7%80%20%EA%B3%B5%EC%A7%80%EC%82%AC%ED%95%AD_%EA%B2%8C%EC%8B%9C%EC%9A%A9.pdf"
+        }
+      ],
+      "documentWidth": 834,
+      "images": [
+        {
+          "filter": "none",
+          "loaded": false,
+          "naturalWidth": 992,
+          "src": "https://www.dongguk.edu/cmmn/fileView?path=/ckeditor//INTSTUNOTICE&physical=1792745869751.jpg&contentType=image",
+          "width": 494.9921875
+        }
+      ],
+      "source": "https://www.dongguk.edu/article/INTSTUNOTICE/detail/26766732",
+      "theme": "dark",
+      "width": 834
+    },
+    {
+      "test": "original-image-loaded-final",
+      "calendarNote": "게시일 기준이에요. 실제 일정은 원문을 확인해 주세요.",
+      "images": [
+        {
+          "complete": true,
+          "filter": "none",
+          "naturalHeight": 1403,
+          "naturalWidth": 992
+        }
+      ]
+    },
+    {
+      "test": "320-vi-calendar-open",
+      "detail": {
+        "bottom": 771,
+        "height": 657,
+        "left": 0,
+        "right": 320,
+        "top": 114,
+        "width": 320,
+        "x": 0,
+        "y": 114
+      },
+      "menu": {
+        "bottom": 538,
+        "height": 146,
+        "left": 24,
+        "right": 234,
+        "top": 392,
+        "width": 210,
+        "x": 24,
+        "y": 392
+      },
+      "note": "Dùng ngày đăng. Xem thông báo gốc để biết lịch thực tế.Lịch GoogleLịch Apple (.ics)",
+      "open": true,
+      "optionRects": [
+        {
+          "rect": {
+            "bottom": 485,
+            "height": 44,
+            "left": 29,
+            "right": 229,
+            "top": 441,
+            "width": 200,
+            "x": 29,
+            "y": 441
+          },
+          "text": "Lịch Google"
+        },
+        {
+          "rect": {
+            "bottom": 533,
+            "height": 44,
+            "left": 29,
+            "right": 229,
+            "top": 489,
+            "width": 200,
+            "x": 29,
+            "y": 489
+          },
+          "text": "Lịch Apple (.ics)"
+        }
+      ]
+    },
+    {
+      "test": "calendar-escape-focus",
+      "activeTag": "SUMMARY",
+      "open": false,
+      "text": "Thêm vào lịch"
+    },
+    {
+      "test": "320-dark-meals",
+      "animationDuration": "0.15s",
+      "animationName": "content-enter",
+      "documentWidth": 320,
+      "menuLang": "ko",
+      "sections": 4,
+      "selection": [
+        {
+          "border": "rgb(255, 179, 91)",
+          "fontWeight": "600",
+          "text": "월26"
+        }
+      ],
+      "source": "https://dgucoop.dongguk.edu:44649/store/store.php?w=4&l=1&sday=1792940400&sdate=1",
+      "theme": "dark",
+      "url": "http://localhost:3110/?view=meals&category=international-students",
+      "width": 320
+    },
+    {
+      "test": "320-vi-dark-meals",
+      "dayLabels": [
+        "CN25",
+        "T226",
+        "T327",
+        "T428",
+        "T529",
+        "T630",
+        "T731"
+      ],
+      "documentWidth": 320,
+      "font": "Pretendard, -apple-system, \"system-ui\", system-ui, sans-serif",
+      "originalLang": "ko",
+      "theme": "dark",
+      "width": 320
+    },
+    {
+      "test": "mobile-return-focus-after-theme",
+      "activeClass": "notice-row is-selected",
+      "activeCurrent": "true",
+      "isDetail": false,
+      "url": "http://localhost:3110/?category=international-students"
+    },
+    {
+      "test": "calendar-publication-note-five-locales",
+      "describedBy": "calendar-date-note",
+      "detailBottom": 779,
+      "documentWidth": 320,
+      "locale": "ko",
+      "menu": {
+        "bottom": 538,
+        "height": 146,
+        "left": 24,
+        "right": 234,
+        "top": 392,
+        "width": 210,
+        "x": 24,
+        "y": 392
+      },
+      "note": "게시일 기준이에요. 실제 일정은 원문을 확인해 주세요.",
+      "noteId": "calendar-date-note",
+      "open": true,
+      "width": 320
+    },
+    {
+      "test": "calendar-publication-note-five-locales",
+      "describedBy": "calendar-date-note",
+      "detailBottom": 771,
+      "documentWidth": 320,
+      "locale": "en",
+      "menu": {
+        "bottom": 558,
+        "height": 166,
+        "left": 24,
+        "right": 234,
+        "top": 392,
+        "width": 210,
+        "x": 24,
+        "y": 392
+      },
+      "note": "Uses the publication date. Check the original notice for the actual schedule.",
+      "noteId": "calendar-date-note",
+      "open": true,
+      "width": 320
+    },
+    {
+      "test": "calendar-publication-note-five-locales",
+      "describedBy": "calendar-date-note",
+      "detailBottom": 771,
+      "documentWidth": 320,
+      "locale": "ja",
+      "menu": {
+        "bottom": 538,
+        "height": 146,
+        "left": 24,
+        "right": 234,
+        "top": 392,
+        "width": 210,
+        "x": 24,
+        "y": 392
+      },
+      "note": "掲載日を使います。実際の日程は原文で確認してください。",
+      "noteId": "calendar-date-note",
+      "open": true,
+      "width": 320
+    },
+    {
+      "test": "calendar-publication-note-five-locales",
+      "describedBy": "calendar-date-note",
+      "detailBottom": 779,
+      "documentWidth": 320,
+      "locale": "zh-CN",
+      "menu": {
+        "bottom": 538,
+        "height": 146,
+        "left": 24,
+        "right": 234,
+        "top": 392,
+        "width": 210,
+        "x": 24,
+        "y": 392
+      },
+      "note": "使用发布日期。实际日程请查看原文。",
+      "noteId": "calendar-date-note",
+      "open": true,
+      "width": 320
+    },
+    {
+      "test": "calendar-publication-note-five-locales",
+      "describedBy": "calendar-date-note",
+      "detailBottom": 771,
+      "documentWidth": 320,
+      "locale": "vi",
+      "menu": {
+        "bottom": 538,
+        "height": 146,
+        "left": 24,
+        "right": 234,
+        "top": 392,
+        "width": 210,
+        "x": 24,
+        "y": 392
+      },
+      "note": "Dùng ngày đăng. Xem thông báo gốc để biết lịch thực tế.",
+      "noteId": "calendar-date-note",
+      "open": true,
+      "width": 320
+    },
+    {
+      "test": "fresh-hard-reload-console",
+      "cutoff": "2026-10-25T14:59:23.847Z",
+      "state": {
+        "preference": "system",
+        "systemDark": true,
+        "theme": "dark"
+      },
+      "console": [
+        {
+          "level": "warn",
+          "message": "Image with src \"http://localhost:3110/renewal/university.svg\" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: \"auto\"' or 'height: \"auto\"' to maintain the aspect ratio.",
+          "timestamp": "2026-10-25T14:59:24.225Z",
+          "url": "http://localhost:3110/_next/static/chunks/node_modules_next_dist_05y3oi5z9mc_3._.js"
+        }
+      ]
+    }
+  ],
+  "historicalConsole": [
+    {
+      "level": "warn",
+      "message": "Image with src \"http://localhost:3110/renewal/university.svg\" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: \"auto\"' or 'height: \"auto\"' to maintain the aspect ratio.",
+      "timestamp": "2026-10-25T14:23:48.604Z",
+      "url": "http://localhost:3110/_next/static/chunks/node_modules_next_dist_05y3oi5z9mc_3._.js"
+    },
+    {
+      "level": "warn",
+      "message": "Image with src \"http://localhost:3110/renewal/university.svg\" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: \"auto\"' or 'height: \"auto\"' to maintain the aspect ratio.",
+      "timestamp": "2026-10-25T14:30:35.177Z",
+      "url": "http://localhost:3110/_next/static/chunks/node_modules_next_dist_05y3oi5z9mc_3._.js"
+    },
+    {
+      "level": "warn",
+      "message": "Image with src \"http://localhost:3110/renewal/university-mobile.svg\" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: \"auto\"' or 'height: \"auto\"' to maintain the aspect ratio.",
+      "timestamp": "2026-10-25T14:30:46.170Z",
+      "url": "http://localhost:3110/_next/static/chunks/node_modules_next_dist_05y3oi5z9mc_3._.js"
+    },
+    {
+      "level": "warn",
+      "message": "Image with src \"http://localhost:3110/renewal/university.svg\" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: \"auto\"' or 'height: \"auto\"' to maintain the aspect ratio.",
+      "timestamp": "2026-10-25T14:32:18.924Z",
+      "url": "http://localhost:3110/_next/static/chunks/node_modules_next_dist_05y3oi5z9mc_3._.js"
+    },
+    {
+      "level": "warn",
+      "message": "Image with src \"http://localhost:3110/renewal/university-mobile.svg\" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: \"auto\"' or 'height: \"auto\"' to maintain the aspect ratio.",
+      "timestamp": "2026-10-25T14:32:19.016Z",
+      "url": "http://localhost:3110/_next/static/chunks/node_modules_next_dist_05y3oi5z9mc_3._.js"
+    },
+    {
+      "level": "warn",
+      "message": "Image with src \"http://localhost:3110/renewal/university.svg\" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: \"auto\"' or 'height: \"auto\"' to maintain the aspect ratio.",
+      "timestamp": "2026-10-25T14:46:18.651Z",
+      "url": "http://localhost:3110/_next/static/chunks/node_modules_next_dist_05y3oi5z9mc_3._.js"
+    },
+    {
+      "level": "warn",
+      "message": "Image with src \"http://localhost:3110/renewal/university-mobile.svg\" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: \"auto\"' or 'height: \"auto\"' to maintain the aspect ratio.",
+      "timestamp": "2026-10-25T14:46:21.100Z",
+      "url": "http://localhost:3110/_next/static/chunks/node_modules_next_dist_05y3oi5z9mc_3._.js"
+    },
+    {
+      "level": "error",
+      "message": "Encountered a script tag while rendering React component. Scripts inside React components are never executed when rendering on the client. Consider using template tag instead (https://developer.mozilla.org/en-US/docs/Web/HTML/Element/template).",
+      "timestamp": "2026-10-25T14:51:18.233Z",
+      "url": "http://localhost:3110/_next/static/chunks/node_modules_next_dist_05y3oi5z9mc_3._.js"
+    },
+    {
+      "level": "warn",
+      "message": "Image with src \"http://localhost:3110/renewal/university.svg\" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: \"auto\"' or 'height: \"auto\"' to maintain the aspect ratio.",
+      "timestamp": "2026-10-25T14:55:29.710Z",
+      "url": "http://localhost:3110/_next/static/chunks/node_modules_next_dist_05y3oi5z9mc_3._.js"
+    },
+    {
+      "level": "warn",
+      "message": "Image with src \"http://localhost:3110/renewal/university.svg\" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: \"auto\"' or 'height: \"auto\"' to maintain the aspect ratio.",
+      "timestamp": "2026-10-25T14:55:30.285Z",
+      "url": "http://localhost:3110/_next/static/chunks/node_modules_next_dist_05y3oi5z9mc_3._.js"
+    },
+    {
+      "level": "warn",
+      "message": "Image with src \"http://localhost:3110/renewal/university.svg\" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: \"auto\"' or 'height: \"auto\"' to maintain the aspect ratio.",
+      "timestamp": "2026-10-25T14:56:18.489Z",
+      "url": "http://localhost:3110/_next/static/chunks/node_modules_next_dist_05y3oi5z9mc_3._.js"
+    },
+    {
+      "level": "warn",
+      "message": "Image with src \"http://localhost:3110/renewal/university-mobile.svg\" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: \"auto\"' or 'height: \"auto\"' to maintain the aspect ratio.",
+      "timestamp": "2026-10-25T14:56:18.834Z",
+      "url": "http://localhost:3110/_next/static/chunks/node_modules_next_dist_05y3oi5z9mc_3._.js"
+    },
+    {
+      "level": "warn",
+      "message": "Image with src \"http://localhost:3110/renewal/university.svg\" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: \"auto\"' or 'height: \"auto\"' to maintain the aspect ratio.",
+      "timestamp": "2026-10-25T14:56:56.669Z",
+      "url": "http://localhost:3110/_next/static/chunks/node_modules_next_dist_05y3oi5z9mc_3._.js"
+    },
+    {
+      "level": "warn",
+      "message": "Image with src \"http://localhost:3110/renewal/university-mobile.svg\" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: \"auto\"' or 'height: \"auto\"' to maintain the aspect ratio.",
+      "timestamp": "2026-10-25T14:57:33.907Z",
+      "url": "http://localhost:3110/_next/static/chunks/node_modules_next_dist_05y3oi5z9mc_3._.js"
+    }
+  ],
+  "consoleScope": "Historical logs include a development HMR script-render error before hard reload. Fresh hard-reload console is recorded as a separate check.",
+  "limits": [
+    "Local development build; production not exercised here.",
+    "Current OS prefers dark verified; dynamic OS change and reduced-motion emulation unsupported by enabled browser capabilities.",
+    "CSS reduced-motion 0ms reviewed statically.",
+    "Native select Tab/focus and programmatic changes checked; native popup arrow selection unverified.",
+    "No real-device, VoiceOver speech or 200% text zoom verification.",
+    "No notification permission, live push, external calendar submission or attachment download performed."
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "checkedAt": "2026-10-25T14:50:40.233Z",
+  "deploymentId": "dpl_2iqNiWE4xQWsRSSntYapSnFiRYsZ",
+  "projectId": "prj_rckTDgOGtnCHXxnDm1g5OOl2Kb3o",
+  "canonical": "https://dongguk-notice-service.vercel.app",
+  "promoted": true,
+  "aliasesConfirmed": true,
+  "actualPushSent": false,
+  "preEnableSubscriptionCount": 0,
+  "workflowBlobSha": "1dc03ca5a0d7bf230b5e664da48e8c4ab20e6a34",
+  "githubCronSecretSynced": true,
+  "preDispatchSubscriptionCount": 0,
+  "dispatchRequestedAt": "2026-10-25T14:50:41.977Z",
+  "workflowRunUrl": "https://github.com/letstakeabreak/dongguk_notice_service/actions/runs/40204136523",
+  "workflowDispatched": true,
+  "pass": true
+}

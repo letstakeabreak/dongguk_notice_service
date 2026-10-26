@@ -1,0 +1,21 @@
+{
+  "checkedAt": "2026-10-25T14:26:38.838Z",
+  "command": "cargo run --quiet --manifest-path rust-api/Cargo.toml --example fetch-notices -- bid",
+  "count": 120,
+  "first": {
+    "id": "215505",
+    "title": "[공지] 실적증명원 신청 안내",
+    "date": "2026.10.02.",
+    "link": "https://gm.dongguk.edu/article/bid/detail/215505",
+    "category": "bid"
+  },
+  "hrefRow": {
+    "id": "216037",
+    "title": "<견적> 동국대학교 파우치 실링기 및 전극 펀칭기 구매",
+    "date": "2026.10.21.",
+    "link": "https://gm.dongguk.edu/article/bid/detail/216037",
+    "category": "bid"
+  },
+  "uniqueIds": 120,
+  "allBidOrigin": true
+}

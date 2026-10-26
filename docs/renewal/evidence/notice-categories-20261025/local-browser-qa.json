@@ -1,0 +1,204 @@
+{
+  "date": "2026-10-25",
+  "origin": "http://localhost:3110",
+  "checks": [
+    {
+      "test": "academic-list-detail-source-1440",
+      "attachments": [
+        {
+          "href": "/api/attachment?url=https%3A%2F%2Fwww.dongguk.edu%2Fcmmn%2FfileDown.do%3Ffilename%3D%255B%25EA%25B3%25B5%25EC%25A7%2580%255D%2B2026%25ED%2595%2599%25EB%2585%2584%25EB%258F%2584%2B2%25ED%2595%2599%25EA%25B8%25B0%2B%25EC%25A0%2584%25EA%25B3%25B5%25EA%25B2%25B0%25EC%25A0%2595%2B%25EC%258B%259C%25ED%2596%2589%2B%25EA%25B3%2584%25ED%259A%258D.hwp%26filepath%3D%252Ffiles%252Farticle%252FHAKSANOTICE%252F26766629%252F%26filerealname%3D1591241E344F41F6B1F89C8AB84C6A41.hwp&name=%5B%EA%B3%B5%EC%A7%80%5D%202026%ED%95%99%EB%85%84%EB%8F%84%202%ED%95%99%EA%B8%B0%20%EC%A0%84%EA%B3%B5%EA%B2%B0%EC%A0%95%20%EC%8B%9C%ED%96%89%20%EA%B3%84%ED%9A%8D.hwp",
+          "label": "[공지] 2026학년도 2학기 전공결정 시행 계획.hwp"
+        }
+      ],
+      "bodyLength": 1093,
+      "category": "academic",
+      "rows": 120,
+      "scrollWidth": 1440,
+      "source": "https://www.dongguk.edu/article/HAKSANOTICE/detail/26766629",
+      "title": "2026학년도 2학기 전공결정 시행 안내",
+      "url": "http://localhost:3110/?category=academic",
+      "width": 1440
+    },
+    {
+      "test": "scholarship-list-detail-source",
+      "attachments": 2,
+      "bodyLength": 1200,
+      "category": "scholarship",
+      "rows": 120,
+      "scrollWidth": 1440,
+      "source": "https://www.dongguk.edu/article/JANGHAKNOTICE/detail/26766688",
+      "title": "2026학년도 인탑스평산장학재단 장학생 선발(이공계열 3-4학년 대상, 1인당 연 600만원, ~10/25(일)까지)",
+      "url": "http://localhost:3110/?category=scholarship"
+    },
+    {
+      "test": "bid-pinned-list-detail-source",
+      "attachments": [],
+      "bodyLength": 768,
+      "category": "bid",
+      "rows": 120,
+      "scrollWidth": 1440,
+      "source": "https://gm.dongguk.edu/article/bid/detail/215505",
+      "title": "[공지] 실적증명원 신청 안내",
+      "url": "http://localhost:3110/?category=bid"
+    },
+    {
+      "test": "bid-normal-detail-attachments",
+      "activeTag": "H1",
+      "attachments": [
+        {
+          "name": "2-2. 규격서(실링기).pdf",
+          "originalHost": "gm.dongguk.edu"
+        },
+        {
+          "name": "2-1. 규격서(펀칭기).pdf",
+          "originalHost": "gm.dongguk.edu"
+        },
+        {
+          "name": "1. 견적공고문.hwp",
+          "originalHost": "gm.dongguk.edu"
+        }
+      ],
+      "bodyLength": 740,
+      "category": "bid",
+      "source": "https://gm.dongguk.edu/article/bid/detail/216037",
+      "title": "<견적> 동국대학교 파우치 실링기 및 전극 펀칭기 구매",
+      "url": "http://localhost:3110/?category=bid&notice=216037"
+    },
+    {
+      "test": "refresh-preserves-bid-selection",
+      "category": "bid",
+      "source": "https://gm.dongguk.edu/article/bid/detail/216037",
+      "title": "<견적> 동국대학교 파우치 실링기 및 전극 펀칭기 구매",
+      "url": "http://localhost:3110/?category=bid&notice=216037"
+    },
+    {
+      "test": "rapid-academic-scholarship-bid",
+      "category": "scholarship",
+      "errors": [],
+      "source": "https://www.dongguk.edu/article/JANGHAKNOTICE/detail/26766688",
+      "title": "2026학년도 인탑스평산장학재단 장학생 선발(이공계열 3-4학년 대상, 1인당 연 600만원, ~10/25(일)까지)",
+      "url": "http://localhost:3110/?category=scholarship"
+    },
+    {
+      "test": "category-browser-back",
+      "category": "academic",
+      "source": "https://www.dongguk.edu/article/HAKSANOTICE/detail/26766629",
+      "url": "http://localhost:3110/?category=academic"
+    },
+    {
+      "test": "category-browser-forward",
+      "category": "scholarship",
+      "source": "https://www.dongguk.edu/article/JANGHAKNOTICE/detail/26766688",
+      "url": "http://localhost:3110/?category=scholarship"
+    },
+    {
+      "test": "academic-deep-url",
+      "category": "academic",
+      "selectedRow": "2026.10.16.2026학년도 2학기 전공결정 시행 안내",
+      "source": "https://www.dongguk.edu/article/HAKSANOTICE/detail/26766629",
+      "url": "http://localhost:3110/?category=academic&notice=26766629"
+    },
+    {
+      "test": "320-vi-list-long-category",
+      "category": "academic",
+      "categoryRect": {
+        "bottom": 170,
+        "height": 56,
+        "left": 24,
+        "right": 296,
+        "top": 114,
+        "width": 272,
+        "x": 24,
+        "y": 114
+      },
+      "documentWidth": 320,
+      "label": "Học vụThông báo chungHọc vụTuyển sinhHọc bổngĐấu thầuTrao đổi quốc tếSinh viên quốc tếHoạt động học thuậtAn toànSự kiện",
+      "locale": "vi",
+      "rows": 120,
+      "url": "http://localhost:3110/?category=academic",
+      "width": 320
+    },
+    {
+      "test": "390-ja-list",
+      "category": "international-students",
+      "documentWidth": 390,
+      "label": "留学生のお知らせ一般のお知らせ学事のお知らせ入試のお知らせ奨学金のお知らせ入札のお知らせ国際交流のお知らせ留学生のお知らせ学術のお知らせ安全のお知らせ行事のお知らせ",
+      "locale": "ja",
+      "width": 390
+    },
+    {
+      "test": "834-tablet",
+      "category": "international-students",
+      "documentWidth": 834,
+      "width": 834
+    },
+    {
+      "test": "320-vi-international-students-final",
+      "category": "international-students",
+      "displayLabel": "Sinh viên quốc tế",
+      "documentWidth": 320,
+      "url": "http://localhost:3110/?category=international-students",
+      "width": 320
+    },
+    {
+      "test": "native-category-arrow-enter-observed",
+      "activeLabel": "Loại thông báo",
+      "activeTag": "SELECT",
+      "category": "international-students",
+      "source": "https://www.dongguk.edu/article/INTSTUNOTICE/detail/26766732",
+      "url": "http://localhost:3110/?category=international-students"
+    },
+    {
+      "test": "390-ja-loaded-final",
+      "category": "international-students",
+      "documentWidth": 390,
+      "rows": 120,
+      "width": 390
+    },
+    {
+      "test": "rapid-category-second-fix",
+      "category": "bid",
+      "source": "https://gm.dongguk.edu/article/bid/detail/215505",
+      "title": "[공지] 실적증명원 신청 안내",
+      "url": "http://localhost:3110/?category=bid"
+    }
+  ],
+  "console": [
+    {
+      "level": "warn",
+      "message": "Image with src \"http://localhost:3110/renewal/university.svg\" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: \"auto\"' or 'height: \"auto\"' to maintain the aspect ratio.",
+      "timestamp": "2026-10-25T14:23:48.604Z",
+      "url": "http://localhost:3110/_next/static/chunks/node_modules_next_dist_05y3oi5z9mc_3._.js"
+    },
+    {
+      "level": "warn",
+      "message": "Image with src \"http://localhost:3110/renewal/university.svg\" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: \"auto\"' or 'height: \"auto\"' to maintain the aspect ratio.",
+      "timestamp": "2026-10-25T14:30:35.177Z",
+      "url": "http://localhost:3110/_next/static/chunks/node_modules_next_dist_05y3oi5z9mc_3._.js"
+    },
+    {
+      "level": "warn",
+      "message": "Image with src \"http://localhost:3110/renewal/university-mobile.svg\" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: \"auto\"' or 'height: \"auto\"' to maintain the aspect ratio.",
+      "timestamp": "2026-10-25T14:30:46.170Z",
+      "url": "http://localhost:3110/_next/static/chunks/node_modules_next_dist_05y3oi5z9mc_3._.js"
+    },
+    {
+      "level": "warn",
+      "message": "Image with src \"http://localhost:3110/renewal/university.svg\" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: \"auto\"' or 'height: \"auto\"' to maintain the aspect ratio.",
+      "timestamp": "2026-10-25T14:32:18.924Z",
+      "url": "http://localhost:3110/_next/static/chunks/node_modules_next_dist_05y3oi5z9mc_3._.js"
+    },
+    {
+      "level": "warn",
+      "message": "Image with src \"http://localhost:3110/renewal/university-mobile.svg\" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: \"auto\"' or 'height: \"auto\"' to maintain the aspect ratio.",
+      "timestamp": "2026-10-25T14:32:19.016Z",
+      "url": "http://localhost:3110/_next/static/chunks/node_modules_next_dist_05y3oi5z9mc_3._.js"
+    }
+  ],
+  "limits": [
+    "Local Node path; production Rust rewrite not exercised.",
+    "No notification subscription or live sends.",
+    "No real-device/VoiceOver/200% text zoom verification.",
+    "Native keyboard select focused but ArrowDown+Enter change unverified in this automation."
+  ]
+}

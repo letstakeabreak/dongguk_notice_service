@@ -1,0 +1,15 @@
+(node:15830) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/miro/Developer/dongguk_notice_service/src/lib/notice-categories.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/miro/Developer/dongguk_notice_service/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+{"category":"general","count":120,"list":200,"detail":200,"pass":true}
+{"category":"academic","count":120,"list":200,"detail":200,"pass":true}
+{"category":"admissions","count":120,"list":200,"detail":200,"pass":true}
+{"category":"scholarship","count":120,"list":200,"detail":200,"pass":true}
+{"category":"bid","count":120,"list":200,"detail":200,"pass":true}
+{"category":"international","count":120,"list":200,"detail":200,"pass":true}
+{"category":"international-students","count":120,"list":200,"detail":200,"pass":true}
+{"category":"academic-events","count":120,"list":200,"detail":200,"pass":true}
+{"category":"safety","count":45,"list":200,"detail":200,"pass":true}
+{"category":"events","count":120,"list":200,"detail":200,"pass":true}
+{"pass":true,"categories":10,"attachment":{"name":"2-2. 규격서(실링기).pdf","origin":"https://gm.dongguk.edu","status":200,"contentType":"application/x-msdownload;charset=UTF-8","bytes":109891,"first4":"%PDF","pass":true}}

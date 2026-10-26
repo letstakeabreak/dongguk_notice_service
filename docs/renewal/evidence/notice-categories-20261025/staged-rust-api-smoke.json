@@ -1,0 +1,187 @@
+{
+  "checkedAt": "2026-10-25T14:28:05.315Z",
+  "base": "https://dongguk-notice-81ra4y2yv-miros-projects-2a08ca58.vercel.app",
+  "mode": "rust",
+  "transport": "vercel",
+  "categories": [
+    {
+      "key": "general",
+      "status": 200,
+      "count": 120,
+      "ms": 4086,
+      "backend": "rust",
+      "first": {
+        "id": "26766731",
+        "title": "[서울앵커 평생교육고도화] N잡러 이커머스 창업실전캠프 참여자 모집(~11/05)",
+        "date": "2026.10.23.",
+        "link": "https://www.dongguk.edu/article/GENERALNOTICES/detail/26766731",
+        "category": "GENERALNOTICES"
+      },
+      "reportedError": null,
+      "pass": true
+    },
+    {
+      "key": "academic",
+      "status": 200,
+      "count": 120,
+      "ms": 3922,
+      "backend": "rust",
+      "first": {
+        "id": "26766629",
+        "title": "2026학년도 2학기 전공결정 시행 안내",
+        "date": "2026.10.16.",
+        "link": "https://www.dongguk.edu/article/HAKSANOTICE/detail/26766629",
+        "category": "HAKSANOTICE"
+      },
+      "reportedError": null,
+      "pass": true
+    },
+    {
+      "key": "admissions",
+      "status": 200,
+      "count": 120,
+      "ms": 3478,
+      "backend": "rust",
+      "first": {
+        "id": "26766113",
+        "title": "2027학년도 수시모집 관련 우리대학 교직원 회피(자진신고) 안내",
+        "date": "2026.09.07.",
+        "link": "https://www.dongguk.edu/article/IPSINOTICE/detail/26766113",
+        "category": "IPSINOTICE"
+      },
+      "reportedError": null,
+      "pass": true
+    },
+    {
+      "key": "scholarship",
+      "status": 200,
+      "count": 120,
+      "ms": 3609,
+      "backend": "rust",
+      "first": {
+        "id": "26766688",
+        "title": "2026학년도 인탑스평산장학재단 장학생 선발(이공계열 3-4학년 대상, 1인당 연 600만원, ~10/25(일)까지)",
+        "date": "2026.10.21.",
+        "link": "https://www.dongguk.edu/article/JANGHAKNOTICE/detail/26766688",
+        "category": "JANGHAKNOTICE"
+      },
+      "reportedError": null,
+      "pass": true
+    },
+    {
+      "key": "bid",
+      "status": 200,
+      "count": 120,
+      "ms": 2352,
+      "backend": "rust",
+      "first": {
+        "id": "215505",
+        "title": "[공지] 실적증명원 신청 안내",
+        "date": "2026.10.02.",
+        "link": "https://gm.dongguk.edu/article/bid/detail/215505",
+        "category": "bid"
+      },
+      "reportedError": null,
+      "pass": true
+    },
+    {
+      "key": "international",
+      "status": 200,
+      "count": 120,
+      "ms": 3234,
+      "backend": "rust",
+      "first": {
+        "id": "26766705",
+        "title": "2026 동계 일본 나가사키대학 단기연수 참가자 선발",
+        "date": "2026.10.22.",
+        "link": "https://www.dongguk.edu/article/INTEXNOTICE/detail/26766705",
+        "category": "INTEXNOTICE"
+      },
+      "reportedError": null,
+      "pass": true
+    },
+    {
+      "key": "international-students",
+      "status": 200,
+      "count": 120,
+      "ms": 2884,
+      "backend": "rust",
+      "first": {
+        "id": "26766732",
+        "title": "2027년도 1학기 학부 외국인 입학전형(1차) 한국어 레벨테스트 시행 안내",
+        "date": "2026.10.23.",
+        "link": "https://www.dongguk.edu/article/INTSTUNOTICE/detail/26766732",
+        "category": "INTSTUNOTICE"
+      },
+      "reportedError": null,
+      "pass": true
+    },
+    {
+      "key": "academic-events",
+      "status": 200,
+      "count": 120,
+      "ms": 3205,
+      "backend": "rust",
+      "first": {
+        "id": "26766581",
+        "title": "다르마교양교육연구소  학술지 『리버럴아츠』 6권 2호 원고 모집 안내",
+        "date": "2026.10.13.",
+        "link": "https://www.dongguk.edu/article/HAKSULNOTICE/detail/26766581",
+        "category": "HAKSULNOTICE"
+      },
+      "reportedError": null,
+      "pass": true
+    },
+    {
+      "key": "safety",
+      "status": 200,
+      "count": 45,
+      "ms": 2394,
+      "backend": "rust",
+      "first": {
+        "id": "26765246",
+        "title": "연구실 안전관리 규정 개정(2026.06.04.)",
+        "date": "2026.06.29.",
+        "link": "https://www.dongguk.edu/article/SAFENOTICE/detail/26765246",
+        "category": "SAFENOTICE"
+      },
+      "reportedError": null,
+      "pass": true
+    },
+    {
+      "key": "events",
+      "status": 200,
+      "count": 120,
+      "ms": 3003,
+      "backend": "rust",
+      "first": {
+        "id": "26766729",
+        "title": "[정각원] 10월 29일 목요법회 안내(16시~ , 정각원 법당)",
+        "date": "2026.10.23.",
+        "link": "https://www.dongguk.edu/article/BUDDHISTEVENT/detail/26766729",
+        "category": "BUDDHISTEVENT"
+      },
+      "reportedError": null,
+      "pass": true
+    }
+  ],
+  "invalid": [
+    {
+      "query": "category=all",
+      "status": 400,
+      "pass": true
+    },
+    {
+      "query": "category=",
+      "status": 400,
+      "pass": true
+    },
+    {
+      "query": "category=general&category=bid",
+      "status": 400,
+      "pass": true
+    }
+  ],
+  "bidAttachment": null,
+  "pass": true
+}

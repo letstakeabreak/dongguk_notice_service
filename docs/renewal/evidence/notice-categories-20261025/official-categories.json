@@ -1,0 +1,863 @@
+{
+  "verifiedAt": "2026-10-25T14:17:21.957Z",
+  "scope": "Official main-site About > Notices menu. Main-site notices may include Seoul and BMC topics; separate WISE/campus/department portals and news are not this ten-category menu.",
+  "catalogSources": [
+    "https://www.dongguk.edu/article/GENERALNOTICES/list",
+    "https://www.dongguk.edu/sitemap/detail"
+  ],
+  "noticeCategories": [
+    {
+      "order": 1,
+      "suggestedKey": "general",
+      "title": "일반공지",
+      "board": "GENERALNOTICES",
+      "listUrl": "https://www.dongguk.edu/article/GENERALNOTICES/list",
+      "verifiedUrl": "https://www.dongguk.edu/article/GENERALNOTICES/list?pageIndex=1",
+      "httpStatus": 200,
+      "documentTitle": "동국대학교 - 대학안내 - 공지사항 - 일반공지",
+      "hasBoardList": true,
+      "rows": 16,
+      "declaredTotal": "",
+      "sample": {
+        "id": "26766731",
+        "title": "공지 [서울앵커 평생교육고도화] N잡러 이커머스 창업실전캠프 참여자 모집(~11/05)",
+        "date": "2026.10.23.",
+        "onclick": "goDetail(26766731);",
+        "href": "#none",
+        "detailUrl": "https://www.dongguk.edu/article/GENERALNOTICES/detail/26766731",
+        "normalizedTitle": "[서울앵커 평생교육고도화] N잡러 이커머스 창업실전캠프 참여자 모집(~11/05)"
+      },
+      "pagination": [
+        "/article/GENERALNOTICES/list?pageIndex=1&",
+        "/article/GENERALNOTICES/list?pageIndex=0&",
+        "/article/GENERALNOTICES/list?pageIndex=2&",
+        "/article/GENERALNOTICES/list?pageIndex=3&",
+        "/article/GENERALNOTICES/list?pageIndex=4&"
+      ],
+      "detailCheck": {
+        "url": "https://www.dongguk.edu/article/GENERALNOTICES/detail/26766731",
+        "status": 200,
+        "redirected": false,
+        "bodySelectors": [
+          ".view_cont",
+          ".board_view"
+        ],
+        "bodyTextLength": 1195,
+        "images": 3,
+        "fileAnchors": 0,
+        "attachmentSamples": []
+      },
+      "page1UniqueIds": 10,
+      "page1RepeatedIds": [
+        "26766731",
+        "26766711",
+        "26766707",
+        "26766706",
+        "26766698",
+        "26766695"
+      ]
+    },
+    {
+      "order": 2,
+      "suggestedKey": "academic",
+      "title": "학사공지",
+      "board": "HAKSANOTICE",
+      "listUrl": "https://www.dongguk.edu/article/HAKSANOTICE/list",
+      "verifiedUrl": "https://www.dongguk.edu/article/HAKSANOTICE/list?pageIndex=1",
+      "httpStatus": 200,
+      "documentTitle": "동국대학교 - 대학안내 - 공지사항 - 학사공지",
+      "hasBoardList": true,
+      "rows": 16,
+      "declaredTotal": "",
+      "sample": {
+        "id": "26766629",
+        "title": "공지 2026학년도 2학기 전공결정 시행 안내",
+        "date": "2026.10.16.",
+        "onclick": "goDetail(26766629);",
+        "href": "#none",
+        "detailUrl": "https://www.dongguk.edu/article/HAKSANOTICE/detail/26766629",
+        "normalizedTitle": "2026학년도 2학기 전공결정 시행 안내"
+      },
+      "pagination": [
+        "/article/HAKSANOTICE/list?pageIndex=1&",
+        "/article/HAKSANOTICE/list?pageIndex=0&",
+        "/article/HAKSANOTICE/list?pageIndex=2&",
+        "/article/HAKSANOTICE/list?pageIndex=3&",
+        "/article/HAKSANOTICE/list?pageIndex=4&"
+      ],
+      "detailCheck": {
+        "url": "https://www.dongguk.edu/article/HAKSANOTICE/detail/26766629",
+        "status": 200,
+        "redirected": false,
+        "bodySelectors": [
+          ".view_cont",
+          ".board_view"
+        ],
+        "bodyTextLength": 1191,
+        "images": 0,
+        "fileAnchors": 1,
+        "attachmentSamples": [
+          {
+            "name": "[공지] 2026학년도 2학기 전공결정 시행 계획.hwp",
+            "href": "javascript:downGO('[공지] 2026학년도 2학기 전공결정 시행 계획.hwp','/files/article/HAKSANOTICE/26766629/','1591241E344F41F6B1F89C8AB84C6A41.hwp');",
+            "onclick": null
+          }
+        ]
+      },
+      "page1UniqueIds": 15,
+      "page1RepeatedIds": [
+        "26766629"
+      ]
+    },
+    {
+      "order": 3,
+      "suggestedKey": "admissions",
+      "title": "입시공지",
+      "board": "IPSINOTICE",
+      "listUrl": "https://www.dongguk.edu/article/IPSINOTICE/list",
+      "verifiedUrl": "https://www.dongguk.edu/article/IPSINOTICE/list?pageIndex=1",
+      "httpStatus": 200,
+      "documentTitle": "동국대학교 - 대학안내 - 공지사항 - 입시공지",
+      "hasBoardList": true,
+      "rows": 10,
+      "declaredTotal": "",
+      "sample": {
+        "id": "26766113",
+        "title": "2027학년도 수시모집 관련 우리대학 교직원 회피(자진신고) 안내",
+        "date": "2026.09.07.",
+        "onclick": "goDetail(26766113);",
+        "href": "#none",
+        "detailUrl": "https://www.dongguk.edu/article/IPSINOTICE/detail/26766113",
+        "normalizedTitle": "2027학년도 수시모집 관련 우리대학 교직원 회피(자진신고) 안내"
+      },
+      "pagination": [
+        "/article/IPSINOTICE/list?pageIndex=1&",
+        "/article/IPSINOTICE/list?pageIndex=0&",
+        "/article/IPSINOTICE/list?pageIndex=2&",
+        "/article/IPSINOTICE/list?pageIndex=3&",
+        "/article/IPSINOTICE/list?pageIndex=4&"
+      ],
+      "detailCheck": {
+        "url": "https://www.dongguk.edu/article/IPSINOTICE/detail/26766113",
+        "status": 200,
+        "redirected": false,
+        "bodySelectors": [
+          ".view_cont",
+          ".board_view"
+        ],
+        "bodyTextLength": 2363,
+        "images": 0,
+        "fileAnchors": 1,
+        "attachmentSamples": [
+          {
+            "name": "붙임. 우리대학 교직원 중 신·편입학모집 지원 예정 자녀 및 친·인척 자진신고서.hwp",
+            "href": "javascript:downGO('붙임. 우리대학 교직원 중 신·편입학모집 지원 예정 자녀 및 친·인척 자진신고서.hwp','/files/article/IPSINOTICE/26766113/','5635B6CCE4D94F2EB0529405D3633421.hwp');",
+            "onclick": null
+          }
+        ]
+      },
+      "page1UniqueIds": 10,
+      "page1RepeatedIds": []
+    },
+    {
+      "order": 4,
+      "suggestedKey": "scholarship",
+      "title": "장학공지",
+      "board": "JANGHAKNOTICE",
+      "listUrl": "https://www.dongguk.edu/article/JANGHAKNOTICE/list",
+      "verifiedUrl": "https://www.dongguk.edu/article/JANGHAKNOTICE/list?pageIndex=1",
+      "httpStatus": 200,
+      "documentTitle": "동국대학교 - 대학안내 - 공지사항 - 장학공지",
+      "hasBoardList": true,
+      "rows": 20,
+      "declaredTotal": "",
+      "sample": {
+        "id": "26766688",
+        "title": "공지 2026학년도 인탑스평산장학재단 장학생 선발(이공계열 3-4학년 대상, 1인당 연 600만원, ~10/25(일)까지)",
+        "date": "2026.10.21.",
+        "onclick": "goDetail(26766688);",
+        "href": "#none",
+        "detailUrl": "https://www.dongguk.edu/article/JANGHAKNOTICE/detail/26766688",
+        "normalizedTitle": "2026학년도 인탑스평산장학재단 장학생 선발(이공계열 3-4학년 대상, 1인당 연 600만원, ~10/25(일)까지)"
+      },
+      "pagination": [
+        "/article/JANGHAKNOTICE/list?pageIndex=1&",
+        "/article/JANGHAKNOTICE/list?pageIndex=0&",
+        "/article/JANGHAKNOTICE/list?pageIndex=2&",
+        "/article/JANGHAKNOTICE/list?pageIndex=3&",
+        "/article/JANGHAKNOTICE/list?pageIndex=4&"
+      ],
+      "detailCheck": {
+        "url": "https://www.dongguk.edu/article/JANGHAKNOTICE/detail/26766688",
+        "status": 200,
+        "redirected": false,
+        "bodySelectors": [
+          ".view_cont",
+          ".board_view"
+        ],
+        "bodyTextLength": 1301,
+        "images": 0,
+        "fileAnchors": 2,
+        "attachmentSamples": [
+          {
+            "name": "추천서(양식).hwp",
+            "href": "javascript:downGO('추천서(양식).hwp','/files/article/JANGHAKNOTICE/26766688/','7720653B2B994330A5DE3FC2F36DA7E2.hwp');",
+            "onclick": null
+          },
+          {
+            "name": "장학생 신청서 등 제출서류(양식).hwp",
+            "href": "javascript:downGO('장학생 신청서 등 제출서류(양식).hwp','/files/article/JANGHAKNOTICE/26766688/','254EDE1964584019BAD8B3315CF3173D.hwp');",
+            "onclick": null
+          }
+        ]
+      },
+      "paginationCheck": {
+        "url": "https://www.dongguk.edu/article/JANGHAKNOTICE/list?pageIndex=2",
+        "httpStatus": 200,
+        "page1IdCount": 20,
+        "page2IdCount": 20,
+        "repeatedPinnedIds": [
+          "26766688",
+          "26766687",
+          "26766677",
+          "26766668",
+          "26766661",
+          "26766659",
+          "26766657",
+          "26766656",
+          "26766650",
+          "26766521",
+          "26766657",
+          "26766656",
+          "26766650",
+          "26766521"
+        ],
+        "newPage2Ids": [
+          "26766652",
+          "26766639",
+          "26766630",
+          "26766595",
+          "26766524",
+          "26766513"
+        ],
+        "firstNormalPage2": "26766652"
+      },
+      "page1UniqueIds": 14,
+      "page1RepeatedIds": [
+        "26766688",
+        "26766687",
+        "26766677",
+        "26766668",
+        "26766661",
+        "26766659"
+      ]
+    },
+    {
+      "order": 5,
+      "suggestedKey": "bid",
+      "title": "입찰공지",
+      "board": "bid",
+      "listUrl": "https://gm.dongguk.edu/article/bid/list",
+      "verifiedUrl": "https://gm.dongguk.edu/article/bid/list?pageIndex=1",
+      "httpStatus": 200,
+      "documentTitle": "동국대학교 총무처 구매관재팀 > 입찰공고 > 입찰공고",
+      "hasBoardList": false,
+      "rows": 14,
+      "declaredTotal": "",
+      "sample": {
+        "cells": [
+          {
+            "class": "td_num",
+            "text": "1704"
+          },
+          {
+            "class": "td_tit",
+            "text": "<견적> 동국대학교 파우치 실링기 및 전극 펀칭기 구매"
+          },
+          {
+            "class": "td_write",
+            "text": "구매관재팀"
+          },
+          {
+            "text": "2026-10-21"
+          },
+          {
+            "text": "141"
+          },
+          {
+            "class": "td_file",
+            "text": ""
+          }
+        ],
+        "id": "216037",
+        "title": "<견적> 동국대학교 파우치 실링기 및 전극 펀칭기 구매",
+        "href": "/article/bid/detail/216037?pageIndex=1&",
+        "onclick": null,
+        "detailUrl": "https://gm.dongguk.edu/article/bid/detail/216037"
+      },
+      "pagination": [
+        "/article/bid/list?pageIndex=1",
+        "/article/bid/list?pageIndex=2",
+        "/article/bid/list?pageIndex=3",
+        "/article/bid/list?pageIndex=4",
+        "/article/bid/list?pageIndex=5"
+      ],
+      "selector": "table.board tbody > tr",
+      "samples": [
+        {
+          "cells": [
+            {
+              "class": "td_num",
+              "text": "공지"
+            },
+            {
+              "class": "td_tit",
+              "text": "[공지] 실적증명원 신청 안내"
+            },
+            {
+              "class": "td_write",
+              "text": "구매관재팀"
+            },
+            {
+              "text": "2026-10-02"
+            },
+            {
+              "text": "383"
+            },
+            {
+              "class": "td_file",
+              "text": ""
+            }
+          ],
+          "id": "215505",
+          "title": "[공지] 실적증명원 신청 안내",
+          "href": "#none",
+          "onclick": "goDetail(215505);"
+        },
+        {
+          "cells": [
+            {
+              "class": "td_num",
+              "text": "공지"
+            },
+            {
+              "class": "td_tit",
+              "text": "[공지] 조달청 시설공사 간접공사비 적용 기준 안내 (2026.04.07. 기준)"
+            },
+            {
+              "class": "td_write",
+              "text": "구매관재팀"
+            },
+            {
+              "text": "2026-06-11"
+            },
+            {
+              "text": "901"
+            },
+            {
+              "class": "td_file",
+              "text": ""
+            }
+          ],
+          "id": "212006",
+          "title": "[공지] 조달청 시설공사 간접공사비 적용 기준 안내 (2026.04.07. 기준)",
+          "href": "#none",
+          "onclick": "goDetail(212006);"
+        },
+        {
+          "cells": [
+            {
+              "class": "td_num",
+              "text": "공지"
+            },
+            {
+              "class": "td_tit",
+              "text": "[공지] 임직원 사칭 허위구매 사기피해 예방 안내"
+            },
+            {
+              "class": "td_write",
+              "text": "구매관재팀"
+            },
+            {
+              "text": "2025-12-23"
+            },
+            {
+              "text": "1888"
+            },
+            {
+              "class": "td_file",
+              "text": ""
+            }
+          ],
+          "id": "205180",
+          "title": "[공지] 임직원 사칭 허위구매 사기피해 예방 안내",
+          "href": "#none",
+          "onclick": "goDetail(205180);"
+        },
+        {
+          "cells": [
+            {
+              "class": "td_num",
+              "text": "공지"
+            },
+            {
+              "class": "td_tit",
+              "text": "[공지] 입찰 등록 서류 양식 안내"
+            },
+            {
+              "class": "td_write",
+              "text": "학과 관리자"
+            },
+            {
+              "text": "2022-10-21"
+            },
+            {
+              "text": "9172"
+            },
+            {
+              "class": "td_file",
+              "text": ""
+            }
+          ],
+          "id": "72545",
+          "title": "[공지] 입찰 등록 서류 양식 안내",
+          "href": "#none",
+          "onclick": "goDetail(72545);"
+        },
+        {
+          "cells": [
+            {
+              "class": "td_num",
+              "text": "1704"
+            },
+            {
+              "class": "td_tit",
+              "text": "<견적> 동국대학교 파우치 실링기 및 전극 펀칭기 구매"
+            },
+            {
+              "class": "td_write",
+              "text": "구매관재팀"
+            },
+            {
+              "text": "2026-10-21"
+            },
+            {
+              "text": "141"
+            },
+            {
+              "class": "td_file",
+              "text": ""
+            }
+          ],
+          "id": "216037",
+          "title": "<견적> 동국대학교 파우치 실링기 및 전극 펀칭기 구매",
+          "href": "/article/bid/detail/216037?pageIndex=1&",
+          "onclick": null
+        }
+      ],
+      "detailCheck": {
+        "url": "https://gm.dongguk.edu/article/bid/detail/216037",
+        "status": 200,
+        "redirected": false,
+        "bodySelectors": [
+          ".view_cont",
+          ".board_view"
+        ],
+        "bodyTextLength": 725,
+        "images": 0,
+        "fileAnchors": 3,
+        "attachmentSamples": [
+          {
+            "name": "2-2. 규격서(실링기).pdf",
+            "href": "/cmmn/fileDown.do?filename=2-2.+%EA%B7%9C%EA%B2%A9%EC%84%9C%28%EC%8B%A4%EB%A7%81%EA%B8%B0%29.pdf&filepath=/gm/files/article/bid/216037/&filerealname=E83D834BF8664475AF5A69B5FA601D1C.pdf",
+            "onclick": null
+          },
+          {
+            "name": "2-1. 규격서(펀칭기).pdf",
+            "href": "/cmmn/fileDown.do?filename=2-1.+%EA%B7%9C%EA%B2%A9%EC%84%9C%28%ED%8E%80%EC%B9%AD%EA%B8%B0%29.pdf&filepath=/gm/files/article/bid/216037/&filerealname=7AF48B2C55B244F2864E7010CBE7CCF9.pdf",
+            "onclick": null
+          },
+          {
+            "name": "1. 견적공고문.hwp",
+            "href": "/cmmn/fileDown.do?filename=1.+%EA%B2%AC%EC%A0%81%EA%B3%B5%EA%B3%A0%EB%AC%B8.hwp&filepath=/gm/files/article/bid/216037/&filerealname=F2863C59515544CC8718E49DCCEB229C.hwp",
+            "onclick": null
+          }
+        ],
+        "tables": [],
+        "allFileLinks": [
+          {
+            "name": "2-2. 규격서(실링기).pdf",
+            "href": "/cmmn/fileDown.do?filename=2-2.+%EA%B7%9C%EA%B2%A9%EC%84%9C%28%EC%8B%A4%EB%A7%81%EA%B8%B0%29.pdf&filepath=/gm/files/article/bid/216037/&filerealname=E83D834BF8664475AF5A69B5FA601D1C.pdf",
+            "onclick": null
+          },
+          {
+            "name": "2-1. 규격서(펀칭기).pdf",
+            "href": "/cmmn/fileDown.do?filename=2-1.+%EA%B7%9C%EA%B2%A9%EC%84%9C%28%ED%8E%80%EC%B9%AD%EA%B8%B0%29.pdf&filepath=/gm/files/article/bid/216037/&filerealname=7AF48B2C55B244F2864E7010CBE7CCF9.pdf",
+            "onclick": null
+          },
+          {
+            "name": "1. 견적공고문.hwp",
+            "href": "/cmmn/fileDown.do?filename=1.+%EA%B2%AC%EC%A0%81%EA%B3%B5%EA%B3%A0%EB%AC%B8.hwp&filepath=/gm/files/article/bid/216037/&filerealname=F2863C59515544CC8718E49DCCEB229C.hwp",
+            "onclick": null
+          }
+        ]
+      },
+      "paginationCheck": {
+        "url": "https://gm.dongguk.edu/article/bid/list?pageIndex=2",
+        "httpStatus": 200,
+        "page1IdCount": 14,
+        "page2IdCount": 14,
+        "repeatedPinnedIds": [
+          "215505",
+          "212006",
+          "205180",
+          "72545"
+        ],
+        "newPage2Ids": [
+          "215791",
+          "215753",
+          "215693",
+          "215691",
+          "215689",
+          "215688",
+          "215660",
+          "215658",
+          "215563",
+          "215558"
+        ],
+        "firstNormalPage2": "215791"
+      },
+      "page1UniqueIds": 14,
+      "page1RepeatedIds": []
+    },
+    {
+      "order": 6,
+      "suggestedKey": "international",
+      "title": "국제교류공지",
+      "board": "INTEXNOTICE",
+      "listUrl": "https://www.dongguk.edu/article/INTEXNOTICE/list",
+      "verifiedUrl": "https://www.dongguk.edu/article/INTEXNOTICE/list?pageIndex=1",
+      "httpStatus": 200,
+      "documentTitle": "동국대학교 - 국제·교류 - 국제교류공지",
+      "hasBoardList": true,
+      "rows": 16,
+      "declaredTotal": "",
+      "sample": {
+        "id": "26766705",
+        "title": "공지 2026 동계 일본 나가사키대학 단기연수 참가자 선발",
+        "date": "2026.10.22.",
+        "onclick": "goDetail(26766705);",
+        "href": "#none",
+        "detailUrl": "https://www.dongguk.edu/article/INTEXNOTICE/detail/26766705",
+        "normalizedTitle": "2026 동계 일본 나가사키대학 단기연수 참가자 선발"
+      },
+      "pagination": [
+        "/article/INTEXNOTICE/list?pageIndex=1&",
+        "/article/INTEXNOTICE/list?pageIndex=0&",
+        "/article/INTEXNOTICE/list?pageIndex=2&",
+        "/article/INTEXNOTICE/list?pageIndex=3&",
+        "/article/INTEXNOTICE/list?pageIndex=4&"
+      ],
+      "detailCheck": {
+        "url": "https://www.dongguk.edu/article/INTEXNOTICE/detail/26766705",
+        "status": 200,
+        "redirected": false,
+        "bodySelectors": [
+          ".view_cont",
+          ".board_view"
+        ],
+        "bodyTextLength": 2805,
+        "images": 0,
+        "fileAnchors": 3,
+        "attachmentSamples": [
+          {
+            "name": "3. 지원자정보 입력양식.xlsx",
+            "href": "javascript:downGO('3. 지원자정보 입력양식.xlsx','/files/article/INTEXNOTICE/26766705/','9A5142C304EF4C2291A9BCF8DD8704B1.xlsx');",
+            "onclick": null
+          },
+          {
+            "name": "2. 참가신청서(양식).hwp",
+            "href": "javascript:downGO('2. 참가신청서(양식).hwp','/files/article/INTEXNOTICE/26766705/','7342740F37D1429D8986C8A544902A97.hwp');",
+            "onclick": null
+          },
+          {
+            "name": "1. 프로그램 상세.pdf",
+            "href": "javascript:downGO('1. 프로그램 상세.pdf','/files/article/INTEXNOTICE/26766705/','4D0B091AB5B64770A78F9D30CF2C7E55.pdf');",
+            "onclick": null
+          }
+        ]
+      },
+      "page1UniqueIds": 10,
+      "page1RepeatedIds": [
+        "26766705",
+        "26766702",
+        "26766680",
+        "26766567",
+        "26766489",
+        "26766453"
+      ]
+    },
+    {
+      "order": 7,
+      "suggestedKey": "international-students",
+      "title": "유학생공지",
+      "board": "INTSTUNOTICE",
+      "listUrl": "https://www.dongguk.edu/article/INTSTUNOTICE/list",
+      "verifiedUrl": "https://www.dongguk.edu/article/INTSTUNOTICE/list?pageIndex=1",
+      "httpStatus": 200,
+      "documentTitle": "동국대학교 - 국제·교류 - 유학생공지",
+      "hasBoardList": true,
+      "rows": 16,
+      "declaredTotal": "",
+      "sample": {
+        "id": "26766732",
+        "title": "공지 2027년도 1학기 학부 외국인 입학전형(1차) 한국어 레벨테스트 시행 안내",
+        "date": "2026.10.23.",
+        "onclick": "goDetail(26766732);",
+        "href": "#none",
+        "detailUrl": "https://www.dongguk.edu/article/INTSTUNOTICE/detail/26766732",
+        "normalizedTitle": "2027년도 1학기 학부 외국인 입학전형(1차) 한국어 레벨테스트 시행 안내"
+      },
+      "pagination": [
+        "/article/INTSTUNOTICE/list?pageIndex=1&",
+        "/article/INTSTUNOTICE/list?pageIndex=0&",
+        "/article/INTSTUNOTICE/list?pageIndex=2&",
+        "/article/INTSTUNOTICE/list?pageIndex=3&",
+        "/article/INTSTUNOTICE/list?pageIndex=4&"
+      ],
+      "detailCheck": {
+        "url": "https://www.dongguk.edu/article/INTSTUNOTICE/detail/26766732",
+        "status": 200,
+        "redirected": false,
+        "bodySelectors": [
+          ".view_cont",
+          ".board_view"
+        ],
+        "bodyTextLength": 116,
+        "images": 1,
+        "fileAnchors": 2,
+        "attachmentSamples": [
+          {
+            "name": "2027-1학기 레벨테스트 고사장 길 안내.pdf",
+            "href": "javascript:downGO('2027-1학기 레벨테스트 고사장 길 안내.pdf','/files/article/INTSTUNOTICE/26766732/','DAF7373DEC8F44668B72FEB5ED726D1A.pdf');",
+            "onclick": null
+          },
+          {
+            "name": "붙임 1. 홈페이지 공지사항_게시용.pdf",
+            "href": "javascript:downGO('붙임 1. 홈페이지 공지사항_게시용.pdf','/files/article/INTSTUNOTICE/26766732/','27A46D9E053A4B8387A949453DB0BC7E.pdf');",
+            "onclick": null
+          }
+        ]
+      },
+      "page1UniqueIds": 10,
+      "page1RepeatedIds": [
+        "26766732",
+        "26766548",
+        "26766516",
+        "26766507",
+        "26766409",
+        "26766309"
+      ]
+    },
+    {
+      "order": 8,
+      "suggestedKey": "academic-events",
+      "title": "학술공지",
+      "board": "HAKSULNOTICE",
+      "listUrl": "https://www.dongguk.edu/article/HAKSULNOTICE/list",
+      "verifiedUrl": "https://www.dongguk.edu/article/HAKSULNOTICE/list?pageIndex=1",
+      "httpStatus": 200,
+      "documentTitle": "동국대학교 - 대학안내 - 공지사항 - 학술공지",
+      "hasBoardList": true,
+      "rows": 16,
+      "declaredTotal": "",
+      "sample": {
+        "id": "26766581",
+        "title": "공지 다르마교양교육연구소 학술지 『리버럴아츠』 6권 2호 원고 모집 안내",
+        "date": "2026.10.13.",
+        "onclick": "goDetail(26766581);",
+        "href": "#none",
+        "detailUrl": "https://www.dongguk.edu/article/HAKSULNOTICE/detail/26766581",
+        "normalizedTitle": "다르마교양교육연구소  학술지 『리버럴아츠』 6권 2호 원고 모집 안내"
+      },
+      "pagination": [
+        "/article/HAKSULNOTICE/list?pageIndex=1&",
+        "/article/HAKSULNOTICE/list?pageIndex=0&",
+        "/article/HAKSULNOTICE/list?pageIndex=2&",
+        "/article/HAKSULNOTICE/list?pageIndex=3&",
+        "/article/HAKSULNOTICE/list?pageIndex=4&"
+      ],
+      "detailCheck": {
+        "url": "https://www.dongguk.edu/article/HAKSULNOTICE/detail/26766581",
+        "status": 200,
+        "redirected": false,
+        "bodySelectors": [
+          ".view_cont",
+          ".board_view"
+        ],
+        "bodyTextLength": 971,
+        "images": 0,
+        "fileAnchors": 3,
+        "attachmentSamples": [
+          {
+            "name": "붙임1. 논문투고규정 및 원고작성규칙 (3).pdf",
+            "href": "javascript:downGO('붙임1. 논문투고규정 및 원고작성규칙 (3).pdf','/files/article/HAKSULNOTICE/26766581/','12CB8683FB9C44609526C19B39A81615.pdf');",
+            "onclick": null
+          },
+          {
+            "name": "붙임3. 리버럴아츠 작성 샘플 (5).hwp",
+            "href": "javascript:downGO('붙임3. 리버럴아츠 작성 샘플 (5).hwp','/files/article/HAKSULNOTICE/26766581/','EA691BF49D7C4684BACA5CB6DF1913F1.hwp');",
+            "onclick": null
+          },
+          {
+            "name": "붙임2. 리버럴아츠_논문투고서_ 개인정보동의서_ 연구윤리서약서 및 저작권이양….hwp",
+            "href": "javascript:downGO('붙임2. 리버럴아츠_논문투고서_ 개인정보동의서_ 연구윤리서약서 및 저작권이양….hwp','/files/article/HAKSULNOTICE/26766581/','F6D1F1FF92954DCEAC3F6FB93EA930F9.hwp');",
+            "onclick": null
+          }
+        ]
+      },
+      "page1UniqueIds": 10,
+      "page1RepeatedIds": [
+        "26766581",
+        "26766408",
+        "26765067",
+        "26764801",
+        "26762711",
+        "26761000"
+      ]
+    },
+    {
+      "order": 9,
+      "suggestedKey": "safety",
+      "title": "안전공지",
+      "board": "SAFENOTICE",
+      "listUrl": "https://www.dongguk.edu/article/SAFENOTICE/list",
+      "verifiedUrl": "https://www.dongguk.edu/article/SAFENOTICE/list?pageIndex=1",
+      "httpStatus": 200,
+      "documentTitle": "동국대학교 - 대학안내 - 공지사항 - 안전공지",
+      "hasBoardList": true,
+      "rows": 16,
+      "declaredTotal": "",
+      "sample": {
+        "id": "26765246",
+        "title": "공지 연구실 안전관리 규정 개정(2026.06.04.)",
+        "date": "2026.06.29.",
+        "onclick": "goDetail(26765246);",
+        "href": "#none",
+        "detailUrl": "https://www.dongguk.edu/article/SAFENOTICE/detail/26765246",
+        "normalizedTitle": "연구실 안전관리 규정 개정(2026.06.04.)"
+      },
+      "pagination": [
+        "/article/SAFENOTICE/list?pageIndex=1&",
+        "/article/SAFENOTICE/list?pageIndex=0&",
+        "/article/SAFENOTICE/list?pageIndex=2&",
+        "/article/SAFENOTICE/list?pageIndex=3&",
+        "/article/SAFENOTICE/list?pageIndex=4&"
+      ],
+      "detailCheck": {
+        "url": "https://www.dongguk.edu/article/SAFENOTICE/detail/26765246",
+        "status": 200,
+        "redirected": false,
+        "bodySelectors": [
+          ".view_cont",
+          ".board_view"
+        ],
+        "bodyTextLength": 479,
+        "images": 0,
+        "fileAnchors": 1,
+        "attachmentSamples": [
+          {
+            "name": "3-5-9. 연구실 안전관리규정(2026.6.4.).pdf",
+            "href": "javascript:downGO('3-5-9. 연구실 안전관리규정(2026.6.4.).pdf','/files/article/SAFENOTICE/26765246/','4E3302821497487AB6F9DF2A168BBAD6.pdf');",
+            "onclick": null
+          }
+        ]
+      },
+      "page1UniqueIds": 12,
+      "page1RepeatedIds": [
+        "26765246",
+        "26763823",
+        "26762557",
+        "26760882"
+      ]
+    },
+    {
+      "order": 10,
+      "suggestedKey": "events",
+      "title": "행사공지",
+      "board": "BUDDHISTEVENT",
+      "listUrl": "https://www.dongguk.edu/article/BUDDHISTEVENT/list",
+      "verifiedUrl": "https://www.dongguk.edu/article/BUDDHISTEVENT/list?pageIndex=1",
+      "httpStatus": 200,
+      "documentTitle": "동국대학교 - 대학안내 - 공지사항 - 행사공지",
+      "hasBoardList": true,
+      "rows": 16,
+      "declaredTotal": "",
+      "sample": {
+        "id": "26766729",
+        "title": "공지 [정각원] 10월 29일 목요법회 안내(16시~ , 정각원 법당)",
+        "date": "2026.10.23.",
+        "onclick": "goDetail(26766729);",
+        "href": "#none",
+        "detailUrl": "https://www.dongguk.edu/article/BUDDHISTEVENT/detail/26766729",
+        "normalizedTitle": "[정각원] 10월 29일 목요법회 안내(16시~ , 정각원 법당)"
+      },
+      "pagination": [
+        "/article/BUDDHISTEVENT/list?pageIndex=1&",
+        "/article/BUDDHISTEVENT/list?pageIndex=0&",
+        "/article/BUDDHISTEVENT/list?pageIndex=2&",
+        "/article/BUDDHISTEVENT/list?pageIndex=3&",
+        "/article/BUDDHISTEVENT/list?pageIndex=4&"
+      ],
+      "detailCheck": {
+        "url": "https://www.dongguk.edu/article/BUDDHISTEVENT/detail/26766729",
+        "status": 200,
+        "redirected": false,
+        "bodySelectors": [
+          ".view_cont",
+          ".board_view"
+        ],
+        "bodyTextLength": 116,
+        "images": 1,
+        "fileAnchors": 0,
+        "attachmentSamples": []
+      },
+      "page1UniqueIds": 13,
+      "page1RepeatedIds": [
+        "26766729",
+        "26766713",
+        "26766594"
+      ]
+    }
+  ],
+  "excludedSeparateMenus": [
+    "채용(PROFHIRE,EMPLHIRE,ETCHIRE)",
+    "CS공지(CSNOTICE)",
+    "동국소식/학내뉴스(SCHOOLNEWS 등)",
+    "WISE캠퍼스(web.dongguk.ac.kr)",
+    "부서/단과대학 개별 사이트 공지"
+  ],
+  "mainSiteCampusExamples": [
+    {
+      "id": "26765894",
+      "title": "2026-2학기 서울캠퍼스 ↔ 바이오메디캠퍼스 셔틀버스 운행시간 안내",
+      "link": "https://www.dongguk.edu/article/GENERALNOTICES/detail/26765894"
+    }
+  ],
+  "verifiedSummary": {
+    "menuCategories": 10,
+    "listHttp200": 10,
+    "sampleDetailHttp200": 10,
+    "standardMainHostBoards": 9,
+    "separateGmHostBoards": 1
+  },
+  "implementationNotes": [
+    "Nine www boards share .board_list ul li / p.tit / .info span / goDetail(id); remove mobile notice badges before deriving title.",
+    "GM bid uses table.board tbody > tr, td.td_tit a; pinned rows use onclick goDetail(id), normal rows use href /article/bid/detail/id.",
+    "GM dates are YYYY-MM-DD; www dates are YYYY.MM.DD.; normalize for existing app/calendar contracts.",
+    "All ten sampled details use .view_cont and .board_view.",
+    "GM attachments use relative /cmmn/fileDown.do direct links against gm.dongguk.edu; www commonly uses javascript downGO.",
+    "Pagination uses pageIndex for every sampled board; repeated pinned IDs require deduplication; list row counts differ across boards."
+  ],
+  "mainSiteNoticeMenuVerified": true
+}

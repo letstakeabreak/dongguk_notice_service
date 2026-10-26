@@ -1,0 +1,249 @@
+{
+  "checkedAt": "2026-10-25T15:07:50.212Z",
+  "deployment": "https://dongguk-notice-service.vercel.app",
+  "observations": [
+    {
+      "label": "home",
+      "path": "/",
+      "status": 200,
+      "ttfbSeconds": 0.28699,
+      "totalSeconds": 0.287324,
+      "bytes": 8179,
+      "headers": {
+        "age": "0",
+        "cache-control": "public, max-age=0, must-revalidate",
+        "content-disposition": "inline",
+        "content-type": "text/html; charset=utf-8",
+        "x-vercel-cache": "PRERENDER",
+        "x-vercel-id": "icn1::7qk6b-1792940866355-945a7c6c3f57",
+        "content-length": "8179"
+      }
+    },
+    {
+      "label": "list",
+      "path": "/api/scrape",
+      "status": 200,
+      "ttfbSeconds": 0.117586,
+      "totalSeconds": 0.118449,
+      "bytes": 28499,
+      "headers": {
+        "age": "102",
+        "cache-control": "public, max-age=0",
+        "content-type": "application/json",
+        "x-notice-backend": "rust",
+        "x-vercel-cache": "STALE",
+        "x-vercel-id": "icn1:icn1:icn1::icn1::7qk6b-1792940866642-dccc9d1ac39e",
+        "content-length": "28499"
+      },
+      "count": 120,
+      "firstId": "26766731"
+    },
+    {
+      "label": "detail",
+      "path": "/api/scrape/26763359",
+      "status": 200,
+      "ttfbSeconds": 0.404963,
+      "totalSeconds": 0.405575,
+      "bytes": 1993,
+      "headers": {
+        "age": "0",
+        "cache-control": "public, max-age=0",
+        "content-type": "application/json",
+        "x-vercel-cache": "MISS",
+        "x-vercel-id": "icn1::icn1::clvjr-1792940866790-50a40cbd275c"
+      }
+    },
+    {
+      "label": "attachment",
+      "path": "/api/attachment?url=https%3A%2F%2Fwww.dongguk.edu%2Fcmmn%2FfileDown.do%3Ffilename%3D2026%25EB%2585%2584%2B%25EB%25B4%2584%2B%25EB%258B%25A8%25EA%25B3%25BC%25EB%258C%2580%25ED%2595%2599%2528%25EC%259B%2590%2529%2B%25EA%25B0%259C%25EB%25B3%2584%2B%25ED%2595%2599%25EC%259C%2584%25EC%2588%2598%25EC%2597%25AC%25EC%258B%259D%252C%2B%25ED%2595%2599%25EC%259C%2584%25EB%25B3%25B5%2B%25EB%258C%2580%25EC%2597%25AC%2B%25EC%259D%25BC%25EC%25A0%2595%2B%25EB%25B0%258F%2B%25EC%259E%25A5%25EC%2586%258C%252820260209%2529.xlsx%26filepath%3D%252Ffiles%252Farticle%252FGENERALNOTICES%252F26763359%252F%26filerealname%3D49388EE0962F4EA68FE2791CF0F82554.xlsx&name=2026%EB%85%84+%EB%B4%84+%EB%8B%A8%EA%B3%BC%EB%8C%80%ED%95%99%28%EC%9B%90%29+%EA%B0%9C%EB%B3%84+%ED%95%99%EC%9C%84%EC%88%98%EC%97%AC%EC%8B%9D%2C+%ED%95%99%EC%9C%84%EB%B3%B5+%EB%8C%80%EC%97%AC+%EC%9D%BC%EC%A0%95+%EB%B0%8F+%EC%9E%A5%EC%86%8C%2820260209%29.xlsx",
+      "status": 200,
+      "ttfbSeconds": 0.278415,
+      "totalSeconds": 0.285087,
+      "bytes": 40282,
+      "headers": {
+        "age": "0",
+        "cache-control": "private, no-store",
+        "content-disposition": "attachment; filename=\"2026_ _ ____(_) __ _____, ___ __ __ _ __(20260209).xlsx\"; filename*=UTF-8''2026%EB%85%84%20%EB%B4%84%20%EB%8B%A8%EA%B3%BC%EB%8C%80%ED%95%99%28%EC%9B%90%29%20%EA%B0%9C%EB%B3%84%20%ED%95%99%EC%9C%84%EC%88%98%EC%97%AC%EC%8B%9D%2C%20%ED%95%99%EC%9C%84%EB%B3%B5%20%EB%8C%80%EC%97%AC%20%EC%9D%BC%EC%A0%95%20%EB%B0%8F%20%EC%9E%A5%EC%86%8C%2820260209%29.xlsx",
+        "content-type": "application/octet-stream;charset=UTF-8",
+        "x-content-type-options": "nosniff",
+        "x-vercel-cache": "MISS",
+        "x-vercel-id": "icn1::icn1::b9szm-1792940867282-ee359f61593a"
+      },
+      "sha256": "7ca6b529f3e7cdcb9cd14b608aa3c40612b2595c04889a6e208beb45a9df98fa"
+    },
+    {
+      "label": "broken-attachment",
+      "path": "/api/attachment?url=https%3A%2F%2Fwww.dongguk.edu%2Fcmmn%2FfileDown.do%3Ffilename%3D2026%25EB%2585%2584%2520%25EB%25B4%2584%2520%25EB%258B%25A8%25EA%25B3%25BC%25EB%258C%2580%25ED%2595%2599%28%25EC%259B%2590%29%2520%25EA%25B0%259C%25EB%25B3%2584%2520%25ED%2595%2599%25EC%259C%2584%25EC%2588%2598%25EC%2597%25AC%25EC%258B%259D%26filepath%3D%ED%95%99%EC%9C%84%EB%B3%B5+%EB%8C%80%EC%97%AC+%EC%9D%BC%EC%A0%95+%EB%B0%8F+%EC%9E%A5%EC%86%8C%2820260209%29.xlsx%26filerealname%3D%2Ffiles%2Farticle%2FGENERALNOTICES%2F26763359%2F%27%2C%2749388EE0962F4EA68FE2791CF0F82554.xlsx",
+      "status": 502,
+      "ttfbSeconds": 0.120022,
+      "totalSeconds": 0.1204,
+      "bytes": 50,
+      "headers": {
+        "age": "0",
+        "cache-control": "public, max-age=0, must-revalidate",
+        "content-type": "application/json",
+        "x-vercel-cache": "MISS",
+        "x-vercel-id": "icn1::icn1::clvjr-1792940867510-b84775fd366e"
+      }
+    },
+    {
+      "label": "unauthorized-notify",
+      "path": "/api/notify",
+      "status": 401,
+      "ttfbSeconds": 0.284799,
+      "totalSeconds": 0.285112,
+      "bytes": 24,
+      "headers": {
+        "age": "0",
+        "cache-control": "no-store",
+        "content-type": "application/json",
+        "x-vercel-cache": "MISS",
+        "x-vercel-id": "icn1::icn1::b9szm-1792940867634-b0732520cbd7"
+      }
+    },
+    {
+      "label": "invalid-subscription",
+      "path": "/api/subscribe",
+      "status": 400,
+      "ttfbSeconds": 0.066954,
+      "totalSeconds": 0.067404,
+      "bytes": 32,
+      "headers": {
+        "cache-control": "public, max-age=0, must-revalidate",
+        "content-type": "application/json",
+        "x-vercel-cache": "MISS",
+        "x-vercel-id": "icn1::icn1::zxjd9-1792940867936-dff7cc0711e2"
+      }
+    },
+    {
+      "label": "worker",
+      "path": "/sw.js",
+      "status": 200,
+      "ttfbSeconds": 0.038897,
+      "totalSeconds": 0.039128,
+      "bytes": 2398,
+      "headers": {
+        "age": "91",
+        "cache-control": "public, max-age=0, must-revalidate",
+        "content-disposition": "inline; filename=\"sw.js\"",
+        "content-type": "application/javascript; charset=utf-8",
+        "x-vercel-cache": "HIT",
+        "x-vercel-id": "icn1::76j7k-1792940868000-e1bb133da158",
+        "content-length": "2398"
+      }
+    },
+    {
+      "label": "list-repeat",
+      "path": "/api/scrape",
+      "status": 200,
+      "ttfbSeconds": 0.135747,
+      "totalSeconds": 0.136627,
+      "bytes": 28499,
+      "headers": {
+        "age": "104",
+        "cache-control": "public, max-age=0",
+        "content-type": "application/json",
+        "x-notice-backend": "rust",
+        "x-vercel-cache": "STALE",
+        "x-vercel-id": "icn1:icn1:icn1::icn1::c4b4k-1792940868136-38e933ff0bf7",
+        "content-length": "28499"
+      }
+    },
+    {
+      "label": "meals-2026-10-26",
+      "path": "/api/meals?date=2026-10-26",
+      "status": 200,
+      "ttfbSeconds": 0.889122,
+      "totalSeconds": 0.889658,
+      "bytes": 4336,
+      "headers": {
+        "age": "0",
+        "cache-control": "no-store",
+        "content-type": "application/json",
+        "x-vercel-cache": "MISS",
+        "x-vercel-id": "icn1::icn1::zxjd9-1792940868197-c6f579df7c3e"
+      },
+      "restaurantStatuses": [
+        {
+          "id": "sangrok-3f",
+          "status": "available"
+        },
+        {
+          "id": "sangrok-2f",
+          "status": "available"
+        },
+        {
+          "id": "sangrok-1f",
+          "status": "available"
+        }
+      ],
+      "sourceWeek": {
+        "start": "2026-10-25",
+        "end": "2026-10-31"
+      }
+    },
+    {
+      "label": "meals-2026-10-31",
+      "path": "/api/meals?date=2026-10-31",
+      "status": 200,
+      "ttfbSeconds": 0.895549,
+      "totalSeconds": 0.90169,
+      "bytes": 1157,
+      "headers": {
+        "age": "0",
+        "cache-control": "no-store",
+        "content-type": "application/json",
+        "x-vercel-cache": "MISS",
+        "x-vercel-id": "icn1::icn1::q6kq2-1792940869192-b032679f6189"
+      },
+      "restaurantStatuses": [
+        {
+          "id": "sangrok-3f",
+          "status": "available"
+        },
+        {
+          "id": "sangrok-2f",
+          "status": "closed"
+        },
+        {
+          "id": "sangrok-1f",
+          "status": "closed"
+        }
+      ],
+      "sourceWeek": {
+        "start": "2026-10-25",
+        "end": "2026-10-31"
+      }
+    },
+    {
+      "label": "invalid-meal-date",
+      "path": "/api/meals?date=2026-02-30",
+      "status": 400,
+      "ttfbSeconds": 0.07083,
+      "totalSeconds": 0.071011,
+      "bytes": 316,
+      "headers": {
+        "age": "0",
+        "cache-control": "no-store",
+        "content-type": "application/json",
+        "x-vercel-cache": "MISS",
+        "x-vercel-id": "icn1::icn1::x4h68-1792940870026-89be47f80766"
+      }
+    },
+    {
+      "label": "invalid-detail",
+      "path": "/api/scrape/not-an-id",
+      "status": 400,
+      "ttfbSeconds": 0.138446,
+      "totalSeconds": 0.138906,
+      "bytes": 48,
+      "headers": {
+        "age": "0",
+        "cache-control": "no-store",
+        "content-type": "application/json",
+        "x-vercel-cache": "MISS",
+        "x-vercel-id": "icn1::icn1::74pkc-1792940870107-9f3f45e5529a"
+      }
+    }
+  ]
+}

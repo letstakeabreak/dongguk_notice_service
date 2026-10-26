@@ -1,0 +1,140 @@
+{
+  "checkedAt": "2026-10-25T15:07:09.730Z",
+  "deployment": "dpl_FSKo8koFTcWktbqttPnUYQXkP7XG",
+  "desktop": {
+    "actions": {
+      "bottom": 373,
+      "height": 44,
+      "left": 557,
+      "right": 1384,
+      "top": 329,
+      "width": 827,
+      "x": 557,
+      "y": 329
+    },
+    "active": {
+      "className": "detail-title",
+      "tag": "H1"
+    },
+    "background": "rgb(17, 19, 21)",
+    "body": {
+      "bottom": 4204.328125,
+      "height": 3782.328125,
+      "left": 557,
+      "right": 1384,
+      "top": 422,
+      "width": 827,
+      "x": 557,
+      "y": 422
+    },
+    "date": {
+      "bottom": 321,
+      "height": 20,
+      "left": 557,
+      "right": 1384,
+      "top": 301,
+      "width": 827,
+      "x": 557,
+      "y": 301
+    },
+    "foreground": "rgb(241, 242, 243)",
+    "h1": {
+      "bottom": 277,
+      "height": 76,
+      "left": 557,
+      "right": 1384,
+      "top": 201,
+      "width": 827,
+      "x": 557,
+      "y": 201
+    },
+    "icons": [
+      {
+        "h": 20,
+        "src": "/renewal/dark/refresh.svg",
+        "w": 20
+      },
+      {
+        "h": 20,
+        "src": "/renewal/dark/bell.svg",
+        "w": 20
+      },
+      {
+        "h": 20,
+        "src": "/renewal/dark/globe.svg",
+        "w": 20
+      },
+      {
+        "h": 12,
+        "src": "/renewal/dark/chevron.svg",
+        "w": 12
+      },
+      {
+        "h": 20.000030517578125,
+        "src": "/renewal/dark/chevron.svg",
+        "w": 20.00006103515625
+      },
+      {
+        "h": 20,
+        "src": "/renewal/dark/calendar.svg",
+        "w": 20
+      },
+      {
+        "h": 20,
+        "src": "/renewal/dark/external.svg",
+        "w": 20
+      }
+    ],
+    "preference": "dark",
+    "scroll": 1440,
+    "theme": "dark",
+    "width": 1440
+  },
+  "mobile320": {
+    "actionTop": 378,
+    "bodyTop": 515,
+    "controls": [
+      {
+        "h": 44,
+        "tag": "BUTTON",
+        "w": 44
+      },
+      {
+        "h": 44,
+        "tag": "BUTTON",
+        "w": 44
+      },
+      {
+        "h": 44,
+        "tag": "LABEL",
+        "w": 44
+      },
+      {
+        "h": 44,
+        "tag": "LABEL",
+        "w": 44
+      }
+    ],
+    "scroll": 320,
+    "theme": "dark",
+    "width": 320
+  },
+  "calendar": {
+    "bottom": 771,
+    "description": "calendar-date-note",
+    "menu": {
+      "bottom": 572,
+      "height": 146,
+      "left": 24,
+      "right": 234,
+      "top": 426,
+      "width": 210,
+      "x": 24,
+      "y": 426
+    },
+    "note": "Dùng ngày đăng. Xem thông báo gốc để biết lịch thực tế.",
+    "noteVisible": 40
+  },
+  "console": [],
+  "noNotificationOrCalendarSend": true
+}

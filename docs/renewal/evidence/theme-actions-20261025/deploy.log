@@ -1,0 +1,41 @@
+Vercel CLI 65.2.0
+  Inspect         https://vercel.com/miros-projects-2a08ca58/dongguk-notice-service/FSKo8koFTcWktbqttPnUYQXkP7XG
+▲ Production      https://dongguk-notice-service-462yjzkgi-miros-projects-2a08ca58.vercel.app
+▲ Aliased         https://dongguk-notice-service-miros-projects-2a08ca58.vercel.app
+{
+  "status": "ok",
+  "deployment": {
+    "id": "dpl_FSKo8koFTcWktbqttPnUYQXkP7XG",
+    "url": "https://dongguk-notice-service-462yjzkgi-miros-projects-2a08ca58.vercel.app",
+    "productionUrl": "https://dongguk-notice-service-miros-projects-2a08ca58.vercel.app",
+    "inspectorUrl": "https://vercel.com/miros-projects-2a08ca58/dongguk-notice-service/FSKo8koFTcWktbqttPnUYQXkP7XG",
+    "readyState": "READY",
+    "target": "production",
+    "deploymentApiUrl": "https://api.vercel.com/v13/deployments/dpl_FSKo8koFTcWktbqttPnUYQXkP7XG",
+    "buildMachine": {
+      "cores": 2,
+      "memory": 8192,
+      "machine": "basic",
+      "selectionType": "fixed",
+      "selectionSource": "plan-default"
+    },
+    "deploymentProtection": [
+      "vercel_authentication"
+    ]
+  },
+  "message": "Deployment dongguk-notice-service-462yjzkgi-miros-projects-2a08ca58.vercel.app ready. Production URL: https://dongguk-notice-service-miros-projects-2a08ca58.vercel.app",
+  "next": [
+    {
+      "command": "vercel curl https://dongguk-notice-service-miros-projects-2a08ca58.vercel.app",
+      "when": "Verify deployment, including when Deployment Protection is enabled"
+    },
+    {
+      "command": "vercel inspect dongguk-notice-service-462yjzkgi-miros-projects-2a08ca58.vercel.app --scope miros-projects-2a08ca58",
+      "when": "Inspect deployment"
+    },
+    {
+      "command": "vercel deploy --prod --scope miros-projects-2a08ca58",
+      "when": "Promote to production"
+    }
+  ]
+}

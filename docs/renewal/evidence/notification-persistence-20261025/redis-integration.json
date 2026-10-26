@@ -1,0 +1,16 @@
+{
+  "checkedAt": "2026-10-25T14:26:03.501Z",
+  "environment": "isolated verification namespace in real Upstash resource",
+  "checks": [
+    "subscription visible to independent store instance",
+    "reregistration deduplicates",
+    "exclusive lease and renewal",
+    "initial baseline does not enqueue old notices",
+    "new notice survives across instances",
+    "per-subscription receipt and completion persist",
+    "release and subscription deletion",
+    "isolated verification keys removed"
+  ],
+  "passed": 8,
+  "pushesSent": 0
+}

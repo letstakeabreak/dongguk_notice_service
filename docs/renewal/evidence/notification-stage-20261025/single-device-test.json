@@ -1,0 +1,26 @@
+{
+  "checkedAt": "2026-10-25T15:06:59.529Z",
+  "scope": "single-subscription",
+  "inventoryReads": 1,
+  "scriptAttempts": 1,
+  "providerAccepted": true,
+  "deviceReceiptVerified": true,
+  "automaticRetry": false,
+  "subscriptionCount": 1,
+  "zeroSubscriptionBaselineAt": "2026-10-25T14:50:41.977Z",
+  "subscriptionCreatedAt": "2026-10-25T15:01:02.882Z",
+  "attemptStartedAt": "2026-10-25T15:06:59.762Z",
+  "attemptCompletedAt": "2026-10-25T15:07:00.606Z",
+  "scriptExitCode": 0,
+  "providerResult": "sent",
+  "state": "user-confirmed-receipt-and-notice-open",
+  "userReported": true,
+  "clickedNoticeOpened": true,
+  "userConfirmationRecordedAt": "2026-10-25T15:10:46.494Z",
+  "evidenceSource": {
+    "type": "user_confirmation",
+    "exactUserConfirmation": "수신했고 공지도 열림",
+    "environment": "one Mac Chrome environment",
+    "automatedPhysicalTest": false
+  }
+}

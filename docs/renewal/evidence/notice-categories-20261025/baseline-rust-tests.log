@@ -1,0 +1,28 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.41s
+     Running unittests src/lib.rs (rust-api/target/debug/deps/dongguk_notice_api-142f5935e93cac21)
+
+running 9 tests
+test tests::http_errors_and_declared_or_chunked_oversize_bodies_fail ... ok
+test tests::redirects_cannot_change_origin_path_or_requested_page ... ok
+test tests::response_contract_exposes_rust_and_keeps_errors_uncached ... ok
+test tests::invalid_pages_fail_but_real_empty_boards_remain_empty ... ok
+test tests::titles_exclude_only_mobile_markers_and_entities_are_decoded ... ok
+test tests::required_page_errors_fail_and_unused_prefetch_errors_do_not ... ok
+test tests::pinned_duplicates_keep_their_first_position_and_results_are_capped ... ok
+test tests::all_120_real_notices_match_node_fields_and_order ... ok
+test tests::requests_are_bounded_to_three_and_consumed_in_board_order ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+
+     Running unittests api/notices.rs (rust-api/target/debug/deps/notices-3c2a5af85327e41e)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests dongguk_notice_api
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

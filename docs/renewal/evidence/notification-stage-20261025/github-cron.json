@@ -1,0 +1,68 @@
+{
+  "checkedAt": "2026-10-25T14:51:46.096Z",
+  "metadata": {
+    "conclusion": "success",
+    "createdAt": "2026-10-25T14:50:43Z",
+    "databaseId": 40204136523,
+    "event": "workflow_dispatch",
+    "headBranch": "main",
+    "headSha": "07acfa15ee0eae10fcd6b7a0a435b090b8949c04",
+    "jobs": [
+      {
+        "completedAt": "2026-10-25T14:50:52Z",
+        "conclusion": "success",
+        "databaseId": 121201344049,
+        "name": "cron",
+        "startedAt": "2026-10-25T14:50:46Z",
+        "status": "completed",
+        "steps": [
+          {
+            "completedAt": "2026-10-25T14:50:47Z",
+            "conclusion": "success",
+            "name": "Set up job",
+            "number": 1,
+            "startedAt": "2026-10-25T14:50:47Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-10-25T14:50:50Z",
+            "conclusion": "success",
+            "name": "Call Notification API",
+            "number": 2,
+            "startedAt": "2026-10-25T14:50:47Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-10-25T14:50:50Z",
+            "conclusion": "success",
+            "name": "Complete job",
+            "number": 3,
+            "startedAt": "2026-10-25T14:50:50Z",
+            "status": "completed"
+          }
+        ],
+        "url": "https://github.com/letstakeabreak/dongguk_notice_service/actions/runs/40204136523/job/121201344049"
+      }
+    ],
+    "status": "completed",
+    "updatedAt": "2026-10-25T14:50:52Z",
+    "url": "https://github.com/letstakeabreak/dongguk_notice_service/actions/runs/40204136523"
+  },
+  "response": {
+    "scope": "GENERALNOTICES",
+    "state": "complete",
+    "discovered": 0,
+    "pending": 0,
+    "subscribers": 0,
+    "sourceUnavailable": false,
+    "delivery": {
+      "sent": 0,
+      "expired": 0,
+      "failed": 0,
+      "deferred": 0
+    }
+  },
+  "pass": true,
+  "actualPushSent": false,
+  "rawLogsSaved": false
+}

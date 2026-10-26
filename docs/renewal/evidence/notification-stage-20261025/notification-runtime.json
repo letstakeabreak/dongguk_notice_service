@@ -1,0 +1,57 @@
+{
+  "checkedAt": "2026-10-25T14:39:18.094Z",
+  "deployment": "https://dongguk-notice-service-y5ffx2bu6-miros-projects-2a08ca58.vercel.app",
+  "actualPushSent": false,
+  "observations": [
+    {
+      "label": "runtime-subscribe",
+      "pass": true,
+      "status": 200
+    },
+    {
+      "label": "runtime-subscription-visible-from-new-store",
+      "pass": true
+    },
+    {
+      "label": "runtime-resubscribe-deduplicates",
+      "pass": true,
+      "status": 200
+    },
+    {
+      "label": "runtime-delete",
+      "pass": true,
+      "status": 200
+    },
+    {
+      "label": "runtime-subscription-deleted-durably",
+      "pass": true
+    },
+    {
+      "label": "runtime-zero-subscriber-baseline",
+      "pass": true,
+      "status": 200,
+      "result": {
+        "scope": "GENERALNOTICES",
+        "state": "baseline",
+        "discovered": 0,
+        "pending": 0,
+        "subscribers": 0,
+        "sourceUnavailable": false,
+        "delivery": {
+          "sent": 0,
+          "expired": 0,
+          "failed": 0,
+          "deferred": 0
+        }
+      }
+    },
+    {
+      "label": "runtime-ends-with-zero-subscriptions",
+      "pass": true
+    }
+  ],
+  "initialSubscriptionCount": 0,
+  "preCronSubscriptionCount": 0,
+  "finalSubscriptionCount": 0,
+  "pass": true
+}
