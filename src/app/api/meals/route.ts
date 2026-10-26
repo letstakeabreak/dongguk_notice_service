@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { MealScraper, MEAL_SOURCE_URL, mealSourceUrl, seoulDate, validMealDate, weeklyMealResponse } from '@/lib/MealScraper';
-import { fetchWeeklyMealDocument } from '@/lib/WeeklyMealSource';
+import { fetchWeeklyMealWithText } from '@/lib/WeeklyMealText';
+import { getMealDocumentStore } from '@/lib/MealDocumentStore';
 import type { MealProvider, MealsError } from '@/types/meals';
 
 export const dynamic = 'force-dynamic';
@@ -20,9 +21,10 @@ export async function GET(request: Request) {
     if (!provider || params.getAll('source').length > 1 || params.getAll('date').length > 1) return error('Use one supported source and date', 400);
     if (!validMealDate(date)) return error('Invalid date; use YYYY-MM-DD', 400);
     try {
-        const data = provider === 'sangrok'
-            ? { ...await new MealScraper().fetchMeals(date), provider }
-            : weeklyMealResponse(await fetchWeeklyMealDocument(provider, date), provider, date);
+        const cached = provider === 'sangrok' ? null : await getMealDocumentStore().getOrRefresh(provider, date, previous => fetchWeeklyMealWithText(provider, date, previous));
+        const data = cached
+            ? { ...weeklyMealResponse(cached.document, provider as Exclude<MealProvider, 'sangrok'>, date, cached.fetchedAt), collection: { checkedAt: cached.lastCheckedAt, stale: cached.stale, refreshError: cached.refreshError } }
+            : { ...await new MealScraper().fetchMeals(date), provider };
         const cache = provider !== 'sangrok' && params.has('date') ? 'public, max-age=0, s-maxage=300, stale-while-revalidate=60' : 'no-store';
         return NextResponse.json(data, { headers: { 'Cache-Control': cache } });
     } catch {

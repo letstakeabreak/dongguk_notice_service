@@ -66,6 +66,19 @@ test('built API routes reject unauthorized, SSRF and oversized requests before s
                 assert.equal(response.headers.get('cache-control'), 'no-store');
             }
         });
+        await t.test('meal refresh rejects missing authorization and malformed queries before collection', async () => {
+            for (const headers of [{}, { authorization: 'Bearer invalid' }]) {
+                const response = await fetch(`${base}/api/meals/refresh`, { headers });
+                assert.equal(response.status, 401);
+                assert.equal(response.headers.get('cache-control'), 'no-store');
+            }
+            const headers = { authorization: 'Bearer local-test-secret-0123456789' };
+            for (const query of ['source=sangrok', 'source=namsan&source=dflex', 'date=2026-02-30', 'date=2026-10-27&date=2026-10-28', 'unexpected=1']) {
+                const response = await fetch(`${base}/api/meals/refresh?${query}`, { headers });
+                assert.equal(response.status, 400);
+                assert.equal(response.headers.get('cache-control'), 'no-store');
+            }
+        });
         await t.test('notice detail category rejects unlisted or repeated values before upstream access', async () => {
             for (const query of ['category=all', 'category=', 'category=general&category=bid']) {
                 const response = await fetch(`${base}/api/scrape/216037?${query}`);

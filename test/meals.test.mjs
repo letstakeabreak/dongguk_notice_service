@@ -100,15 +100,18 @@ test('fetches one fixed official source with bounded bytes, redirects and timeou
 
 function routeWith(fetchMeals, fetchWeeklyMealDocument = async () => { throw new Error('Unexpected weekly request'); }) {
     const source = readFileSync(new URL('../src/app/api/meals/route.ts', import.meta.url), 'utf8');
-    const module = { exports: {} };
+    const compiled = { exports: {} };
     const js = ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 } }).outputText;
-    vm.runInNewContext(js, { module, exports: module.exports, URL, Date, console: { error() {} }, require(name) {
+    vm.runInNewContext(js, { module: compiled, exports: compiled.exports, URL, Date, console: { error() {} }, require(name) {
         if (name === 'next/server') return { NextResponse: { json: (body, options) => Response.json(body, options) } };
         if (name === '@/lib/MealScraper') return { MealScraper: class { fetchMeals = fetchMeals; }, MEAL_SOURCE_URL, mealSourceUrl, seoulDate, validMealDate, weeklyMealResponse };
-        if (name === '@/lib/WeeklyMealSource') return { fetchWeeklyMealDocument };
+        if (name === '@/lib/WeeklyMealText') return { fetchWeeklyMealWithText: fetchWeeklyMealDocument };
+        if (name === '@/lib/MealDocumentStore') return { getMealDocumentStore: () => ({ async getOrRefresh(provider, date, loader) {
+            return { document: await loader(), fetchedAt, lastCheckedAt: fetchedAt, stale: false, refreshError: false };
+        } }) };
         throw new Error(`Unexpected import ${name}`);
     } });
-    return module.exports;
+    return compiled.exports;
 }
 
 test('API rejects invalid dates without upstream requests and exposes upstream failure explicitly', async () => {
@@ -162,6 +165,16 @@ test('weekly menu availability reflects the published period without inventing w
         assert.equal(response.restaurants[0].weeklyMenu.title, weeklyDocument.title, 'the latest document remains explicitly dated reference material');
     }
     assert.throws(() => weeklyMealResponse({ ...weeklyDocument, week: { start: '2026-10-26', end: '2026-11-02' } }, 'dflex', '2026-10-26'), /Invalid weekly meal date/);
+});
+
+test('weekly text serves only the selected date and never leaks dishes outside its published period', () => {
+    const meal = { period: '중식', corner: 'A', status: 'available', items: ['제육볶음비빔밥'], price: '6,500원', hours: ['11:30~14:00'] };
+    const document = { ...weeklyDocument, text: { status: 'ready', method: 'pdf-text', fingerprint: 'a'.repeat(64) }, days: [
+        { date: '2026-10-26', meals: [{ ...meal, items: ['월요일 메뉴'] }] }, { date: '2026-10-27', meals: [meal] },
+    ] };
+    assert.deepEqual(weeklyMealResponse(document, 'dflex', '2026-10-27').restaurants[0].meals, [meal]);
+    assert.deepEqual(weeklyMealResponse(document, 'dflex', '2026-10-31').restaurants[0].meals, []);
+    assert.deepEqual(weeklyMealResponse({ ...document, text: { ...document.text, status: 'unavailable' } }, 'dflex', '2026-10-27').restaurants[0].meals, []);
 });
 
 test('each weekly provider fetches only its own document and keeps source failures explicit', async () => {

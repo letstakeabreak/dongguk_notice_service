@@ -22,14 +22,15 @@ export function validMealDate(value: string): boolean {
 export function weeklyMealResponse(document: WeeklyMealDocument, provider: WeeklyMealProvider, date: string, fetchedAt = new Date().toISOString()): MealsSuccess {
     if (!validMealDate(date) || !validMealDate(document.week.start) || !validMealDate(document.week.end) || document.week.end < document.week.start || Date.parse(document.week.end) - Date.parse(document.week.start) > 6 * 86_400_000) throw new Error('Invalid weekly meal date');
     const isInSourceWeek = date >= document.week.start && date <= document.week.end;
-    const status = isInSourceWeek ? 'available' : 'unavailable';
+    const meals = isInSourceWeek && document.text?.status === 'ready' ? document.days?.find(day => day.date === date)?.meals ?? [] : [];
+    const status = !isInSourceWeek ? 'unavailable' : meals.length && meals.every(meal => meal.status === 'closed') ? 'closed' : 'available';
     return {
         success: true, provider, status, campus: 'seoul', date,
         sourceDate: document.publishedDate, sourceDateLabel: document.title,
         sourceWeek: document.week, isInSourceWeek, sourceUrl: document.sourceUrl, fetchedAt,
         restaurants: [{
             id: provider, name: provider === 'namsan' ? '남산학사 식당' : 'D-flex',
-            status, sourceStatus: 'available', meals: [], weeklyMenu: document,
+            status, sourceStatus: 'available', meals, weeklyMenu: document,
         }],
     };
 }

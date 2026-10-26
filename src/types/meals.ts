@@ -9,6 +9,13 @@ export interface WeeklyMealDocument {
     sourceUrl: string;
     images: { url: string; alt: string }[];
     attachments: { name: string; url: string }[];
+    days?: { date: string; meals: Meal[] }[];
+    text?: {
+        status: 'ready' | 'unavailable' | 'pending';
+        method: 'pdf-text' | 'google-vision' | 'none';
+        reason?: string;
+        fingerprint: string;
+    };
 }
 
 export interface Meal {
@@ -40,6 +47,7 @@ interface MealsMetadata {
     date: string;
     sourceUrl: string;
     fetchedAt: string;
+    collection?: { checkedAt: string; stale: boolean; refreshError: boolean };
 }
 
 export interface MealsSuccess extends MealsMetadata {
