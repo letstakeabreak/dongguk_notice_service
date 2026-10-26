@@ -1,0 +1,18 @@
+(node:61955) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/miro/Developer/dongguk_notice_service/src/components/meals/dates.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/miro/Developer/dongguk_notice_service/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ date choices cover only the official Sunday-to-Saturday source week (1.403291ms)
+✔ week choices keep their real year and leap-day dates (0.102ms)
+✔ published five-day and single-day menus expose only their confirmed date range (0.075542ms)
+✔ missing, invalid or unbounded source weeks do not create selectable dates (0.058208ms)
+✔ all supported UI languages label the selected Korean calendar day (11.536166ms)
+✔ Vietnamese week controls stay compact while their full date remains descriptive (0.413958ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 77.299584

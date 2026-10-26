@@ -1,0 +1,35 @@
+(node:59845) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/miro/Developer/dongguk_notice_service/src/lib/MealMedia.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/miro/Developer/dongguk_notice_service/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ meal image URLs bind each provider to the exact official image endpoint and parameters (0.985458ms)
+✔ PNG bytes are preserved and the nonstandard university MIME is normalized (9.43625ms)
+✔ JPEG and WebP signatures determine the image MIME independently of the filename (0.481875ms)
+✔ HTML, SVG, failed responses and every redirect are rejected without following another host (0.491334ms)
+✔ declared and chunked oversized images fail before a successful response is returned (0.644167ms)
+✔ image API forwards a validated provider response with normalized image headers (26.686334ms)
+✔ image API rejects ambiguous queries before upstream access and keeps failures uncached (5.78875ms)
+(node:59846) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/miro/Developer/dongguk_notice_service/src/lib/RequestSecurity.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/miro/Developer/dongguk_notice_service/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ attachment URLs require the exact university origin and download path (0.771041ms)
+✔ bid attachments accept only the verified host, download path and bid file directory (21.887666ms)
+✔ Namsan meal PDFs accept only the verified dorm board directory and unambiguous file arguments (0.987958ms)
+✔ attachment fetch rejects external redirects without contacting their target (0.789959ms)
+✔ attachment fetch follows only validated redirects and bounds responses (19.682209ms)
+✔ university downGO arguments preserve commas, parentheses, percent signs and reserved query characters (0.472584ms)
+✔ HTTP 200 university error pages are rejected even when labelled as a download (0.744209ms)
+✔ validated downloads preserve file bytes and safe content headers while streaming (0.617541ms)
+✔ third-party notice HTML retains formatting and removes executable markup (1.720209ms)
+✔ push subscription cannot target a private or attacker-controlled server (0.500333ms)
+✔ cron fails closed without a configured secret and requires the exact bearer token (0.066ms)
+✔ subscription bodies are bounded even without Content-Length (0.620833ms)
+ℹ tests 19
+ℹ suites 0
+ℹ pass 19
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 254.620334

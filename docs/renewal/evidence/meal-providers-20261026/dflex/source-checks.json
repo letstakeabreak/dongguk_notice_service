@@ -1,0 +1,51 @@
+{
+  "checkedAt": "2026-10-26T12:14:48.081Z",
+  "listUrl": "https://www.dongguk.edu/article/FOODDFLEX/list",
+  "latest": {
+    "id": "26766712",
+    "publishedAt": "2026-10-23",
+    "week": {
+      "start": "2026-10-26",
+      "end": "2026-10-30"
+    }
+  },
+  "previous": {
+    "id": "26766627",
+    "publishedAt": "2026-10-16",
+    "week": {
+      "start": "2026-10-19",
+      "end": "2026-10-23"
+    }
+  },
+  "requests": {
+    "list": 1,
+    "details": 2,
+    "images": 1,
+    "pdf": 1,
+    "redirectsFollowed": 0
+  },
+  "results": [
+    {
+      "name": "menu.png",
+      "url": "https://www.dongguk.edu/cmmn/fileView?path=/ckeditor//FOODDFLEX&physical=1792713433231.png&contentType=image",
+      "status": 200,
+      "contentType": "image;charset=UTF-8",
+      "bytes": 224483,
+      "signature": "89504e470d0a1a0a",
+      "pngDimensions": [
+        1114,
+        791
+      ],
+      "sha256": "5f52a6745143660c9b63ff2a26bfd19d4c528bb7e7eb903cde2ff8ada8d142f4"
+    },
+    {
+      "name": "menu.pdf",
+      "url": "https://www.dongguk.edu/cmmn/fileDown.do?filename=%EB%8F%99%EA%B5%AD%EB%8C%80%ED%95%99%EA%B5%90+%EA%B2%BD%EC%98%81%EA%B4%80+D-Flex+%EC%8B%9D%EB%8B%B9+%EC%A3%BC%EA%B0%84%EC%8B%9D%EB%8B%A8%ED%91%9C%5B2026.10.26.+%7E+2026.10.30.%5D.pdf&filepath=%2Ffiles%2Farticle%2FFOODDFLEX%2F26766712%2F&filerealname=86DB7F9A633A4AFE948E6261B0241C9E.pdf",
+      "status": 200,
+      "contentType": "application/octet-stream;charset=UTF-8",
+      "bytes": 134291,
+      "signature": "255044462d312e37",
+      "sha256": "bb5881d1c2a5b1d284591e59196df3153386e785bd1f8449f5292ef4f23e5b65"
+    }
+  ]
+}

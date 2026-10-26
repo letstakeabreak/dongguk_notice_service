@@ -1,0 +1,60 @@
+{
+  "checkedAt": "2026-10-26T12:54:51.880Z",
+  "requestCount": 4,
+  "requests": [
+    "https://dorm.dongguk.edu/article/food/list",
+    "https://dorm.dongguk.edu/article/food/detail/216072",
+    "https://www.dongguk.edu/article/FOODDFLEX/list",
+    "https://www.dongguk.edu/article/FOODDFLEX/detail/26766712"
+  ],
+  "results": [
+    {
+      "provider": "namsan",
+      "document": {
+        "title": "동국대학교 남산학사 기숙사식당 주간 식단표 10월 4주차 (26.10.26~26.10.30)",
+        "publishedDate": "2026-10-22",
+        "week": {
+          "start": "2026-10-26",
+          "end": "2026-10-30"
+        },
+        "sourceUrl": "https://dorm.dongguk.edu/article/food/detail/216072",
+        "images": [
+          {
+            "url": "https://dorm.dongguk.edu/cmmn/fileView?path=/ckeditor//food&physical=1792974615108.png&contentType=image",
+            "alt": "동국대학교 남산학사 기숙사식당 주간 식단표 10월 4주차 (26.10.26~26.10.30)"
+          }
+        ],
+        "attachments": [
+          {
+            "name": "261026 주간메뉴표(수정).pdf",
+            "url": "https://dorm.dongguk.edu/cmmn/fileDown.do?filename=261026+%EC%A3%BC%EA%B0%84%EB%A9%94%EB%89%B4%ED%91%9C%28%EC%88%98%EC%A0%95%29.pdf&filepath=%2Fdorm%2Ffiles%2Farticle%2Ffood%2F216072%2F&filerealname=74DD50D6D21540D7BF6CF840CB1C9935.pdf"
+          }
+        ]
+      }
+    },
+    {
+      "provider": "dflex",
+      "document": {
+        "title": "동국대학교 경영관 D-Flex 식당 주간식단표[2026.10.26. ~ 2026.10.30.]",
+        "publishedDate": "2026-10-23",
+        "week": {
+          "start": "2026-10-26",
+          "end": "2026-10-30"
+        },
+        "sourceUrl": "https://www.dongguk.edu/article/FOODDFLEX/detail/26766712",
+        "images": [
+          {
+            "url": "https://www.dongguk.edu/cmmn/fileView?path=/ckeditor//FOODDFLEX&physical=1792713433231.png&contentType=image",
+            "alt": "주간식단표"
+          }
+        ],
+        "attachments": [
+          {
+            "name": "동국대학교 경영관 D-Flex 식당 주간식단표[2026.10.26. ~ 2026.10.30.].pdf",
+            "url": "https://www.dongguk.edu/cmmn/fileDown.do?filename=%EB%8F%99%EA%B5%AD%EB%8C%80%ED%95%99%EA%B5%90+%EA%B2%BD%EC%98%81%EA%B4%80+D-Flex+%EC%8B%9D%EB%8B%B9+%EC%A3%BC%EA%B0%84%EC%8B%9D%EB%8B%A8%ED%91%9C%5B2026.10.26.+%7E+2026.10.30.%5D.pdf&filepath=%2Ffiles%2Farticle%2FFOODDFLEX%2F26766712%2F&filerealname=86DB7F9A633A4AFE948E6261B0241C9E.pdf"
+          }
+        ]
+      }
+    }
+  ]
+}

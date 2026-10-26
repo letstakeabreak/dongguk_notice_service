@@ -1,0 +1,136 @@
+
+> dongguk-notice-scraper@0.1.0 test
+> node --experimental-strip-types --test test/*.test.mjs
+
+(node:61592) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/miro/Developer/dongguk_notice_service/src/lib/CalendarUtils.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/miro/Developer/dongguk_notice_service/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ calendar exports disclose the publication-date default in every UI language (2.5535ms)
+(node:61593) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/miro/Developer/dongguk_notice_service/src/components/notice/notifications.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/miro/Developer/dongguk_notice_service/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ notice links accept only bounded numeric notice IDs (0.413458ms)
+✔ restoring a browser subscription re-POSTs it and requires server success (22.2385ms)
+✔ startup restoration never creates a missing browser subscription (0.07825ms)
+✔ service worker registration failure and pending readiness terminate (11.293042ms)
+✔ malformed push JSON and non-object payloads retain a safe default notice (4.037958ms)
+✔ different notices keep distinct notification tags and external URLs are rejected (1.521625ms)
+✔ notification clicks navigate and focus an existing same-origin client (2.120458ms)
+✔ notification clicks revalidate the stored URL before opening a new client (1.013584ms)
+(node:61594) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/miro/Developer/dongguk_notice_service/src/lib/MealMedia.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/miro/Developer/dongguk_notice_service/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ meal image URLs bind each provider to the exact official image endpoint and parameters (0.655875ms)
+✔ PNG bytes are preserved and the nonstandard university MIME is normalized (13.741667ms)
+✔ JPEG and WebP signatures determine the image MIME independently of the filename (0.400541ms)
+✔ HTML, SVG, failed responses and every redirect are rejected without following another host (1.387917ms)
+✔ declared and chunked oversized images fail before a successful response is returned (0.915791ms)
+✔ image API forwards a validated provider response with normalized image headers (84.59575ms)
+✔ image API rejects ambiguous queries before upstream access and keeps failures uncached (5.046084ms)
+(node:61595) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/miro/Developer/dongguk_notice_service/src/components/meals/dates.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/miro/Developer/dongguk_notice_service/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ date choices cover only the official Sunday-to-Saturday source week (13.811ms)
+✔ week choices keep their real year and leap-day dates (0.756667ms)
+✔ published five-day and single-day menus expose only their confirmed date range (0.125375ms)
+✔ missing, invalid or unbounded source weeks do not create selectable dates (0.073209ms)
+✔ all supported UI languages label the selected Korean calendar day (16.605167ms)
+✔ Vietnamese week controls stay compact while their full date remains descriptive (6.106292ms)
+(node:61596) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/miro/Developer/dongguk_notice_service/src/lib/MealScraper.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/miro/Developer/dongguk_notice_service/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ Korean local dates change at UTC 15:00 and invalid calendar dates are rejected (20.4045ms)
+✔ legacy Korean menu encoding is decoded before parsing (0.274375ms)
+✔ Sunday fixture preserves explicit closure and excludes the Ilsan restaurant (23.655292ms)
+✔ Monday fixture preserves original dishes, standalone and inline prices, origin notes and limited-sale time (14.203708ms)
+✔ Saturday fixture does not infer every restaurant is closed from the weekend (10.74325ms)
+✔ a future date outside official navigation is unavailable even if the source prints closure (2.25675ms)
+✔ source navigation dates remain authoritative across a year boundary (9.694042ms)
+✔ fetches one fixed official source with bounded bytes, redirects and timeout (5.836042ms)
+✔ API rejects invalid dates without upstream requests and exposes upstream failure explicitly (58.376792ms)
+✔ meal source selection rejects unsupported or ambiguous input before upstream access (8.574208ms)
+✔ weekly menu availability reflects the published period without inventing weekend closure (0.638042ms)
+✔ each weekly provider fetches only its own document and keeps source failures explicit (15.936125ms)
+✔ subscriptions survive a new server instance, refresh keys, preserve join time, and delete durably (191.608667ms)
+✔ storage failures reject registrations and a persisted capacity limit allows only replacements (32.916334ms)
+✔ baseline persists without historical sends; multiple new IDs are detected beneath an unchanged first item (131.662875ms)
+✔ partial delivery records successful recipients and only retries failed ones after restart (61.351042ms)
+✔ persistent failures rotate behind later notices so healthy subscribers receive all 25 notices (44.724041ms)
+✔ source failures remain explicit but do not prevent retries of a durable pending notice (68.073042ms)
+✔ new subscriptions do not receive an old pending backlog (50.789ms)
+✔ an overlapping cron exits without fetching or sending and cannot release another lease (33.133583ms)
+✔ lease loss during a delivery preserves pending work and never deletes the new owner lock (35.910166ms)
+✔ bounded cron batches retain deferred work and skip already accepted recipients on retry (59.693792ms)
+✔ subscribe API waits for persistence and reports unavailable rather than false success (37.613209ms)
+✔ environment namespaces keep preview subscriptions out of production (25.81625ms)
+✔ notify HTTP contract distinguishes unauthorized, upstream failure, baseline, pending retry, and busy (18.668916ms)
+✔ push configuration fails explicitly before accepting a subscription (164.692125ms)
+✔ invalid VAPID keys are also classified as configuration errors (33.419583ms)
+✔ subscription re-registration replaces encryption keys without duplication (49.845208ms)
+✔ temporary push failures are reported and retained; only 404/410 expire subscriptions (40.391209ms)
+✔ provider requests are limited to ten concurrent deliveries (53.425416ms)
+✔ slow providers defer remaining subscriptions within the cron time budget (30.777125ms)
+(node:61599) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/miro/Developer/dongguk_notice_service/src/lib/RequestSecurity.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/miro/Developer/dongguk_notice_service/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ real university attachment markup with a comma in the filename yields one usable download URL (102.483583ms)
+✔ upstream failure produces failing list and detail responses instead of successful empty content (32.843583ms)
+✔ missing board or detail markup fails while an actual empty board remains a valid empty result (41.791875ms)
+✔ list responds with summaries without waiting for any notice detail and allows short shared caching (3.37875ms)
+✔ selected notice detail retains content and attachments with a five-minute shared cache (7.352041ms)
+✔ list attachment indicators require an explicit official marker and never fetch details (44.983917ms)
+✔ parallel list pages preserve board order, pinned deduplication and the requested limit (43.624ms)
+✔ prefetched pages after a completed list do not turn a valid result into an upstream failure (22.784583ms)
+✔ all ten captured official boards preserve category, source host and one-board requests (146.841375ms)
+✔ category selection reaches list and detail without accepting arbitrary or repeated categories (5.865792ms)
+✔ bid detail resolves real relative attachments against the verified bid host (10.839667ms)
+✔ Node and Rust category allowlists remain identical (0.921209ms)
+(node:61600) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/miro/Developer/dongguk_notice_service/src/lib/RequestSecurity.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/miro/Developer/dongguk_notice_service/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ attachment URLs require the exact university origin and download path (0.540208ms)
+✔ bid attachments accept only the verified host, download path and bid file directory (14.231625ms)
+✔ Namsan meal PDFs accept only the verified dorm board directory and unambiguous file arguments (0.849708ms)
+✔ attachment fetch rejects external redirects without contacting their target (0.471542ms)
+✔ attachment fetch follows only validated redirects and bounds responses (23.53175ms)
+✔ university downGO arguments preserve commas, parentheses, percent signs and reserved query characters (0.374708ms)
+✔ HTTP 200 university error pages are rejected even when labelled as a download (0.676875ms)
+✔ validated downloads preserve file bytes and safe content headers while streaming (0.983167ms)
+✔ third-party notice HTML retains formatting and removes executable markup (2.992625ms)
+✔ push subscription cannot target a private or attacker-controlled server (0.598042ms)
+✔ cron fails closed without a configured secret and requires the exact bearer token (0.196833ms)
+✔ subscription bodies are bounded even without Content-Length (1.430333ms)
+(node:61601) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/miro/Developer/dongguk_notice_service/src/lib/theme.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/miro/Developer/dongguk_notice_service/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ theme defaults to system and explicit choices override the operating system (1.006209ms)
+✔ first-paint initialization restores the saved choice without waiting for React (1.909083ms)
+✔ unavailable browser storage still applies the system theme before paint (0.436375ms)
+(node:61602) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/miro/Developer/dongguk_notice_service/src/lib/MealScraper.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/miro/Developer/dongguk_notice_service/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ Namsan skips pinned non-menu notices and normalizes the current revised PDF URL (109.684875ms)
+✔ D-Flex preserves its real five-day period, image and PDF without deriving daily dishes (21.686584ms)
+✔ both providers choose a matching previous week and retain the latest explicit period for out-of-range dates (35.10325ms)
+✔ invalid dates, providers and missing or invalid period markup fail before any detail request (25.154375ms)
+✔ a detail with the wrong id, changed title or invalid publication date is rejected (36.415917ms)
+✔ foreign images and wrong-post PDF files cannot become render or download targets (29.752209ms)
+✔ explicit weekly dates remain valid across a year boundary (12.931167ms)
+✔ upstream errors, invalid UTF-8 and oversized HTML do not become empty successful menus (22.725083ms)
+ℹ tests 88
+ℹ suites 0
+ℹ pass 88
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1125.451959

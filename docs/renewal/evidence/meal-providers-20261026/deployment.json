@@ -1,0 +1,14 @@
+{
+  "id": "dpl_Bw6WbHChSyDQHQDaKgYR1DFYVUB4",
+  "uniqueUrl": "dongguk-notice-service-ngm80u3ct-miros-projects-2a08ca58.vercel.app",
+  "productionUrl": "https://dongguk-notice-service.vercel.app/?view=meals",
+  "teamId": "team_0clUjTbkxpD7Bdmlx4QyXqin",
+  "project": {
+    "id": "prj_rckTDgOGtnCHXxnDm1g5OOl2Kb3o",
+    "name": "dongguk-notice-service",
+    "framework": "nextjs"
+  },
+  "commit": "d2ca94f35335d8c15a8747f046ec3179dbbfd95a",
+  "target": "production",
+  "state": "READY"
+}

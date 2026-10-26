@@ -1,0 +1,169 @@
+{
+  "checkedAt": "2026-10-26T13:01:03.458Z",
+  "base": "http://localhost:3110",
+  "mode": "local",
+  "date": "2026-10-26",
+  "checks": 14,
+  "observations": [
+    {
+      "label": "home",
+      "path": "/?view=meals",
+      "status": 200,
+      "bytes": 20313,
+      "headers": {
+        "cache-control": "no-store",
+        "content-type": "text/html; charset=utf-8"
+      },
+      "sha256": "6fe2fa8a43fa41c92f75f43688dae227aef6a487a0e7e0c1f64f6a9881223ee9"
+    },
+    {
+      "label": "namsan-menu",
+      "path": "/api/meals?source=namsan&date=2026-10-26",
+      "status": 200,
+      "bytes": 1339,
+      "headers": {
+        "cache-control": "public, max-age=0, s-maxage=300, stale-while-revalidate=60",
+        "content-type": "application/json"
+      },
+      "sha256": "c83b2e9d020d125b1227770cf4f3d2622a2d28e00fc15043d61ca770cac96897"
+    },
+    {
+      "label": "namsan-image",
+      "path": "/api/meals/image?source=namsan&url=https%3A%2F%2Fdorm.dongguk.edu%2Fcmmn%2FfileView%3Fpath%3D%2Fckeditor%2F%2Ffood%26physical%3D1792974615108.png%26contentType%3Dimage",
+      "status": 200,
+      "bytes": 89565,
+      "headers": {
+        "cache-control": "public, max-age=300, s-maxage=300, stale-while-revalidate=60",
+        "content-type": "image/png",
+        "x-content-type-options": "nosniff"
+      },
+      "sha256": "cb81e5b119459533de61719776e713eaa1972510301de5fc79f58e76626b6b5c"
+    },
+    {
+      "label": "namsan-pdf",
+      "path": "/api/attachment?url=https%3A%2F%2Fdorm.dongguk.edu%2Fcmmn%2FfileDown.do%3Ffilename%3D261026%2B%25EC%25A3%25BC%25EA%25B0%2584%25EB%25A9%2594%25EB%2589%25B4%25ED%2591%259C%2528%25EC%2588%2598%25EC%25A0%2595%2529.pdf%26filepath%3D%252Fdorm%252Ffiles%252Farticle%252Ffood%252F216072%252F%26filerealname%3D74DD50D6D21540D7BF6CF840CB1C9935.pdf&name=261026+%EC%A3%BC%EA%B0%84%EB%A9%94%EB%89%B4%ED%91%9C%28%EC%88%98%EC%A0%95%29.pdf",
+      "status": 200,
+      "bytes": 3001787,
+      "headers": {
+        "cache-control": "private, no-store",
+        "content-disposition": "attachment; filename=\"261026 _____(__).pdf\"; filename*=UTF-8''261026%20%EC%A3%BC%EA%B0%84%EB%A9%94%EB%89%B4%ED%91%9C%28%EC%88%98%EC%A0%95%29.pdf",
+        "content-type": "application/x-msdownload;charset=UTF-8",
+        "x-content-type-options": "nosniff"
+      },
+      "sha256": "e6ab665a8c96e736a646544d2a5f052b0561953dc7405058982c95553179e3e3"
+    },
+    {
+      "label": "namsan-outside",
+      "path": "/api/meals?source=namsan&date=2026-10-31",
+      "status": 200,
+      "bytes": 1344,
+      "headers": {
+        "cache-control": "public, max-age=0, s-maxage=300, stale-while-revalidate=60",
+        "content-type": "application/json"
+      },
+      "sha256": "673ab2d4807dd085158868fa4ade13a440324d011af638a19cd334e22b58f89b"
+    },
+    {
+      "label": "dflex-menu",
+      "path": "/api/meals?source=dflex&date=2026-10-26",
+      "status": 200,
+      "bytes": 1387,
+      "headers": {
+        "cache-control": "public, max-age=0, s-maxage=300, stale-while-revalidate=60",
+        "content-type": "application/json"
+      },
+      "sha256": "8c8eb8cacd985ee14af9d1dfa350ec47f0181341487fea0b214a169c5dd14f4d"
+    },
+    {
+      "label": "dflex-image",
+      "path": "/api/meals/image?source=dflex&url=https%3A%2F%2Fwww.dongguk.edu%2Fcmmn%2FfileView%3Fpath%3D%2Fckeditor%2F%2FFOODDFLEX%26physical%3D1792713433231.png%26contentType%3Dimage",
+      "status": 200,
+      "bytes": 224483,
+      "headers": {
+        "cache-control": "public, max-age=300, s-maxage=300, stale-while-revalidate=60",
+        "content-type": "image/png",
+        "x-content-type-options": "nosniff"
+      },
+      "sha256": "5f52a6745143660c9b63ff2a26bfd19d4c528bb7e7eb903cde2ff8ada8d142f4"
+    },
+    {
+      "label": "dflex-pdf",
+      "path": "/api/attachment?url=https%3A%2F%2Fwww.dongguk.edu%2Fcmmn%2FfileDown.do%3Ffilename%3D%25EB%258F%2599%25EA%25B5%25AD%25EB%258C%2580%25ED%2595%2599%25EA%25B5%2590%2B%25EA%25B2%25BD%25EC%2598%2581%25EA%25B4%2580%2BD-Flex%2B%25EC%258B%259D%25EB%258B%25B9%2B%25EC%25A3%25BC%25EA%25B0%2584%25EC%258B%259D%25EB%258B%25A8%25ED%2591%259C%255B2026.10.26.%2B%257E%2B2026.10.30.%255D.pdf%26filepath%3D%252Ffiles%252Farticle%252FFOODDFLEX%252F26766712%252F%26filerealname%3D86DB7F9A633A4AFE948E6261B0241C9E.pdf&name=%EB%8F%99%EA%B5%AD%EB%8C%80%ED%95%99%EA%B5%90+%EA%B2%BD%EC%98%81%EA%B4%80+D-Flex+%EC%8B%9D%EB%8B%B9+%EC%A3%BC%EA%B0%84%EC%8B%9D%EB%8B%A8%ED%91%9C%5B2026.10.26.+%7E+2026.10.30.%5D.pdf",
+      "status": 200,
+      "bytes": 134291,
+      "headers": {
+        "cache-control": "private, no-store",
+        "content-disposition": "attachment; filename=\"_____ ___ D-Flex __ _____[2026.10.26. ~ 2026.10.30.].pdf\"; filename*=UTF-8''%EB%8F%99%EA%B5%AD%EB%8C%80%ED%95%99%EA%B5%90%20%EA%B2%BD%EC%98%81%EA%B4%80%20D-Flex%20%EC%8B%9D%EB%8B%B9%20%EC%A3%BC%EA%B0%84%EC%8B%9D%EB%8B%A8%ED%91%9C%5B2026.10.26.%20~%202026.10.30.%5D.pdf",
+        "content-type": "application/octet-stream;charset=UTF-8",
+        "x-content-type-options": "nosniff"
+      },
+      "sha256": "bb5881d1c2a5b1d284591e59196df3153386e785bd1f8449f5292ef4f23e5b65"
+    },
+    {
+      "label": "dflex-outside",
+      "path": "/api/meals?source=dflex&date=2026-10-31",
+      "status": 200,
+      "bytes": 1392,
+      "headers": {
+        "cache-control": "public, max-age=0, s-maxage=300, stale-while-revalidate=60",
+        "content-type": "application/json"
+      },
+      "sha256": "7f11780f98b0c9d7a9f4eb14c22daa0656236f8fdb346eee096c836acd88978a"
+    },
+    {
+      "label": "sangrok",
+      "path": "/api/meals?date=2026-10-26",
+      "status": 200,
+      "bytes": 4357,
+      "headers": {
+        "cache-control": "no-store",
+        "content-type": "application/json"
+      },
+      "sha256": "7b474f279a450f1a3c62d5b9f448fced2e8134aed52df42a43b9a79f249a747a"
+    },
+    {
+      "label": "invalid-source",
+      "path": "/api/meals?source=unknown",
+      "status": 400,
+      "bytes": 349,
+      "headers": {
+        "cache-control": "no-store",
+        "content-type": "application/json"
+      },
+      "sha256": "e5ffad6c0fdc9965891bd4817344b8d7b65db3a288a0d6951c4f6408193079cd"
+    },
+    {
+      "label": "duplicate-source",
+      "path": "/api/meals?source=namsan&source=dflex",
+      "status": 400,
+      "bytes": 330,
+      "headers": {
+        "cache-control": "no-store",
+        "content-type": "application/json"
+      },
+      "sha256": "87a41662ccfb720b406990b3b7e87b002a7e279558436e9a37fc5a2b8cdfc774"
+    },
+    {
+      "label": "invalid-date",
+      "path": "/api/meals?source=namsan&date=2026-02-30",
+      "status": 400,
+      "bytes": 325,
+      "headers": {
+        "cache-control": "no-store",
+        "content-type": "application/json"
+      },
+      "sha256": "1b58c36654d5946ad1ca4b800190b29c8df4fb10a2e1c279ebc348dca558e05b"
+    },
+    {
+      "label": "invalid-image",
+      "path": "/api/meals/image?source=namsan&url=https%3A%2F%2F127.0.0.1%2Fcmmn%2FfileView",
+      "status": 400,
+      "bytes": 50,
+      "headers": {
+        "cache-control": "no-store",
+        "content-type": "application/json"
+      },
+      "sha256": "2bcb113fc62097da0b86ebc5d312d67955852a085dca479067e0b906b7c5779d"
+    }
+  ]
+}

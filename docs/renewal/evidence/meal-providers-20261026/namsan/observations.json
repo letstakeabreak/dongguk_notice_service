@@ -1,0 +1,48 @@
+{
+  "checkedAt": "2026-10-26T12:13:29.638Z",
+  "observations": [
+    {
+      "name": "list",
+      "url": "https://dorm.dongguk.edu/article/food/list",
+      "status": 200,
+      "bytes": 81862,
+      "contentType": "text/html;charset=UTF-8",
+      "titles": [],
+      "images": [],
+      "imageAll": [],
+      "excerpt": ""
+    },
+    {
+      "name": "latest",
+      "url": "https://dorm.dongguk.edu/article/food/detail/216072?pageIndex=1",
+      "status": 200,
+      "bytes": 67664,
+      "contentType": "text/html;charset=UTF-8",
+      "titles": [],
+      "images": [
+        {
+          "src": "/cmmn/fileView?path=/ckeditor//food&physical=1792974615108.png&contentType=image",
+          "alt": "1"
+        }
+      ],
+      "imageAll": [],
+      "excerpt": "       <div class=\"info\">\r\n            \r\n            \r\n                <span>등록일 2026-10-22</span>\r\n\r\n                <span>작성자 관리자</span>\r\n                <span>조회 1043</span>\r\n                \r\n            \r\n        </div>\r\n    </div>\r\n    \r\n        \r\n            <div class=\"view_files\">\r\n                <ul>\r\n                    \r\n                        <li><a href=\"/cmmn/fileDown.do?filename=261026+%EC%A3%BC%EA%B0%84%EB%A9%94%EB%89%B4%ED%91%9C%28%EC%88%98%EC%A0%95%29.pdf&filepath=/dorm/files/article/food/216072/&filerealname=74DD50D6D21540D7BF6CF840CB1C9935.pdf \">261026 주간메뉴표(수정).pdf</a></li>\r\n                    \r\n                </ul>\r\n            </div>\r\n        \r\n    \r\n    <div class=\"view_cont\">\r\n        <p><img alt=\"1\" src=\"/cmmn/fileView?path=/ckeditor//food&amp;physical=1792974615108.png&amp;contentType=image\" style=\"width: 1017px; height: 737px;\" /></p>\r\n\r\n    </div>\r\n\r\n\r\n    \r\n        <div class=\"view_more\">\r\n            <ul>\r\n                <li class=\"prev\">\r\n                    \r\n                        <a href=\"/article/food/detail/215826?pageIndex=1&searchCondition=&searchKeyword=&category_cd=\">\r\n                            <span class=\"icon\"></span>\r\n                            <span>이전글</span>\r\n                            <p>동국대학교 남산학사 기숙사식당 주간 식단표 10월 3주차 (26.10.19~26.10.23)</p>\r\n                        </a>\r\n                    \r\n                    \r\n                </li>\r\n                <li class=\"next\">\r\n                    \r\n                    \r\n                        <a href=\"#none\" title=\"글 정보가 없습니다.\" onclick=\"javascript:alert('마지막 페이지입니다.')\">\r\n                            <span class=\"icon\"></span>\r\n                            <span>다음글</span>\r\n                            <p>글 정보가 없습니다.</p>\r\n                            <span class=\"ico\"></span>\r\n                        </a>\r\n                    \r\n                </li>\r\n            </ul>\r\n        </div>\r\n    \r\n    <!-- 버튼 -->\r\n    <div class=\"view_btn\">\r\n        \r\n        \r\n        \r\n        \r\n        <a href=\"/article/food/list?pageIndex=1&searchCondition=&searchKeyword=&category_c"
+    },
+    {
+      "name": "previous",
+      "url": "https://dorm.dongguk.edu/article/food/detail/215826?pageIndex=1",
+      "status": 200,
+      "bytes": 67683,
+      "contentType": "text/html;charset=UTF-8",
+      "titles": [],
+      "images": [
+        {
+          "src": "/cmmn/fileView?path=/ckeditor//food&physical=1792037606551.png&contentType=image",
+          "alt": "1"
+        }
+      ],
+      "imageAll": [],
+      "excerpt": ""
+    }
+  ]
+}

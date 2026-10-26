@@ -1,0 +1,73 @@
+{
+  "local": {
+    "namsan": {
+      "naturalWidth": 1017,
+      "naturalHeight": 737,
+      "period": [
+        "2026-10-26",
+        "2026-10-30"
+      ],
+      "published": "2026-10-22",
+      "days": 5,
+      "inlineImageLoaded": true,
+      "pdfVisible": true,
+      "originalImageFilter": "none"
+    },
+    "dflex": {
+      "naturalWidth": 1114,
+      "naturalHeight": 791,
+      "period": [
+        "2026-10-26",
+        "2026-10-30"
+      ],
+      "published": "2026-10-23",
+      "inlineImageLoaded": true,
+      "pdfVisible": true
+    },
+    "zoom": {
+      "escapeRestoresExpandFocus": true,
+      "mobileOriginalWidth": 1114,
+      "mobileViewport": 320,
+      "scrollRegionWidth": 288,
+      "keyboardPanScrollLeft": 40
+    },
+    "mobile": {
+      "viDarkNoOverflow": true,
+      "inlineWidth": 272,
+      "pdfRight": 296,
+      "fixedRestaurantOptions": 5,
+      "rapidProviderSwitchKeepsLastSource": true,
+      "jaSelectedLabelYuGothic": true
+    },
+    "sangrok": {
+      "floorSelectionKeepsLoadingFalse": true,
+      "secondFloorSectionsVisible": true
+    }
+  },
+  "staged": {
+    "deployment": "dpl_Bw6WbHChSyDQHQDaKgYR1DFYVUB4",
+    "providers": [
+      "namsan",
+      "dflex"
+    ],
+    "weeklyDateButtons": 5,
+    "namsanImageWidth": 1017,
+    "dflexImageWidth": 1114,
+    "dialogOpenedAndClosed": true
+  },
+  "production": {
+    "url": "https://dongguk-notice-service.vercel.app/?view=meals",
+    "deployment": "dpl_Bw6WbHChSyDQHQDaKgYR1DFYVUB4",
+    "commit": "d2ca94f35335d8c15a8747f046ec3179dbbfd95a",
+    "providers": [
+      "namsan",
+      "dflex"
+    ],
+    "namsanImageWidth": 1017,
+    "dflexImageWidth": 1114,
+    "bothSameOriginProxies": true,
+    "pdfLinksVisible": true,
+    "dialogOpenedAndClosed": true,
+    "consoleErrors": 0
+  }
+}

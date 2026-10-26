@@ -1,0 +1,11 @@
+{
+  "provider": "dflex",
+  "status": 200,
+  "contentType": "image/png",
+  "nosniff": "nosniff",
+  "cacheControl": "public, max-age=300, s-maxage=300, stale-while-revalidate=60",
+  "bytes": 224483,
+  "maxBytes": 4194304,
+  "sha256": "5f52a6745143660c9b63ff2a26bfd19d4c528bb7e7eb903cde2ff8ada8d142f4",
+  "matchesOriginal": true
+}

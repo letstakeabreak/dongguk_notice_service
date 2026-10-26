@@ -1,0 +1,10 @@
+{
+  "checkedAt": "2026-10-26T12:53:01.615Z",
+  "status": 200,
+  "contentType": "image/png",
+  "cacheControl": "public, max-age=300, s-maxage=300, stale-while-revalidate=60",
+  "nosniff": "nosniff",
+  "bytes": 89565,
+  "sha256": "cb81e5b119459533de61719776e713eaa1972510301de5fc79f58e76626b6b5c",
+  "matchesOriginal": true
+}

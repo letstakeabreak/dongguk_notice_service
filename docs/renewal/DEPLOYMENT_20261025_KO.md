@@ -3,6 +3,10 @@
 대상: **Miro's projects / dongguk-notice-service** (`prj_rckTDgOGtnCHXxnDm1g5OOl2Kb3o`).
 운영 주소: https://dongguk-notice-service.vercel.app
 
+## 남산학사·D-flex 식단 후속 배포
+
+현재 UI·API는 `dpl_Bw6WbHChSyDQHQDaKgYR1DFYVUB4`(소스 `d2ca94f`)다. 두 식당의 공식 주간표를 사이트 안에서 확대해 보고 PDF를 내려받도록 연결했다. 단위 88개·API 통합 9개, 준비/운영 HTTP 각 14개와 실제 브라우저 확인을 마쳤다. [파이프라인과 검증 기록](MEAL_PROVIDERS_20261026_KO.md). 아래 ID는 이전 배포 단계다.
+
 ## 2026-10-26 커스텀 컨트롤·첨부 표시 후속 배포
 
 현재 UI 배포는 `dpl_FBVG4GZHcoHcmgfWMDWs6Ry3pkMw`(소스 `31f50bc`)이고 Rust는 `dpl_A44Jo8PNNeqWJiKGCYfr3ypkFRNr`(소스 `e85dd84`)다. Figma에서 만든 아이콘 18종, 공통 선택창, 첨부 배지·개수·이동을 적용했다. 준비/운영 HTTP 각 25개, Node 68개·Rust 13개·통합 8개 검사와 320px 운영 화면을 확인했다. [후속 변경과 증거](CUSTOM_CONTROLS_20261026_KO.md). 아래 ID는 이전 배포 단계의 기록이다.
