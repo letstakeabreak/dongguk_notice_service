@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useSyncExternalStore } from "react";
-import { SunMoon } from "lucide-react";
+import { CustomSelect } from "./CustomSelect";
 import { resolvedTheme, themePreference, THEME_STORAGE_KEY, type ThemePreference } from "@/lib/theme";
 import type { Messages } from "@/lib/i18n";
 
@@ -38,16 +38,14 @@ export function ThemeControl({ t }: { t: Messages }) {
     return () => media.removeEventListener("change", update);
   }, []);
   const labels = { system: t.themeSystem, light: t.themeLight, dark: t.themeDark };
-  const label = `${t.appearance} · ${labels[preference]}`;
-  return <label className="theme-control" title={label}>
-    <SunMoon size={20} aria-hidden="true" />
-    <select aria-label={label} value={preference} onChange={(event) => {
-      const next = themePreference(event.target.value);
-      applyPreference(next);
-      try { localStorage.setItem(THEME_STORAGE_KEY, next); } catch { /* The current tab still works when storage is unavailable. */ }
-      window.dispatchEvent(new Event(THEME_EVENT));
-    }}>
-      <option value="system">{t.themeSystem}</option><option value="light">{t.themeLight}</option><option value="dark">{t.themeDark}</option>
-    </select>
-  </label>;
+  return <CustomSelect className="theme-control" label={t.appearance} value={preference} icon={preference === "light" ? "sun" : preference === "dark" ? "moon" : "system"} display={<span className="sr-only">{labels[preference]}</span>} align="end" options={[
+    { value: "system", label: labels.system, icon: "system" },
+    { value: "light", label: labels.light, icon: "sun" },
+    { value: "dark", label: labels.dark, icon: "moon" },
+  ]} onChange={(value) => {
+    const next = themePreference(value);
+    applyPreference(next);
+    try { localStorage.setItem(THEME_STORAGE_KEY, next); } catch { /* The current tab still works when storage is unavailable. */ }
+    window.dispatchEvent(new Event(THEME_EVENT));
+  }} />;
 }

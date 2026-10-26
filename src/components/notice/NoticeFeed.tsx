@@ -2,7 +2,8 @@ import { useRef } from "react";
 import type { Notice } from "@/lib/NoticeScraper";
 import { noticeCategoryLabels, type Locale, type Messages } from "@/lib/i18n";
 import { NOTICE_CATEGORIES, type NoticeCategoryKey } from "@/lib/notice-categories";
-import { NoticeIcon } from "./NoticeIcon";
+import { CustomSelect } from "./CustomSelect";
+import { AttachmentBadge } from "./AttachmentBadge";
 
 type Props = { notices: Notice[]; category: NoticeCategoryKey; locale: Locale; selectedId: string | null; loading: boolean; error: boolean; t: Messages; onCategoryChange: (category: NoticeCategoryKey) => void; onSelect: (notice: Notice, button: HTMLButtonElement) => void; onRefresh: () => void };
 
@@ -17,13 +18,7 @@ export function NoticeFeed({ notices, category, locale, selectedId, loading, err
     }}>
       <div className="feed-heading">
         <h2 className="sr-only">{noticeCategoryLabels[locale][category]}</h2>
-        <label className="notice-category-control">
-          <span>{noticeCategoryLabels[locale][category]}</span>
-          <span className="category-chevron"><NoticeIcon name="chevron" /></span>
-          <select aria-label={t.noticeCategory} value={category} onChange={(event) => onCategoryChange(event.target.value as NoticeCategoryKey)}>
-            {NOTICE_CATEGORIES.map(({ key }) => <option key={key} value={key}>{noticeCategoryLabels[locale][key]}</option>)}
-          </select>
-        </label>
+        <CustomSelect className="notice-category-control" label={t.noticeCategory} value={category} options={NOTICE_CATEGORIES.map(({ key }) => ({ value: key, label: noticeCategoryLabels[locale][key] }))} onChange={(value) => onCategoryChange(value as NoticeCategoryKey)} />
       </div>
       {loading ? <p className="notice-status" role="status">{t.loadingNotices}</p> : error ? (
         <div className="notice-status" role="alert"><p>{t.noticesUnavailable}</p><button className="text-action" onClick={onRefresh}>{t.refresh}</button></div>
@@ -31,7 +26,7 @@ export function NoticeFeed({ notices, category, locale, selectedId, loading, err
         <ul className="notice-list">
           {notices.map((notice) => <li key={notice.id}>
             <button className={`notice-row${selectedId === notice.id ? " is-selected" : ""}`} aria-current={selectedId === notice.id ? "true" : undefined} onClick={(event) => onSelect(notice, event.currentTarget)}>
-              <time className="notice-date" lang="ko">{notice.date}</time><span className="notice-row-title" lang="ko">{notice.title}</span>
+              <span className="notice-row-meta"><time className="notice-date" lang="ko">{notice.date}</time>{(notice.hasAttachment || !!notice.attachments?.length) && <AttachmentBadge count={notice.attachments?.length || undefined} t={t} />}</span><span className="notice-row-title" lang="ko">{notice.title}</span>
             </button>
           </li>)}
         </ul>

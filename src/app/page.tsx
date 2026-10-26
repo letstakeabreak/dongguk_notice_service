@@ -9,6 +9,8 @@ import { getNoticeCategory, type NoticeCategoryKey } from "@/lib/notice-categori
 import { NoticeHeader } from "@/components/notice/NoticeHeader";
 import { NoticeFeed } from "@/components/notice/NoticeFeed";
 import { NoticeDetail } from "@/components/notice/NoticeDetail";
+import { NoticeIcon } from "@/components/notice/NoticeIcon";
+import { StatusBanner } from "@/components/notice/StatusBanner";
 import { getPushRegistration, noticeIdFromSearch, restorePushSubscription, savePushSubscription } from "@/components/notice/notifications";
 import { MealsView } from "@/components/meals/MealsView";
 
@@ -30,6 +32,8 @@ function Home() {
   const [listResult, setListResult] = useState<{ category: NoticeCategoryKey; data: Notice[]; error?: boolean } | null>(null);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [detailResult, setDetailResult] = useState<DetailResult | null>(null);
+  const [knownAttachments, setKnownAttachments] = useState<Record<string, NonNullable<Notice["attachments"]>>>({});
+  const [pushMessage, setPushMessage] = useState<MessageKey | null>(null);
   const [mobileDetail, setMobileDetail] = useState(false);
   const [refreshing, setRefreshing] = useState(false);
   const [refreshVersion, setRefreshVersion] = useState(0);
@@ -82,7 +86,10 @@ function Home() {
     fetch(`/api/scrape/${encodeURIComponent(id)}?category=${category}`, { signal: controller.signal }).then(async (response) => {
       const payload = await response.json();
       if (controller.signal.aborted) return;
-      if (response.ok && payload.success && payload.data) setDetailResult({ id, category, data: payload.data });
+      if (response.ok && payload.success && payload.data) {
+        setDetailResult({ id, category, data: payload.data });
+        if (Array.isArray(payload.data.attachments)) setKnownAttachments((current) => ({ ...current, [`${category}:${id}`]: payload.data.attachments }));
+      }
       else setDetailResult({ id, category, error: summary.attachments?.length ? "detailUnavailableAttachments" : "detailUnavailableRetry" });
     }).catch((error) => {
       if (!controller.signal.aborted) {
@@ -108,9 +115,10 @@ function Home() {
   }, []);
 
   const subscribe = async () => {
-    if (!("Notification" in window) || !("serviceWorker" in navigator) || !("PushManager" in window)) { alert(t.notificationsUnsupported); return; }
+    setPushMessage(null);
+    if (!("Notification" in window) || !("serviceWorker" in navigator) || !("PushManager" in window)) { setPushMessage("notificationsUnsupported"); return; }
     const vapidKey = process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY;
-    if (!vapidKey) { alert(t.pushNotConfigured); return; }
+    if (!vapidKey) { setPushMessage("pushNotConfigured"); return; }
     setPushBusy(true);
     try {
       const permission = await Notification.requestPermission();
@@ -121,7 +129,7 @@ function Home() {
       const subscription = await registration.pushManager.getSubscription() ?? await registration.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: key });
       if (!await savePushSubscription(subscription)) throw new Error("Subscription rejected");
       setSubscribed(true);
-    } catch (error) { console.error("Push subscription failed:", error); alert(t.pushSubscriptionFailed); }
+    } catch (error) { console.error("Push subscription failed:", error); setPushMessage("pushSubscriptionFailed"); }
     finally { setPushBusy(false); }
   };
 
@@ -135,12 +143,13 @@ function Home() {
   return (
     <div className="notice-app" lang={locale}>
       <NoticeHeader locale={locale} t={t} refreshing={isMeals ? mealLoading : refreshing || loading} pushBusy={pushBusy} subscribed={subscribed} onLocaleChange={setLocale} onRefresh={handleRefresh} onSubscribe={() => void subscribe()} />
+      {pushMessage && <StatusBanner message={t[pushMessage]} t={t} onClose={() => setPushMessage(null)} />}
       <nav className="primary-navigation" aria-label={t.mainNavigation}>
-        <Link className="text-action" href={category === "general" ? "/" : `/?category=${category}`} scroll={false} aria-current={!isMeals ? "page" : undefined}>{t.navNotices}</Link>
-        <Link className="text-action" href={`/?view=meals&category=${category}`} scroll={false} aria-current={isMeals ? "page" : undefined}>{t.navMeals}</Link>
+        <Link className="text-action" href={category === "general" ? "/" : `/?category=${category}`} scroll={false} aria-current={!isMeals ? "page" : undefined}><NoticeIcon name="file" />{t.navNotices}</Link>
+        <Link className="text-action" href={`/?view=meals&category=${category}`} scroll={false} aria-current={isMeals ? "page" : undefined}><NoticeIcon name="utensils" />{t.navMeals}</Link>
       </nav>
       <main className={`notice-workspace${mobileDetail && selectedNotice ? " is-detail" : ""}`} hidden={isMeals}>
-        <NoticeFeed notices={notices} category={category} locale={locale} selectedId={selectedId} loading={loading} error={listError} t={t} onRefresh={handleRefresh} onCategoryChange={(nextCategory) => {
+        <NoticeFeed notices={notices.map((notice) => knownAttachments[`${category}:${notice.id}`] ? { ...notice, attachments: knownAttachments[`${category}:${notice.id}`] } : notice)} category={category} locale={locale} selectedId={selectedId} loading={loading} error={listError} t={t} onRefresh={handleRefresh} onCategoryChange={(nextCategory) => {
           setMobileDetail(false);
           lastSelectedButton.current = null;
           router.push(nextCategory === "general" ? "/" : `/?category=${nextCategory}`, { scroll: false });

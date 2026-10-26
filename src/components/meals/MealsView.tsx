@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import type { Meal, MealRestaurant, MealsResponse } from "@/types/meals";
 import type { Locale, Messages } from "@/lib/i18n";
 import { NoticeIcon } from "@/components/notice/NoticeIcon";
+import { CustomSelect } from "@/components/notice/CustomSelect";
 import { mealDateLabel, sourceWeekDates } from "./dates";
 
 const COOP_SOURCE = "https://dgucoop.dongguk.edu:44649/store/store.php?w=4";
@@ -70,14 +71,7 @@ export function MealsView({ active, locale, t, refreshVersion, onRefresh, onLoad
       <section className="meal-main" aria-busy={loading}>
         <div className="meal-content">
           <p className="meal-meta meal-mobile-only">{t.campusMeals}</p>
-          <label className="meal-restaurant-select meal-mobile-only">
-            <span className="meal-select-chevron"><NoticeIcon name="chevron" /></span>
-            <span lang="ko">{restaurant?.name ?? t.restaurant}</span>
-            <select lang="ko" aria-label={t.restaurant} value={restaurant?.id ?? ""} disabled={!data?.restaurants.length} onChange={(event) => setRestaurantId(event.target.value as MealRestaurant["id"])}>
-              {!data?.restaurants.length && <option value="">{t.restaurant}</option>}
-              {data?.restaurants.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}
-            </select>
-          </label>
+          <CustomSelect className="meal-restaurant-select meal-mobile-only" lang="ko" label={t.restaurant} value={restaurant?.id ?? ""} disabled={!data?.restaurants.length} options={data?.restaurants.map((item) => ({ value: item.id, label: item.name, lang: "ko" })) ?? []} onChange={(value) => setRestaurantId(value as MealRestaurant["id"])} />
           <h1 className="meal-restaurant-title" lang="ko">{restaurant?.name ?? t.navMeals}</h1>
           <div className="meal-date-heading">
             <h2>{date ? mealDateLabel(date, locale) : t.navMeals}</h2>

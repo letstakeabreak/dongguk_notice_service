@@ -1,6 +1,7 @@
 import { locales, localeNames, type Locale, type Messages } from "@/lib/i18n";
 import { NoticeIcon, UniversitySymbol } from "./NoticeIcon";
 import { ThemeControl } from "./ThemeControl";
+import { CustomSelect } from "./CustomSelect";
 
 type Props = {
   locale: Locale;
@@ -27,15 +28,9 @@ export function NoticeHeader({ locale, t, refreshing, pushBusy, subscribed, onLo
           <span className="notification-icon"><NoticeIcon name="bell" /></span><span className="header-action-label">{subscribed ? t.notificationsOn : t.notifications}</span>
         </button>
         <ThemeControl t={t} />
-        <label className="locale-control">
-          <NoticeIcon name="globe" />
-          <span className="locale-name" lang={locale}>{localeNames[locale]}</span>
-          <span className="locale-code" aria-hidden="true">{locale === "zh-CN" ? "中文" : locale.toUpperCase()}</span>
-          <NoticeIcon name="chevron" />
-          <select aria-label={t.language} value={locale} onChange={(event) => onLocaleChange(event.target.value as Locale)}>
-            {locales.map((language) => <option key={language} value={language} lang={language}>{localeNames[language]}</option>)}
-          </select>
-        </label>
+        <CustomSelect className="locale-control" label={t.language} value={locale} icon="globe" align="end" options={locales.map((language) => ({ value: language, label: localeNames[language], lang: language }))} onChange={(language) => onLocaleChange(language as Locale)} display={<>
+          <span className="locale-name" lang={locale}>{localeNames[locale]}</span><span className="locale-code" aria-hidden="true">{locale === "zh-CN" ? "中文" : locale.toUpperCase()}</span>
+        </>} />
       </nav>
     </header>
   );

@@ -3,11 +3,17 @@ import type { Notice } from "@/lib/NoticeScraper";
 import { CalendarUtils } from "@/lib/CalendarUtils";
 import type { MessageKey, Messages } from "@/lib/i18n";
 import { NoticeIcon } from "./NoticeIcon";
+import { attachmentLabel } from "./AttachmentBadge";
 
 type Props = { notice: Notice | null; loading: boolean; error: MessageKey | null; t: Messages; headingRef: RefObject<HTMLHeadingElement | null>; onBack: () => void };
 
 export function NoticeDetail({ notice, loading, error, t, headingRef, onBack }: Props) {
   const calendarRef = useRef<HTMLDetailsElement>(null);
+  const attachmentsHeading = useRef<HTMLHeadingElement>(null);
+  const jumpToAttachments = () => {
+    attachmentsHeading.current?.focus({ preventScroll: true });
+    attachmentsHeading.current?.scrollIntoView({ block: "start", behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  };
   const closeCalendar = () => { if (calendarRef.current) calendarRef.current.open = false; };
   const addGoogleCalendar = () => {
     if (!notice) return;
@@ -30,6 +36,7 @@ export function NoticeDetail({ notice, loading, error, t, headingRef, onBack }: 
         <div className="detail-metadata">
           <time className="notice-date" lang="ko">{notice.date}</time>
           <div className="detail-actions">
+            {!!notice.attachments?.length && <button type="button" className="text-action attachment-action" aria-label={`${t.viewAttachments} · ${attachmentLabel(t, notice.attachments.length)}`} onClick={jumpToAttachments}><NoticeIcon name="attachment" /><span>{attachmentLabel(t, notice.attachments.length)}</span></button>}
             <details className="calendar-menu" ref={calendarRef} onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) closeCalendar(); }} onKeyDown={(event) => {
               if (event.key === "Escape") { closeCalendar(); calendarRef.current?.querySelector("summary")?.focus(); }
             }}>
@@ -46,7 +53,7 @@ export function NoticeDetail({ notice, loading, error, t, headingRef, onBack }: 
           {notice.content && <div className="notice-body" lang="ko" dangerouslySetInnerHTML={{ __html: notice.content }} />}
         </>}
         {!!notice.attachments?.length && <>
-          <hr /><h2 className="attachments-heading">{t.attachments}</h2>
+          <hr /><h2 className="attachments-heading" ref={attachmentsHeading} tabIndex={-1}>{attachmentLabel(t, notice.attachments.length)}</h2>
           <ul className="attachment-list">
             {notice.attachments.map((file) => <li key={file.url}>
               <a className="attachment-row" href={`/api/attachment?url=${encodeURIComponent(file.url)}&name=${encodeURIComponent(file.name)}`} target="_blank" rel="noopener noreferrer" download={file.name}>

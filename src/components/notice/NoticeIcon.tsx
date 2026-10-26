@@ -1,13 +1,11 @@
 import Image from "next/image";
 
-export type NoticeIconName = "refresh" | "bell" | "globe" | "chevron" | "file" | "download" | "calendar" | "external" | "back";
+export type NoticeIconName = "refresh" | "bell" | "globe" | "chevron" | "file" | "download" | "calendar" | "external" | "back" | "sun" | "moon" | "system" | "check" | "close" | "utensils" | "attachment" | "info" | "warning";
 
-export function NoticeIcon({ name }: { name: NoticeIconName }) {
-  const size = name === "chevron" ? 12 : 20;
-  return <span className="notice-icon" style={{ width: size, height: size }} aria-hidden="true">
-    <Image className="notice-icon-light" src={`/renewal/${name}.svg`} alt="" width={size} height={size} />
-    <Image className="notice-icon-dark" src={`/renewal/dark/${name}.svg`} alt="" width={size} height={size} />
-  </span>;
+export function NoticeIcon({ name, size: requestedSize }: { name: NoticeIconName; size?: number }) {
+  const size = requestedSize ?? (name === "chevron" ? 12 : 20);
+  const image = `url("/renewal/controls/${name}.svg")`;
+  return <span className="notice-icon" style={{ width: size, height: size, maskImage: image, WebkitMaskImage: image }} aria-hidden="true" />;
 }
 
 export function UniversitySymbol() {
