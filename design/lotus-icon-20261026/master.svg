@@ -1,0 +1,36 @@
+<svg width="1024" height="1024" viewBox="0 0 1024 1024" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="DGN/Lotus icon &#194;&#183; 1024 layered master" clip-path="url(#clip0_40_1136)">
+<rect id="00 Background &#194;&#183; orange full bleed" width="1024" height="1024" fill="#F38D00"/>
+<g id="01 Back center &#194;&#183; ivory">
+<g id="Group">
+<path id="Vector" d="M512 204C518 204 528 214 542 226C629 304 672 384 672 479C672 582 617 681 512 756C407 681 352 582 352 479C352 384 395 304 482 226C496 214 506 204 512 204Z" fill="#F8E5D1"/>
+</g>
+</g>
+<g id="02 Middle left &#194;&#183; pale pink">
+<g id="Group_2">
+<path id="Vector_2" d="M512 756C420 739 335 700 279 640C214 570 196 470 196 369C196 361 202 357 212 360C350 381 479 480 505 622C514 670 514 718 512 756Z" fill="#F2B3CA"/>
+</g>
+</g>
+<g id="03 Middle right &#194;&#183; pale pink">
+<g id="Group_3">
+<path id="Vector_3" d="M512 756C604 739 689 700 745 640C810 570 828 470 828 369C828 361 822 357 812 360C674 381 545 480 519 622C510 670 510 718 512 756Z" fill="#F2B3CA"/>
+</g>
+</g>
+<g id="04 Foreground left &#194;&#183; ivory">
+<g id="Group_4">
+<path id="Vector_4" d="M512 752C430 668 285 590 145 608C133 610 130 618 138 628C212 737 300 811 408 810C448 810 487 792 509 769C516 762 517 758 512 752Z" fill="#FFF5E7"/>
+</g>
+</g>
+<g id="05 Foreground right &#194;&#183; ivory">
+<g id="Group_5">
+<path id="Vector_5" d="M512 752C594 668 739 590 879 608C891 610 894 618 886 628C812 737 724 811 616 810C576 810 537 792 515 769C508 762 507 758 512 752Z" fill="#FFF5E7"/>
+</g>
+</g>
+</g>
+<defs>
+<clipPath id="clip0_40_1136">
+<rect width="1024" height="1024" fill="white"/>
+</clipPath>
+</defs>
+</svg>
+

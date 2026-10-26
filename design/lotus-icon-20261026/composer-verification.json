@@ -1,0 +1,84 @@
+{
+  "date": "2026-10-26",
+  "status": "Refined candidate; not final brand approval or installed-device verification",
+  "workflow": [
+    "imagegen candidate 08-v2",
+    "Figma editable five-petal vectors and 1024/180/120/60/32 previews",
+    "Native Icon Composer import, save, reopen, preview and PNG export"
+  ],
+  "project": "Dongguk-Lotus.icon",
+  "figma": "https://www.figma.com/design/EpPPumw1rAiFW8B5bWLxG3?node-id=40-1136",
+  "layerCount": 5,
+  "groupCount": 1,
+  "designGeneration": 27,
+  "nativeEffects": {
+    "mode": "Individual",
+    "specular": "Automatic",
+    "blur": false,
+    "refraction": false,
+    "translucency": 0.3,
+    "shadow": {
+      "kind": "neutral",
+      "opacity": 0.5
+    }
+  },
+  "background": "#F38D00",
+  "backgroundNote": "Root fill adjusted in saved icon.json, then reopened and verified in native UI. No raster recoloring.",
+  "previewsVerified": [
+    "Default",
+    "Dark",
+    "Mono"
+  ],
+  "nativeExports": [
+    {
+      "file": "Dongguk-Lotus Exports/Dongguk-Lotus-iOS-ClearDark-1024@1x.png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 469246,
+      "sha256": "d3a223d1996250b8e965a503f9b311618f72a41e2cc0fca8c6cb7959681db4f8"
+    },
+    {
+      "file": "Dongguk-Lotus Exports/Dongguk-Lotus-iOS-ClearLight-1024@1x.png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 398754,
+      "sha256": "a6a97717007e270f5def8766fcec4e0f4cd716e6b76ae36efc8211f78aaa28f5"
+    },
+    {
+      "file": "Dongguk-Lotus Exports/Dongguk-Lotus-iOS-Dark-1024@1x.png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 1741268,
+      "sha256": "a74d42deec9279abd0b158369fe8d5c1fa6bd008e308c4a8214889d4706f3ebe"
+    },
+    {
+      "file": "Dongguk-Lotus Exports/Dongguk-Lotus-iOS-Default-1024@1x.png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 1371397,
+      "sha256": "66ee0e91903e26a092086e8a2a655386ac4aec491fc3dc62fc874df220d0d98a"
+    },
+    {
+      "file": "Dongguk-Lotus Exports/Dongguk-Lotus-iOS-TintedDark-1024@1x.png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 579767,
+      "sha256": "bd8d8f98ef092fbc9f5414719172af6447778cf2358c050f18d9cf2ec99552fa"
+    },
+    {
+      "file": "Dongguk-Lotus Exports/Dongguk-Lotus-iOS-TintedLight-1024@1x.png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 601719,
+      "sha256": "22dbe0ca5eb52630a5e8f6b0531abf38363a33713a0c9922124b19afcdffd48a"
+    }
+  ],
+  "screenshots": [
+    "composer-default.png",
+    "composer-dark.png",
+    "composer-mono.png"
+  ],
+  "productionIconReplaced": false,
+  "installedDeviceVerified": false,
+  "exportRecovery": "After one export, the next export dialog did not advance. Closing and reopening the saved document restored export; all six PNGs were then generated via Export All."
+}
