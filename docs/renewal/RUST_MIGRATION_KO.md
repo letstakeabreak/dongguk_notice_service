@@ -8,6 +8,8 @@ Next.js 16 / React 19 화면과 다섯 언어 UI·Service Worker를 유지하고
 
 일반·학사·입시·장학·입찰·국제교류·유학생·학술·안전·행사 10개 분류를 지원한다. 운영 프런트 준비 배포를 통해 각 목록의 `x-notice-backend:rust`와 상세 응답을 확인한 같은 배포를 승격했다. 분류별 최근 최대 120개이며 안전은 45개였다. 잘못되거나 중복된 분류는 400으로 거부한다. [10개 분류 검사](evidence/notification-stage-20261025/categories-http.json), [승격](evidence/notification-stage-20261025/production-promotion.json)
 
+2026-10-26 `dpl_A44Jo8PNNeqWJiKGCYfr3ypkFRNr`(소스 `e85dd84`)에 공식 목록의 첨부 양성 표식을 `hasAttachment: true`로 전달하는 필드를 추가했다. 미확인 행은 필드를 생략한다. 공지별 상세 요청 없이 파싱하며, Node와 같은 fixture 및 Rust 13개 검사와 실제 운영 응답을 확인했다. [첨부 표시 계약과 검증](CUSTOM_CONTROLS_20261026_KO.md).
+
 | 운영 경로 | 현재 런타임 |
 |---|---|
 | `/api/scrape` 목록, 10개 분류 | 독립 Vercel Rust API, `vercel_runtime` v2 / Axum |

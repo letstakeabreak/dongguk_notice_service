@@ -1,0 +1,8 @@
+{
+  "status": 200,
+  "backend": "rust",
+  "count": 120,
+  "positive": 42,
+  "knownPositive": "26766751",
+  "checkedAt": "2026-10-26T07:34:46.477Z"
+}

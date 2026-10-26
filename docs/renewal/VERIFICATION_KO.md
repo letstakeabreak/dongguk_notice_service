@@ -3,6 +3,8 @@
 2026-10-25. Figma 시안을 먼저 적용한 초기 화면 검증과 후속 운영 검증을 구분해 기록한다.
 분류·영속 알림과 후속 다크 모드·모션·상단 동작 UI의 운영 승격을 완료했다. Mac Chrome 한 환경의 테스트 알림 수신·공지 열림은 별도의 사용자 보고로 확인했다.
 
+2026-10-26 후속 커스텀 컨트롤·첨부 표시는 `dpl_FBVG4GZHcoHcmgfWMDWs6Ry3pkMw`로 운영 반영했다. 최신 Node 68개·Rust 13개·API 통합 8개, 준비/운영 HTTP 각 25개와 실제 브라우저 결과는 [후속 검증 기록](CUSTOM_CONTROLS_20261026_KO.md)에 있다. 아래는 직전 테마·상단 동작 UI의 검증 시점이다.
+
 ## 2026-10-26 테마·상단 동작 UI 최종 검증
 
 최종 운영 배포는 `dpl_FSKo8koFTcWktbqttPnUYQXkP7XG`, 커밋은 `c0e308f998e05980e1a1575f311babf07d20ee46`이다. 준비 배포에서 검사한 production 빌드를 재빌드 없이 승격하고 공개 주소가 같은 ID를 가리키는 것을 확인했다. [배포 기록](evidence/theme-actions-20261025/deployment.json)

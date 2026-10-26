@@ -1,0 +1,22 @@
+{
+  "deployment": "dpl_A44Jo8PNNeqWJiKGCYfr3ypkFRNr",
+  "commit": "e85dd84d05941d579e24cc4a12c0b0525efaff77",
+  "checks": [
+    {
+      "category": "general",
+      "count": 120,
+      "positive": 42,
+      "unknown": 78,
+      "example": "26766751",
+      "allFlagsPositiveOrAbsent": true
+    },
+    {
+      "category": "bid",
+      "count": 120,
+      "positive": 117,
+      "unknown": 3,
+      "example": "212006",
+      "allFlagsPositiveOrAbsent": true
+    }
+  ]
+}

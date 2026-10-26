@@ -3,6 +3,10 @@
 대상: **Miro's projects / dongguk-notice-service** (`prj_rckTDgOGtnCHXxnDm1g5OOl2Kb3o`).
 운영 주소: https://dongguk-notice-service.vercel.app
 
+## 2026-10-26 커스텀 컨트롤·첨부 표시 후속 배포
+
+현재 UI 배포는 `dpl_FBVG4GZHcoHcmgfWMDWs6Ry3pkMw`(소스 `31f50bc`)이고 Rust는 `dpl_A44Jo8PNNeqWJiKGCYfr3ypkFRNr`(소스 `e85dd84`)다. Figma에서 만든 아이콘 18종, 공통 선택창, 첨부 배지·개수·이동을 적용했다. 준비/운영 HTTP 각 25개, Node 68개·Rust 13개·통합 8개 검사와 320px 운영 화면을 확인했다. [후속 변경과 증거](CUSTOM_CONTROLS_20261026_KO.md). 아래 ID는 이전 배포 단계의 기록이다.
+
 ## 2026-10-26 테마·상단 동작 UI 운영 승격
 
 - 최종 배포 `dpl_FSKo8koFTcWktbqttPnUYQXkP7XG`, 커밋 `c0e308f998e05980e1a1575f311babf07d20ee46`, production·READY·`icn1`. 준비 배포를 검사한 뒤 MCP로 같은 ID를 승격했고 공개 주소의 배포 조회와 별칭 연결을 확인했다. [배포 메타데이터](evidence/theme-actions-20261025/deployment.json)

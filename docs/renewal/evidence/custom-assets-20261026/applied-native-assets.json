@@ -1,0 +1,20 @@
+{
+  "method": "Native Figma PNG exports copied byte-for-byte; ICO container packs the original 16/32 PNGs without pixel changes.",
+  "assets": [
+    {
+      "file": "public/icon-192.png",
+      "bytes": 2870,
+      "sha256": "b3129e2ab56ee969146996333a85eb707cd58a7ebbaf5432b90c9cfc820719bc"
+    },
+    {
+      "file": "public/badge-72.png",
+      "bytes": 942,
+      "sha256": "4d03968cf6cb53c084e3047f8541a10b67c9c3c80ccc420af4c616d432c94f4f"
+    },
+    {
+      "file": "src/app/favicon.ico",
+      "bytes": 1092,
+      "sha256": "175fdcd2c2c114298c2eaf41821033c88e751ccfad1614d716069f09ccd0430f"
+    }
+  ]
+}

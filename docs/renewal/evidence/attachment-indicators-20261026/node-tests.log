@@ -1,0 +1,24 @@
+(node:34356) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/miro/Developer/dongguk_notice_service/src/lib/RequestSecurity.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/miro/Developer/dongguk_notice_service/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ real university attachment markup with a comma in the filename yields one usable download URL (37.782458ms)
+✔ upstream failure produces failing list and detail responses instead of successful empty content (13.725959ms)
+✔ missing board or detail markup fails while an actual empty board remains a valid empty result (11.652667ms)
+✔ list responds with summaries without waiting for any notice detail and allows short shared caching (2.121ms)
+✔ selected notice detail retains content and attachments with a five-minute shared cache (2.718083ms)
+✔ list attachment indicators require an explicit official marker and never fetch details (12.377667ms)
+✔ parallel list pages preserve board order, pinned deduplication and the requested limit (34.415875ms)
+✔ prefetched pages after a completed list do not turn a valid result into an upstream failure (10.42675ms)
+✔ all ten captured official boards preserve category, source host and one-board requests (70.918291ms)
+✔ category selection reaches list and detail without accepting arbitrary or repeated categories (3.5585ms)
+✔ bid detail resolves real relative attachments against the verified bid host (9.147333ms)
+✔ Node and Rust category allowlists remain identical (0.548917ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 457.544125

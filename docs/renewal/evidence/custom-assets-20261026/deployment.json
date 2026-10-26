@@ -1,0 +1,15 @@
+{
+  "deploymentId": "dpl_FBVG4GZHcoHcmgfWMDWs6Ry3pkMw",
+  "url": "dongguk-notice-service-gbtqx04c3-miros-projects-2a08ca58.vercel.app",
+  "project": {
+    "id": "prj_rckTDgOGtnCHXxnDm1g5OOl2Kb3o",
+    "name": "dongguk-notice-service",
+    "framework": "nextjs"
+  },
+  "commit": "31f50bc6d24cc8ead80efd6eca3bce4f837fab41",
+  "target": "production",
+  "state": "READY",
+  "productionUrl": "https://dongguk-notice-service.vercel.app",
+  "rustDeploymentId": "dpl_A44Jo8PNNeqWJiKGCYfr3ypkFRNr",
+  "rustCommit": "e85dd84d05941d579e24cc4a12c0b0525efaff77"
+}

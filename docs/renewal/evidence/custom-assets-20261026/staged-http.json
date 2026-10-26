@@ -1,0 +1,191 @@
+{
+  "checkedAt": "2026-10-26T12:04:19.033Z",
+  "deployment": "https://dongguk-notice-service-gbtqx04c3-miros-projects-2a08ca58.vercel.app",
+  "mode": "staged",
+  "checks": 25,
+  "listCount": 120,
+  "positiveIndicators": 42,
+  "actualAttachment": {
+    "id": "26766751",
+    "count": 1,
+    "name": "[양식] 2026 루트업 프로젝트 신청서_팀명.hwp",
+    "bytes": 65536
+  },
+  "observations": [
+    {
+      "label": "home",
+      "path": "/",
+      "status": 200,
+      "bytes": 8175,
+      "sha256": "ef4b42a2c949aaae64a728de303df1a7ef5712fad21a4edb533f239f33efb857"
+    },
+    {
+      "label": "list",
+      "path": "/api/scrape?category=general",
+      "status": 200,
+      "bytes": 29523,
+      "sha256": "c898258f25ed15ab4f9ced7ec0a35404a697be311b5fd9a49bc96b554257710e"
+    },
+    {
+      "label": "detail",
+      "path": "/api/scrape/26766751?category=general",
+      "status": 200,
+      "bytes": 3173,
+      "sha256": "24b191de44e42f8afc942289dafd7ab977b98fdabef4c93ca4a6682eb265b59a"
+    },
+    {
+      "label": "attachment",
+      "path": "/api/attachment?url=https%3A%2F%2Fwww.dongguk.edu%2Fcmmn%2FfileDown.do%3Ffilename%3D%255B%25EC%2596%2591%25EC%258B%259D%255D%2B2026%2B%25EB%25A3%25A8%25ED%258A%25B8%25EC%2597%2585%2B%25ED%2594%2584%25EB%25A1%259C%25EC%25A0%259D%25ED%258A%25B8%2B%25EC%258B%25A0%25EC%25B2%25AD%25EC%2584%259C_%25ED%258C%2580%25EB%25AA%2585.hwp%26filepath%3D%252Ffiles%252Farticle%252FGENERALNOTICES%252F26766751%252F%26filerealname%3D6484738C2A52486790CFCD08AF8709DC.hwp&name=%5B%EC%96%91%EC%8B%9D%5D+2026+%EB%A3%A8%ED%8A%B8%EC%97%85+%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8+%EC%8B%A0%EC%B2%AD%EC%84%9C_%ED%8C%80%EB%AA%85.hwp",
+      "status": 200,
+      "bytes": 65536,
+      "sha256": "ad2ab9599012b27388f1b4e5ab7359dd9b711e985e7e8c7c2b0d9b4df9f047bd"
+    },
+    {
+      "label": "refresh",
+      "path": "/renewal/controls/refresh.svg",
+      "status": 200,
+      "bytes": 708,
+      "sha256": "a993d372ea82576e691817122d989ed3ff931eee31425cccd9a3eb604a8b9ffa"
+    },
+    {
+      "label": "bell",
+      "path": "/renewal/controls/bell.svg",
+      "status": 200,
+      "bytes": 700,
+      "sha256": "1aaecebf7f449408b02e8422cd5ca69b5c37154c027078295f367cdb1c988fa3"
+    },
+    {
+      "label": "globe",
+      "path": "/renewal/controls/globe.svg",
+      "status": 200,
+      "bytes": 477,
+      "sha256": "aa08114627441d0a458e786671be2bd19f9bcd6f9dd3bdb59c8fb308b3a7dc9c"
+    },
+    {
+      "label": "chevron",
+      "path": "/renewal/controls/chevron.svg",
+      "status": 200,
+      "bytes": 223,
+      "sha256": "82bbbf2f2c48b44887b42b2dea5aa98e831f9d5690d3352708d358b877e0c3e7"
+    },
+    {
+      "label": "file",
+      "path": "/renewal/controls/file.svg",
+      "status": 200,
+      "bytes": 634,
+      "sha256": "806369beed3c433774773a89c20882609201b207f195cdfa137641d0d304200b"
+    },
+    {
+      "label": "download",
+      "path": "/renewal/controls/download.svg",
+      "status": 200,
+      "bytes": 455,
+      "sha256": "0a9a0900650018d6287bfd0694be3ad12a10db1471676c8ad01fcfe88f033090"
+    },
+    {
+      "label": "calendar",
+      "path": "/renewal/controls/calendar.svg",
+      "status": 200,
+      "bytes": 598,
+      "sha256": "91ddc99b390e66ca825fc14e1dc66003994f740dd0feb3b2a9bf62e568997661"
+    },
+    {
+      "label": "external",
+      "path": "/renewal/controls/external.svg",
+      "status": 200,
+      "bytes": 638,
+      "sha256": "0ac26f5dbc8f704b38f6c06ae5862fb50125985b9dba6f8f1921d11b4ef61cc4"
+    },
+    {
+      "label": "back",
+      "path": "/renewal/controls/back.svg",
+      "status": 200,
+      "bytes": 269,
+      "sha256": "44eb7a995fb6067cc44ecf78ba61678f94094b13ac537971fa429e7a02e617cc"
+    },
+    {
+      "label": "sun",
+      "path": "/renewal/controls/sun.svg",
+      "status": 200,
+      "bytes": 646,
+      "sha256": "e8707b3091952e4518c43de530db4e987810abc653fba8be1f2bb30b48748d42"
+    },
+    {
+      "label": "moon",
+      "path": "/renewal/controls/moon.svg",
+      "status": 200,
+      "bytes": 773,
+      "sha256": "766dc9e11fbf7021c16bd8e1d67e502f6e0a00ebbee3970639c4b18f717ef75c"
+    },
+    {
+      "label": "system",
+      "path": "/renewal/controls/system.svg",
+      "status": 200,
+      "bytes": 510,
+      "sha256": "baf508fb3125305118699af4a8247a6b18c63b741a9fe46daf568dd13370ac03"
+    },
+    {
+      "label": "check",
+      "path": "/renewal/controls/check.svg",
+      "status": 200,
+      "bytes": 244,
+      "sha256": "a8a15a45a33f3715dda98fe324bb2bfe69ef2bb12cedc4c2bf02bbb02acfb64c"
+    },
+    {
+      "label": "close",
+      "path": "/renewal/controls/close.svg",
+      "status": 200,
+      "bytes": 225,
+      "sha256": "50e02d06e02d4a28e863f5200a0f1ef362dd0349ea550f2734cb35997cb00a4e"
+    },
+    {
+      "label": "utensils",
+      "path": "/renewal/controls/utensils.svg",
+      "status": 200,
+      "bytes": 297,
+      "sha256": "fe9fa683b6434884e1c5a552792fa9cb18397dad745eeb131ac4a2fb63860964"
+    },
+    {
+      "label": "attachment",
+      "path": "/renewal/controls/attachment.svg",
+      "status": 200,
+      "bytes": 781,
+      "sha256": "8f3b46aa57f5e2e5951e822fc63de6e16aa48c230614cbe87d4b6f35602481d4"
+    },
+    {
+      "label": "info",
+      "path": "/renewal/controls/info.svg",
+      "status": 200,
+      "bytes": 449,
+      "sha256": "7dd4351566169cce9006bb943d86d7a733e35def625a93cb1128ea6fd8bb3f50"
+    },
+    {
+      "label": "warning",
+      "path": "/renewal/controls/warning.svg",
+      "status": 200,
+      "bytes": 360,
+      "sha256": "e9184dcc03d7ee8ec99fe4e1f8432ab587f334b814e5567952c1493a017ea50c"
+    },
+    {
+      "label": "icon-192-png",
+      "path": "/icon-192.png",
+      "status": 200,
+      "bytes": 2870,
+      "sha256": "b3129e2ab56ee969146996333a85eb707cd58a7ebbaf5432b90c9cfc820719bc"
+    },
+    {
+      "label": "badge-72-png",
+      "path": "/badge-72.png",
+      "status": 200,
+      "bytes": 942,
+      "sha256": "4d03968cf6cb53c084e3047f8541a10b67c9c3c80ccc420af4c616d432c94f4f"
+    },
+    {
+      "label": "favicon-ico",
+      "path": "/favicon.ico",
+      "status": 200,
+      "bytes": 1092,
+      "sha256": "175fdcd2c2c114298c2eaf41821033c88e751ccfad1614d716069f09ccd0430f"
+    }
+  ]
+}

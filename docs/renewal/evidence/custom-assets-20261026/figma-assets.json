@@ -1,0 +1,827 @@
+{
+  "date": "2026-10-26",
+  "fileKey": "EpPPumw1rAiFW8B5bWLxG3",
+  "sessionId": "25a25b8f-64d3-4441-8eaf-596542ee8fe1",
+  "page": "94:1135",
+  "review": "94:1353",
+  "figmaUrl": "https://www.figma.com/design/EpPPumw1rAiFW8B5bWLxG3?node-id=94-1353",
+  "icons": [
+    {
+      "name": "refresh",
+      "nodeId": "94:1141",
+      "width": 20,
+      "height": 20,
+      "path": "public/renewal/controls/refresh.svg",
+      "sourceSvg": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 20 20\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n<path d=\"M15.8 7.10001C15.188 5.87032 14.1726 4.88785 12.9234 4.31668C11.6743 3.74551 10.2669 3.62024 8.93653 3.96179C7.60611 4.30333 6.43316 5.09101 5.61358 6.19327C4.79401 7.29553 4.37744 8.64561 4.43346 10.018C4.48948 11.3904 5.01469 12.7021 5.92136 13.7339C6.82804 14.7657 8.06128 15.4552 9.41511 15.6871C10.7689 15.9191 12.1614 15.6796 13.3598 15.0085C14.5583 14.3374 15.4903 13.2755 16 12\" stroke=\"#111111\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n<path d=\"M15.8 3.8V7.6H12\" stroke=\"#111111\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n</svg>\n"
+    },
+    {
+      "name": "bell",
+      "nodeId": "94:1145",
+      "width": 20,
+      "height": 20,
+      "path": "public/renewal/controls/bell.svg",
+      "sourceSvg": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 20 20\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n<path d=\"M5.00001 8C5.00001 6.67392 5.52679 5.40215 6.46447 4.46447C7.40215 3.52678 8.67392 3 10 3C11.3261 3 12.5979 3.52678 13.5355 4.46447C14.4732 5.40215 15 6.67392 15 8V12L16.4 14H3.60001L5.00001 12V8Z\" stroke=\"#111111\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n<path d=\"M8.2 16C8.36377 16.3381 8.61947 16.6233 8.93782 16.8229C9.25617 17.0224 9.62428 17.1282 10 17.1282C10.3757 17.1282 10.7438 17.0224 11.0622 16.8229C11.3805 16.6233 11.6362 16.3381 11.8 16M10 1.8V2.9\" stroke=\"#111111\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n</svg>\n"
+    },
+    {
+      "name": "globe",
+      "nodeId": "94:1149",
+      "width": 20,
+      "height": 20,
+      "path": "public/renewal/controls/globe.svg",
+      "sourceSvg": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 20 20\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n<path d=\"M10 17C13.866 17 17 13.866 17 10C17 6.13401 13.866 3 10 3C6.13401 3 3 6.13401 3 10C3 13.866 6.13401 17 10 17Z\" stroke=\"#111111\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n<path d=\"M3 10H17M10 3C12.7 6.4 12.7 13.6 10 17C7.3 13.6 7.3 6.4 10 3Z\" stroke=\"#111111\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n</svg>\n"
+    },
+    {
+      "name": "chevron",
+      "nodeId": "94:1152",
+      "width": 12,
+      "height": 12,
+      "path": "public/renewal/controls/chevron.svg",
+      "sourceSvg": "<svg width=\"12\" height=\"12\" viewBox=\"0 0 12 12\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n<path d=\"M3 4.5L6 7.5L9 4.5\" stroke=\"#111111\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n</svg>\n"
+    },
+    {
+      "name": "file",
+      "nodeId": "94:1156",
+      "width": 20,
+      "height": 20,
+      "path": "public/renewal/controls/file.svg",
+      "sourceSvg": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 20 20\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n<path d=\"M11.5 2.8H4.99999C4.68173 2.8 4.3765 2.92643 4.15146 3.15147C3.92642 3.37652 3.79999 3.68174 3.79999 4V16C3.79999 16.3183 3.92642 16.6235 4.15146 16.8485C4.3765 17.0736 4.68173 17.2 4.99999 17.2H15C15.3182 17.2 15.6235 17.0736 15.8485 16.8485C16.0736 16.6235 16.2 16.3183 16.2 16V7.5L11.5 2.8Z\" stroke=\"#111111\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n<path d=\"M11.5 2.8V7.5H16.2M7 11H13M7 14H11\" stroke=\"#111111\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n</svg>\n"
+    },
+    {
+      "name": "download",
+      "nodeId": "94:1159",
+      "width": 20,
+      "height": 20,
+      "path": "public/renewal/controls/download.svg",
+      "sourceSvg": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 20 20\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n<path d=\"M9.99999 2.8V12.2M13.5 8.7L9.99999 12.2L6.49999 8.7M3.79999 13.6V16.2C3.79999 16.5183 3.92642 16.8235 4.15146 17.0485C4.3765 17.2736 4.68173 17.4 4.99999 17.4H15C15.3182 17.4 15.6235 17.2736 15.8485 17.0485C16.0736 16.8235 16.2 16.5183 16.2 16.2V13.6\" stroke=\"#111111\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n</svg>\n"
+    },
+    {
+      "name": "calendar",
+      "nodeId": "94:1163",
+      "width": 20,
+      "height": 20,
+      "path": "public/renewal/controls/calendar.svg",
+      "sourceSvg": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 20 20\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n<path d=\"M15 4.39999H5.00001C4.0059 4.39999 3.20001 5.20588 3.20001 6.19999V15.2C3.20001 16.1941 4.0059 17 5.00001 17H15C15.9941 17 16.8 16.1941 16.8 15.2V6.19999C16.8 5.20588 15.9941 4.39999 15 4.39999Z\" stroke=\"#111111\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n<path d=\"M6.60001 2.8V6.2M13.4 2.8V6.2M3.20001 8.2H16.8M7.00001 11.2H9.00001M11 11.2H13M7.00001 14H9.00001\" stroke=\"#111111\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n</svg>\n"
+    },
+    {
+      "name": "external",
+      "nodeId": "94:1167",
+      "width": 20,
+      "height": 20,
+      "path": "public/renewal/controls/external.svg",
+      "sourceSvg": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 20 20\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n<path d=\"M10.3 3.2H16.8V9.7M16.5 3.5L8.20001 11.8\" stroke=\"#111111\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n<path d=\"M7.00001 4.2H4.60001C4.22871 4.2 3.87261 4.3475 3.61006 4.61005C3.34751 4.8726 3.20001 5.22869 3.20001 5.6V15.4C3.20001 15.7713 3.34751 16.1274 3.61006 16.3899C3.87261 16.6525 4.22871 16.8 4.60001 16.8H14.4C14.7713 16.8 15.1274 16.6525 15.39 16.3899C15.6525 16.1274 15.8 15.7713 15.8 15.4V13\" stroke=\"#111111\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n</svg>\n"
+    },
+    {
+      "name": "back",
+      "nodeId": "94:1170",
+      "width": 20,
+      "height": 20,
+      "path": "public/renewal/controls/back.svg",
+      "sourceSvg": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 20 20\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n<path d=\"M8.39999 4.39999L2.79999 9.99999L8.39999 15.6M2.99999 9.99999H17\" stroke=\"#111111\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n</svg>\n"
+    },
+    {
+      "name": "sun",
+      "nodeId": "94:1174",
+      "width": 20,
+      "height": 20,
+      "path": "public/renewal/controls/sun.svg",
+      "sourceSvg": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 20 20\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n<path d=\"M10 13.3C11.8226 13.3 13.3 11.8225 13.3 10C13.3 8.17746 11.8226 6.7 10 6.7C8.17747 6.7 6.70001 8.17746 6.70001 10C6.70001 11.8225 8.17747 13.3 10 13.3Z\" stroke=\"#111111\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n<path d=\"M9.99999 1.89999V3.49999M9.99999 16.5V18.1M1.89999 9.99999H3.49999M16.5 9.99999H18.1M4.29999 4.29999L5.39999 5.39999M14.6 14.6L15.7 15.7M4.29999 15.7L5.39999 14.6M14.6 5.39999L15.7 4.29999\" stroke=\"#111111\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n</svg>\n"
+    },
+    {
+      "name": "moon",
+      "nodeId": "94:1177",
+      "width": 20,
+      "height": 20,
+      "path": "public/renewal/controls/moon.svg",
+      "sourceSvg": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 20 20\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n<path d=\"M16.7 11.9C15.5122 12.1945 14.2685 12.177 13.0895 11.8492C11.9105 11.5214 10.8362 10.8944 9.97088 10.0291C9.10557 9.16382 8.4786 8.08954 8.1508 6.91052C7.82301 5.7315 7.80551 4.48778 8.10001 3.3C6.87937 3.60265 5.76102 4.22409 4.85934 5.10075C3.95766 5.97741 3.30501 7.07784 2.96814 8.28949C2.63127 9.50113 2.62227 10.7805 2.94206 11.9968C3.26186 13.213 3.89896 14.3225 4.78822 15.2118C5.67748 16.1011 6.78698 16.7382 8.00324 17.058C9.2195 17.3777 10.4989 17.3687 11.7105 17.0319C12.9222 16.695 14.0226 16.0424 14.8993 15.1407C15.7759 14.239 16.3974 13.1206 16.7 11.9Z\" stroke=\"#111111\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n</svg>\n"
+    },
+    {
+      "name": "system",
+      "nodeId": "94:1181",
+      "width": 20,
+      "height": 20,
+      "path": "public/renewal/controls/system.svg",
+      "sourceSvg": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 20 20\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n<path d=\"M15.6 3.5H4.40001C3.46113 3.5 2.70001 4.26112 2.70001 5.2V12.3C2.70001 13.2389 3.46113 14 4.40001 14H15.6C16.5389 14 17.3 13.2389 17.3 12.3V5.2C17.3 4.26112 16.5389 3.5 15.6 3.5Z\" stroke=\"#111111\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n<path d=\"M10 14V17M6.70001 17H13.3\" stroke=\"#111111\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n</svg>\n"
+    },
+    {
+      "name": "check",
+      "nodeId": "94:1184",
+      "width": 20,
+      "height": 20,
+      "path": "public/renewal/controls/check.svg",
+      "sourceSvg": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 20 20\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n<path d=\"M4.29999 10.1L8.09999 13.9L15.7 6.10001\" stroke=\"#111111\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n</svg>\n"
+    },
+    {
+      "name": "close",
+      "nodeId": "94:1187",
+      "width": 20,
+      "height": 20,
+      "path": "public/renewal/controls/close.svg",
+      "sourceSvg": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 20 20\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n<path d=\"M5 5L15 15M15 5L5 15\" stroke=\"#111111\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n</svg>\n"
+    },
+    {
+      "name": "utensils",
+      "nodeId": "94:1190",
+      "width": 20,
+      "height": 20,
+      "path": "public/renewal/controls/utensils.svg",
+      "sourceSvg": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 20 20\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n<path d=\"M4 2.8V6.9C4 8.7 8.2 8.7 8.2 6.9V2.8M6.1 2.8V17.2M15.7 17.2V2.8C12.9 4.1 11.9 7 11.9 10H15.7\" stroke=\"#111111\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n</svg>\n"
+    },
+    {
+      "name": "attachment",
+      "nodeId": "94:1193",
+      "width": 20,
+      "height": 20,
+      "path": "public/renewal/controls/attachment.svg",
+      "sourceSvg": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 20 20\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n<path d=\"M7.40001 11.9L12.4 6.9C12.7978 6.50217 13.3374 6.27868 13.9 6.27868C14.4626 6.27868 15.0022 6.50217 15.4 6.9C15.7978 7.29782 16.0213 7.83739 16.0213 8.4C16.0213 8.96261 15.7978 9.50217 15.4 9.9L9.20001 16.1C8.5237 16.7763 7.60644 17.1562 6.65001 17.1562C5.69357 17.1562 4.77631 16.7763 4.10001 16.1C3.4237 15.4237 3.04376 14.5064 3.04376 13.55C3.04376 12.5936 3.4237 11.6763 4.10001 11L11.4 3.7C11.6607 3.43392 11.9719 3.22253 12.3153 3.07823C12.6587 2.93392 13.0275 2.85959 13.4 2.85959C13.7725 2.85959 14.1413 2.93392 14.4847 3.07823C14.8281 3.22253 15.1393 3.43392 15.4 3.7\" stroke=\"#111111\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n</svg>\n"
+    },
+    {
+      "name": "info",
+      "nodeId": "96:1416",
+      "width": 20,
+      "height": 20,
+      "path": "public/renewal/controls/info.svg",
+      "sourceSvg": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 20 20\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n<path d=\"M10 17C13.866 17 17 13.866 17 10C17 6.13401 13.866 3 10 3C6.13401 3 3 6.13401 3 10C3 13.866 6.13401 17 10 17Z\" stroke=\"#111111\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n<path d=\"M10 9.39999V13.5M10 6.39999H10.01\" stroke=\"#111111\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n</svg>\n"
+    },
+    {
+      "name": "warning",
+      "nodeId": "96:1420",
+      "width": 20,
+      "height": 20,
+      "path": "public/renewal/controls/warning.svg",
+      "sourceSvg": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 20 20\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n<path d=\"M10 2.8L18 16.6H2L10 2.8Z\" stroke=\"#111111\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n<path d=\"M10 7.10001V11.9M10 14H10.01\" stroke=\"#111111\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n</svg>\n"
+    }
+  ],
+  "iconBackgroundTransparent": true,
+  "svgNormalization": "Replace Figma's monochrome #111111 with currentColor; geometry unchanged. External SVG currentColor is consumed as alpha mask; CSS background-color supplies inherited text color.",
+  "badge": {
+    "nodeId": "96:1437",
+    "width": 72,
+    "height": 72,
+    "path": "docs/renewal/evidence/custom-assets-20261026/badge-72-candidate.png",
+    "type": "Figma native transparent white bell PNG",
+    "productionApplied": false
+  },
+  "structure": {
+    "page": "94:1135",
+    "review": "94:1353",
+    "reviewBounds": {
+      "x": 900,
+      "y": 64,
+      "w": 900,
+      "h": 936
+    },
+    "componentSets": [
+      {
+        "id": "94:1194",
+        "name": "DGN/Custom Icon",
+        "variants": 18,
+        "properties": {
+          "Name": {
+            "type": "VARIANT",
+            "defaultValue": "refresh",
+            "variantOptions": [
+              "refresh",
+              "bell",
+              "globe",
+              "chevron",
+              "file",
+              "download",
+              "calendar",
+              "external",
+              "back",
+              "sun",
+              "moon",
+              "system",
+              "check",
+              "close",
+              "utensils",
+              "attachment",
+              "info",
+              "warning"
+            ]
+          }
+        }
+      },
+      {
+        "id": "94:1329",
+        "name": "DGN/Custom Icon button",
+        "variants": 8,
+        "properties": {
+          "Icon#94:24": {
+            "type": "INSTANCE_SWAP",
+            "defaultValue": "94:1181",
+            "preferredValues": []
+          },
+          "Theme": {
+            "type": "VARIANT",
+            "defaultValue": "Light",
+            "variantOptions": [
+              "Light",
+              "Dark"
+            ]
+          },
+          "State": {
+            "type": "VARIANT",
+            "defaultValue": "Default",
+            "variantOptions": [
+              "Default",
+              "Selected",
+              "Focus",
+              "Disabled"
+            ]
+          }
+        }
+      },
+      {
+        "id": "94:1330",
+        "name": "DGN/Custom Select option",
+        "variants": 8,
+        "properties": {
+          "Label#94:25": {
+            "type": "TEXT",
+            "defaultValue": "라이트"
+          },
+          "Theme": {
+            "type": "VARIANT",
+            "defaultValue": "Light",
+            "variantOptions": [
+              "Light",
+              "Dark"
+            ]
+          },
+          "State": {
+            "type": "VARIANT",
+            "defaultValue": "Default",
+            "variantOptions": [
+              "Default",
+              "Selected",
+              "Focus",
+              "Disabled"
+            ]
+          }
+        }
+      },
+      {
+        "id": "94:1331",
+        "name": "DGN/Custom Select trigger",
+        "variants": 8,
+        "properties": {
+          "Label#94:26": {
+            "type": "TEXT",
+            "defaultValue": "일반공지"
+          },
+          "Theme": {
+            "type": "VARIANT",
+            "defaultValue": "Light",
+            "variantOptions": [
+              "Light",
+              "Dark"
+            ]
+          },
+          "State": {
+            "type": "VARIANT",
+            "defaultValue": "Default",
+            "variantOptions": [
+              "Default",
+              "Selected",
+              "Focus",
+              "Disabled"
+            ]
+          }
+        }
+      },
+      {
+        "id": "94:1352",
+        "name": "DGN/Attachment indicator",
+        "variants": 4,
+        "properties": {
+          "Label#94:31": {
+            "type": "TEXT",
+            "defaultValue": "첨부"
+          },
+          "Theme": {
+            "type": "VARIANT",
+            "defaultValue": "Light",
+            "variantOptions": [
+              "Light",
+              "Dark"
+            ]
+          },
+          "Kind": {
+            "type": "VARIANT",
+            "defaultValue": "Presence",
+            "variantOptions": [
+              "Presence",
+              "Count"
+            ]
+          }
+        }
+      }
+    ],
+    "newVariables": [
+      {
+        "id": "VariableID:94:1136",
+        "name": "color/icon",
+        "scopes": [
+          "SHAPE_FILL",
+          "STROKE_COLOR"
+        ],
+        "syntax": {
+          "WEB": "var(--foreground)"
+        },
+        "values": {
+          "4:0": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:4:7"
+          },
+          "30:0": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:4:7"
+          }
+        }
+      },
+      {
+        "id": "VariableID:94:1137",
+        "name": "color/control accent",
+        "scopes": [
+          "SHAPE_FILL",
+          "TEXT_FILL",
+          "STROKE_COLOR"
+        ],
+        "syntax": {
+          "WEB": "var(--accent-text)"
+        },
+        "values": {
+          "4:0": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:30:484"
+          },
+          "30:0": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:30:484"
+          }
+        }
+      }
+    ],
+    "bindings": [
+      {
+        "id": "94:1329",
+        "representative": "94:1195",
+        "boundVariables": {
+          "topLeftRadius": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:4:25"
+          },
+          "topRightRadius": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:4:25"
+          },
+          "bottomLeftRadius": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:4:25"
+          },
+          "bottomRightRadius": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:4:25"
+          },
+          "fills": [
+            {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:4:4"
+            }
+          ]
+        },
+        "text": []
+      },
+      {
+        "id": "94:1330",
+        "representative": "94:1200",
+        "boundVariables": {
+          "itemSpacing": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:4:18"
+          },
+          "paddingLeft": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:4:19"
+          },
+          "paddingTop": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:4:18"
+          },
+          "paddingRight": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:4:19"
+          },
+          "paddingBottom": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:4:18"
+          },
+          "topLeftRadius": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:4:25"
+          },
+          "topRightRadius": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:4:25"
+          },
+          "bottomLeftRadius": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:4:25"
+          },
+          "bottomRightRadius": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:4:25"
+          },
+          "fills": [
+            {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:4:4"
+            }
+          ]
+        },
+        "text": [
+          {
+            "id": "94:1205",
+            "style": "S:c3fdce93edec1d6a83af11d29697b694fa2a8aae,",
+            "bound": {
+              "fills": [
+                {
+                  "type": "VARIABLE_ALIAS",
+                  "id": "VariableID:4:8"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "94:1331",
+        "representative": "94:1206",
+        "boundVariables": {
+          "itemSpacing": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:4:18"
+          },
+          "paddingLeft": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:4:19"
+          },
+          "paddingTop": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:4:18"
+          },
+          "paddingRight": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:4:19"
+          },
+          "paddingBottom": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:4:18"
+          },
+          "topLeftRadius": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:4:25"
+          },
+          "topRightRadius": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:4:25"
+          },
+          "bottomLeftRadius": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:4:25"
+          },
+          "bottomRightRadius": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:4:25"
+          },
+          "fills": [
+            {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:4:4"
+            }
+          ],
+          "strokes": [
+            {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:4:12"
+            }
+          ]
+        },
+        "text": [
+          {
+            "id": "94:1207",
+            "style": "S:c3fdce93edec1d6a83af11d29697b694fa2a8aae,",
+            "bound": {
+              "fills": [
+                {
+                  "type": "VARIABLE_ALIAS",
+                  "id": "VariableID:4:8"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "94:1352",
+        "representative": "94:1332",
+        "boundVariables": {
+          "itemSpacing": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:4:17"
+          },
+          "paddingLeft": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:4:18"
+          },
+          "paddingTop": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:4:17"
+          },
+          "paddingRight": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:4:18"
+          },
+          "paddingBottom": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:4:17"
+          },
+          "topLeftRadius": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:4:25"
+          },
+          "topRightRadius": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:4:25"
+          },
+          "bottomLeftRadius": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:4:25"
+          },
+          "bottomRightRadius": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:4:25"
+          },
+          "fills": [
+            {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:4:16"
+            }
+          ]
+        },
+        "text": [
+          {
+            "id": "94:1336",
+            "style": "S:99236e7ea79e7eb17715128d01411184cef08ddc,",
+            "bound": {
+              "fills": [
+                {
+                  "type": "VARIABLE_ALIAS",
+                  "id": "VariableID:94:1137"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "reviewInstanceCount": 94,
+    "iconTransparentBackground": true,
+    "iconVectorCount": 24,
+    "iconVariantCount": 18
+  },
+  "tokens": {
+    "radiusControl": 4,
+    "minHitArea": 44,
+    "optionGap": 8,
+    "optionPaddingInline": 12,
+    "popupPadding": 4,
+    "focusStroke": 2,
+    "borderStroke": 1,
+    "badgeIconSize": 16,
+    "badgeGap": 4,
+    "badgePaddingBlock": 4,
+    "badgePaddingInline": 8,
+    "selectedBackground": "var(--selected-bg)",
+    "selectedForeground": "var(--accent-text)",
+    "disabledOpacity": 0.45
+  },
+  "validation": {
+    "figmaReviewVisible": true,
+    "reviewModes": [
+      "Light",
+      "Dark"
+    ],
+    "states": [
+      "Default",
+      "Selected",
+      "Focus",
+      "Disabled"
+    ],
+    "sizeVariants": [
+      "20x20 icons",
+      "12x12 chevron",
+      "16x16 badge icon",
+      "72x72 native notification badge"
+    ],
+    "countBadgeLabelOverridden": true,
+    "allIconsRasterFree": true,
+    "svgXmlChecks": {
+      "count": 18,
+      "allTransparent": true,
+      "fixedCanvas": true,
+      "rasterFilterMaskScriptFree": true,
+      "currentColor": true,
+      "strokeWidth": 1.65
+    },
+    "badgePngChecks": {
+      "size": [
+        72,
+        72
+      ],
+      "cornerAlpha": 0,
+      "visiblePixels": 1159,
+      "whiteOnly": true
+    }
+  },
+  "assetChecksums": [
+    {
+      "name": "attachment",
+      "width": 20,
+      "height": 20,
+      "bytes": 781,
+      "sha256": "8f3b46aa57f5e2e5951e822fc63de6e16aa48c230614cbe87d4b6f35602481d4"
+    },
+    {
+      "name": "back",
+      "width": 20,
+      "height": 20,
+      "bytes": 269,
+      "sha256": "44eb7a995fb6067cc44ecf78ba61678f94094b13ac537971fa429e7a02e617cc"
+    },
+    {
+      "name": "bell",
+      "width": 20,
+      "height": 20,
+      "bytes": 700,
+      "sha256": "1aaecebf7f449408b02e8422cd5ca69b5c37154c027078295f367cdb1c988fa3"
+    },
+    {
+      "name": "calendar",
+      "width": 20,
+      "height": 20,
+      "bytes": 598,
+      "sha256": "91ddc99b390e66ca825fc14e1dc66003994f740dd0feb3b2a9bf62e568997661"
+    },
+    {
+      "name": "check",
+      "width": 20,
+      "height": 20,
+      "bytes": 244,
+      "sha256": "a8a15a45a33f3715dda98fe324bb2bfe69ef2bb12cedc4c2bf02bbb02acfb64c"
+    },
+    {
+      "name": "chevron",
+      "width": 12,
+      "height": 12,
+      "bytes": 223,
+      "sha256": "82bbbf2f2c48b44887b42b2dea5aa98e831f9d5690d3352708d358b877e0c3e7"
+    },
+    {
+      "name": "close",
+      "width": 20,
+      "height": 20,
+      "bytes": 225,
+      "sha256": "50e02d06e02d4a28e863f5200a0f1ef362dd0349ea550f2734cb35997cb00a4e"
+    },
+    {
+      "name": "download",
+      "width": 20,
+      "height": 20,
+      "bytes": 455,
+      "sha256": "0a9a0900650018d6287bfd0694be3ad12a10db1471676c8ad01fcfe88f033090"
+    },
+    {
+      "name": "external",
+      "width": 20,
+      "height": 20,
+      "bytes": 638,
+      "sha256": "0ac26f5dbc8f704b38f6c06ae5862fb50125985b9dba6f8f1921d11b4ef61cc4"
+    },
+    {
+      "name": "file",
+      "width": 20,
+      "height": 20,
+      "bytes": 634,
+      "sha256": "806369beed3c433774773a89c20882609201b207f195cdfa137641d0d304200b"
+    },
+    {
+      "name": "globe",
+      "width": 20,
+      "height": 20,
+      "bytes": 477,
+      "sha256": "aa08114627441d0a458e786671be2bd19f9bcd6f9dd3bdb59c8fb308b3a7dc9c"
+    },
+    {
+      "name": "info",
+      "width": 20,
+      "height": 20,
+      "bytes": 449,
+      "sha256": "7dd4351566169cce9006bb943d86d7a733e35def625a93cb1128ea6fd8bb3f50"
+    },
+    {
+      "name": "moon",
+      "width": 20,
+      "height": 20,
+      "bytes": 773,
+      "sha256": "766dc9e11fbf7021c16bd8e1d67e502f6e0a00ebbee3970639c4b18f717ef75c"
+    },
+    {
+      "name": "refresh",
+      "width": 20,
+      "height": 20,
+      "bytes": 708,
+      "sha256": "a993d372ea82576e691817122d989ed3ff931eee31425cccd9a3eb604a8b9ffa"
+    },
+    {
+      "name": "sun",
+      "width": 20,
+      "height": 20,
+      "bytes": 646,
+      "sha256": "e8707b3091952e4518c43de530db4e987810abc653fba8be1f2bb30b48748d42"
+    },
+    {
+      "name": "system",
+      "width": 20,
+      "height": 20,
+      "bytes": 510,
+      "sha256": "baf508fb3125305118699af4a8247a6b18c63b741a9fe46daf568dd13370ac03"
+    },
+    {
+      "name": "utensils",
+      "width": 20,
+      "height": 20,
+      "bytes": 297,
+      "sha256": "fe9fa683b6434884e1c5a552792fa9cb18397dad745eeb131ac4a2fb63860964"
+    },
+    {
+      "name": "warning",
+      "width": 20,
+      "height": 20,
+      "bytes": 360,
+      "sha256": "e9184dcc03d7ee8ec99fe4e1f8432ab587f334b814e5567952c1493a017ea50c"
+    }
+  ],
+  "nativeIconExports": {
+    "metadata": "native-icon-exports.json",
+    "images": [
+      {
+        "name": "notification-icon-192-candidate.png",
+        "nodeId": "98:1428",
+        "width": 192,
+        "height": 192,
+        "format": "PNG",
+        "corners": [
+          246,
+          246,
+          244,
+          255
+        ],
+        "opaque": true,
+        "sha256": "b3129e2ab56ee969146996333a85eb707cd58a7ebbaf5432b90c9cfc820719bc"
+      },
+      {
+        "name": "favicon-32-candidate.png",
+        "nodeId": "98:1433",
+        "width": 32,
+        "height": 32,
+        "format": "PNG",
+        "corners": [
+          246,
+          246,
+          244,
+          255
+        ],
+        "opaque": true,
+        "sha256": "e036a87f10d32f9502773799830839b72b810280ee4ad6719d6810589e3c6cae"
+      },
+      {
+        "name": "favicon-16-candidate.png",
+        "nodeId": "98:1438",
+        "width": 16,
+        "height": 16,
+        "format": "PNG",
+        "corners": [
+          246,
+          246,
+          244,
+          255
+        ],
+        "opaque": true,
+        "sha256": "7ebdd555f0eb7ae3a5ec6941ecd6df09636f46657671b419fead3d4a9fd38756"
+      }
+    ],
+    "productionApplied": false
+  }
+}

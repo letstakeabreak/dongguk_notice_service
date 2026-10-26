@@ -1,0 +1,138 @@
+{
+  "checkedAt": "2026-10-26T07:22:55.828Z",
+  "method": "fixed HTTPS list GET only; no detail or push requests",
+  "sources": [
+    {
+      "key": "general",
+      "url": "https://www.dongguk.edu/article/GENERALNOTICES/list?pageIndex=1",
+      "status": 200,
+      "bytes": 94442,
+      "rows": 16,
+      "positive": [
+        {
+          "id": "26766751",
+          "marker": "<span class=\"file\" title=\"첨부파일 있음\"></span>"
+        },
+        {
+          "id": "26766745",
+          "marker": "<span class=\"file\" title=\"첨부파일 있음\"></span>"
+        },
+        {
+          "id": "26766751",
+          "marker": "<span class=\"file\" title=\"첨부파일 있음\"></span>"
+        },
+        {
+          "id": "26766745",
+          "marker": "<span class=\"file\" title=\"첨부파일 있음\"></span>"
+        }
+      ],
+      "unknownCount": 12
+    },
+    {
+      "key": "academic",
+      "url": "https://www.dongguk.edu/article/HAKSANOTICE/list?pageIndex=1",
+      "status": 200,
+      "bytes": 95041,
+      "rows": 16,
+      "positive": [
+        {
+          "id": "26766752",
+          "marker": "<span class=\"file\" title=\"첨부파일 있음\"></span>"
+        },
+        {
+          "id": "26766629",
+          "marker": "<span class=\"file\" title=\"첨부파일 있음\"></span>"
+        },
+        {
+          "id": "26766372",
+          "marker": "<span class=\"file\" title=\"첨부파일 있음\"></span>"
+        },
+        {
+          "id": "26766752",
+          "marker": "<span class=\"file\" title=\"첨부파일 있음\"></span>"
+        },
+        {
+          "id": "26766743",
+          "marker": "<span class=\"file\" title=\"첨부파일 있음\"></span>"
+        },
+        {
+          "id": "26766739",
+          "marker": "<span class=\"file\" title=\"첨부파일 있음\"></span>"
+        },
+        {
+          "id": "26766738",
+          "marker": "<span class=\"file\" title=\"첨부파일 있음\"></span>"
+        },
+        {
+          "id": "26766737",
+          "marker": "<span class=\"file\" title=\"첨부파일 있음\"></span>"
+        },
+        {
+          "id": "26766710",
+          "marker": "<span class=\"file\" title=\"첨부파일 있음\"></span>"
+        },
+        {
+          "id": "26766696",
+          "marker": "<span class=\"file\" title=\"첨부파일 있음\"></span>"
+        },
+        {
+          "id": "26766693",
+          "marker": "<span class=\"file\" title=\"첨부파일 있음\"></span>"
+        },
+        {
+          "id": "26766681",
+          "marker": "<span class=\"file\" title=\"첨부파일 있음\"></span>"
+        }
+      ],
+      "unknownCount": 4
+    },
+    {
+      "key": "bid",
+      "url": "https://gm.dongguk.edu/article/bid/list?pageIndex=1",
+      "status": 200,
+      "bytes": 59138,
+      "rows": 14,
+      "positive": [
+        {
+          "id": "212006",
+          "marker": "<span class=\"has_file\" title=\"첨부파일 있음\"></span>"
+        },
+        {
+          "id": "72545",
+          "marker": "<span class=\"has_file\" title=\"첨부파일 있음\"></span>"
+        },
+        {
+          "marker": "<span class=\"has_file\" title=\"첨부파일 있음\"></span>"
+        },
+        {
+          "marker": "<span class=\"has_file\" title=\"첨부파일 있음\"></span>"
+        },
+        {
+          "marker": "<span class=\"has_file\" title=\"첨부파일 있음\"></span>"
+        },
+        {
+          "marker": "<span class=\"has_file\" title=\"첨부파일 있음\"></span>"
+        },
+        {
+          "marker": "<span class=\"has_file\" title=\"첨부파일 있음\"></span>"
+        },
+        {
+          "marker": "<span class=\"has_file\" title=\"첨부파일 있음\"></span>"
+        },
+        {
+          "marker": "<span class=\"has_file\" title=\"첨부파일 있음\"></span>"
+        },
+        {
+          "marker": "<span class=\"has_file\" title=\"첨부파일 있음\"></span>"
+        },
+        {
+          "marker": "<span class=\"has_file\" title=\"첨부파일 있음\"></span>"
+        },
+        {
+          "marker": "<span class=\"has_file\" title=\"첨부파일 있음\"></span>"
+        }
+      ],
+      "unknownCount": 2
+    }
+  ]
+}

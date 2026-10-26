@@ -1,0 +1,58 @@
+{
+  "local": {
+    "listRows": 120,
+    "positiveBadges": 42,
+    "firstNotice": "26766751",
+    "actualFiles": 1,
+    "firstBadgeCountVerified": true,
+    "themeNavigationDoesNotCommit": true,
+    "themeEscapeCancelFocusReturn": true,
+    "themeCommitAndMaskColor": true,
+    "attachmentJumpFocusAndDownloadLink": true,
+    "viewport320": {
+      "headerControls44px": true,
+      "headerRight": 308,
+      "localePopupRight": 308,
+      "localeOptions44px": true,
+      "noOverflow": true
+    },
+    "vietnameseActionsWrap": true,
+    "japanesePopupFont": "Yu Gothic",
+    "categoryOptions": 10,
+    "categoryHomeEndTypeaheadWithoutCommit": true,
+    "themeTabCommitsAndMovesFocus": true,
+    "academic": {
+      "rows": 120,
+      "badges": 86
+    },
+    "mealOptions": 3,
+    "restaurantSelection": "상록원2층식당"
+  },
+  "screenshots": [],
+  "staged": {
+    "url": "https://dongguk-notice-service-gbtqx04c3-miros-projects-2a08ca58.vercel.app/",
+    "renderedComboboxes": 3,
+    "rows": 120,
+    "badges": 42,
+    "actualFiles": 1,
+    "categoryOptions": 10,
+    "darkTheme": true,
+    "maskUsesNewAssets": true
+  },
+  "production": {
+    "url": "https://dongguk-notice-service.vercel.app",
+    "deployment": "dpl_FBVG4GZHcoHcmgfWMDWs6Ry3pkMw",
+    "commit": "31f50bc6d24cc8ead80efd6eca3bce4f837fab41",
+    "actualFiles": 1,
+    "firstBadgeCountVerified": true,
+    "customThemeOptions": 3,
+    "iconsUseNewPath": true,
+    "consoleErrors": 0,
+    "viewport320": {
+      "controls44px": true,
+      "noOverflow": true,
+      "popupWithinViewport": true
+    },
+    "attachmentJumpFocusVerified": true
+  }
+}

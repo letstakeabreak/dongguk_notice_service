@@ -1,0 +1,90 @@
+{
+  "createdNodeIds": [
+    "98:1428",
+    "98:1429",
+    "I98:1429;94:1142",
+    "I98:1429;94:1143",
+    "I98:1429;94:1144",
+    "98:1433",
+    "I98:1433;98:1429",
+    "I98:1433;98:1429;94:1142",
+    "I98:1433;98:1429;94:1143",
+    "I98:1433;98:1429;94:1144",
+    "98:1438",
+    "I98:1438;98:1429",
+    "I98:1438;98:1429;94:1142",
+    "I98:1438;98:1429;94:1143",
+    "I98:1438;98:1429;94:1144"
+  ],
+  "images": [
+    {
+      "name": "notification-icon-192-candidate.png",
+      "nodeId": "98:1428",
+      "width": 192,
+      "height": 192
+    },
+    {
+      "name": "favicon-32-candidate.png",
+      "nodeId": "98:1433",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "name": "favicon-16-candidate.png",
+      "nodeId": "98:1438",
+      "width": 16,
+      "height": 16
+    }
+  ],
+  "bellNode": "94:1145",
+  "background": "#F6F6F4",
+  "foreground": "#F38D00",
+  "rounded": false,
+  "checks": [
+    {
+      "name": "notification-icon-192-candidate.png",
+      "nodeId": "98:1428",
+      "width": 192,
+      "height": 192,
+      "format": "PNG",
+      "corners": [
+        246,
+        246,
+        244,
+        255
+      ],
+      "opaque": true,
+      "sha256": "b3129e2ab56ee969146996333a85eb707cd58a7ebbaf5432b90c9cfc820719bc"
+    },
+    {
+      "name": "favicon-32-candidate.png",
+      "nodeId": "98:1433",
+      "width": 32,
+      "height": 32,
+      "format": "PNG",
+      "corners": [
+        246,
+        246,
+        244,
+        255
+      ],
+      "opaque": true,
+      "sha256": "e036a87f10d32f9502773799830839b72b810280ee4ad6719d6810589e3c6cae"
+    },
+    {
+      "name": "favicon-16-candidate.png",
+      "nodeId": "98:1438",
+      "width": 16,
+      "height": 16,
+      "format": "PNG",
+      "corners": [
+        246,
+        246,
+        244,
+        255
+      ],
+      "opaque": true,
+      "sha256": "7ebdd555f0eb7ae3a5ec6941ecd6df09636f46657671b419fead3d4a9fd38756"
+    }
+  ]
+}

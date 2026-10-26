@@ -6,6 +6,7 @@
 - 화면: Next.js 16.4 / React 19 / TypeScript. 데스크톱·태블릿 분할 화면과 모바일 목록·상세 전환.
 - UI 언어: 한국어·영어·일본어·중국어 간체·베트남어. 공지 원문은 한국어 유지.
 - 디자인 및 Figma: [디자인 기록](docs/renewal/DESIGN_KO.md)
+- 공통 UI 에셋·선택 메뉴·첨부파일 표시: [커스텀 컨트롤 기록](docs/renewal/CUSTOM_CONTROLS_20261026_KO.md)
 - 연꽃 아이콘 후보: [Figma 레이어·Icon Composer 원본·6개 외형](design/lotus-icon-20261026/README_KO.md). 운영 아이콘과 별도로 검토 중.
 
 ## 실행과 검증
