@@ -30,6 +30,17 @@ test('bid attachments accept only the verified host, download path and bid file 
     assert.equal((await response.arrayBuffer()).byteLength, 4);
 });
 
+test('Namsan meal PDFs accept only the verified dorm board directory and unambiguous file arguments', async () => {
+    const dorm = 'https://dorm.dongguk.edu/cmmn/fileDown.do?' + new URLSearchParams({ filename: '261026 주간메뉴표(수정).pdf', filepath: '/dorm/files/article/food/216072/', filerealname: '74DD50D6D21540D7BF6CF840CB1C9935.pdf' });
+    assert.equal(universityDownloadUrl(dorm).origin, 'https://dorm.dongguk.edu');
+    for (const value of [dorm.replace('dorm.dongguk.edu', 'dorm.dongguk.edu.attacker.test'), dorm.replace('dorm.dongguk.edu', 'dorm.dongguk.edu:443'), dorm.replace('food%2F216072', 'other%2F216072'), `${dorm}&filepath=/dorm/files/article/food/216072/`, `${dorm}&redirect=https://attacker.test`, dorm.replace('74DD50D6D21540D7BF6CF840CB1C9935.pdf', '../secret.pdf'), `${dorm}#`, `${dorm} `, 'https://dorm.dongguk.edu/cmmn/fileDown.do?filename=x.pdf']) assert.throws(() => universityDownloadUrl(value));
+    const response = await fetchUniversityAttachment(dorm, async (url, options) => {
+        assert.equal(options.headers.Referer, 'https://dorm.dongguk.edu');
+        return new Response('%PDF-1.7\nfixture');
+    });
+    assert.match(await response.text(), /^%PDF-/);
+});
+
 test('attachment fetch rejects external redirects without contacting their target', async () => {
     const requested = [];
     await assert.rejects(fetchUniversityAttachment(universityUrl, async (url, options) => {

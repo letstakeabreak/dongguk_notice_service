@@ -5,7 +5,7 @@ import vm from 'node:vm';
 import ts from 'typescript';
 import axios from 'axios';
 import * as cheerio from 'cheerio';
-import { MealScraper, MEAL_SOURCE_URL, decodeMealHtml, mealSourceUrl, parseMealHtml, seoulDate, validMealDate } from '../src/lib/MealScraper.ts';
+import { MealScraper, MEAL_SOURCE_URL, decodeMealHtml, mealSourceUrl, parseMealHtml, seoulDate, validMealDate, weeklyMealResponse } from '../src/lib/MealScraper.ts';
 
 const fixture = date => readFileSync(new URL(`./fixtures/meals/${date}.html`, import.meta.url), 'utf8');
 const fetchedAt = '2026-10-25T12:00:00.000Z';
@@ -98,13 +98,14 @@ test('fetches one fixed official source with bounded bytes, redirects and timeou
     assert.equal(get.mock.callCount(), 1);
 });
 
-function routeWith(fetchMeals) {
+function routeWith(fetchMeals, fetchWeeklyMealDocument = async () => { throw new Error('Unexpected weekly request'); }) {
     const source = readFileSync(new URL('../src/app/api/meals/route.ts', import.meta.url), 'utf8');
     const module = { exports: {} };
     const js = ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 } }).outputText;
     vm.runInNewContext(js, { module, exports: module.exports, URL, Date, console: { error() {} }, require(name) {
         if (name === 'next/server') return { NextResponse: { json: (body, options) => Response.json(body, options) } };
-        if (name === '@/lib/MealScraper') return { MealScraper: class { fetchMeals = fetchMeals; }, MEAL_SOURCE_URL, mealSourceUrl, seoulDate, validMealDate };
+        if (name === '@/lib/MealScraper') return { MealScraper: class { fetchMeals = fetchMeals; }, MEAL_SOURCE_URL, mealSourceUrl, seoulDate, validMealDate, weeklyMealResponse };
+        if (name === '@/lib/WeeklyMealSource') return { fetchWeeklyMealDocument };
         throw new Error(`Unexpected import ${name}`);
     } });
     return module.exports;
@@ -124,4 +125,64 @@ test('API rejects invalid dates without upstream requests and exposes upstream f
     assert.equal(body.sourceWeek, null);
     assert.deepEqual(body.restaurants, []);
     assert.equal(calls, 1);
+});
+
+test('meal source selection rejects unsupported or ambiguous input before upstream access', async () => {
+    let calls = 0;
+    const fail = async () => { calls++; throw new Error('Unexpected request'); };
+    const route = routeWith(fail, fail);
+    for (const query of ['source=all', 'source=', 'source=unknown', 'source=namsan&source=dflex', 'source=dflex&date=2026-10-26&date=2026-10-27', 'source=namsan&date=2026-02-30']) {
+        const response = await route.GET(new Request(`https://app.test/api/meals?${query}`));
+        assert.equal(response.status, 400);
+        assert.equal(response.headers.get('cache-control'), 'no-store');
+    }
+    assert.equal(calls, 0);
+});
+
+const weeklyDocument = {
+    title: '2026.10.26~10.30 주간 식단', publishedDate: '2026-10-23',
+    week: { start: '2026-10-26', end: '2026-10-30' },
+    sourceUrl: 'https://www.dongguk.edu/article/FOODDFLEX/detail/26766712',
+    images: [{ url: 'https://www.dongguk.edu/cmmn/fileView?path=/ckeditor//FOODDFLEX&physical=1792713433231.png&contentType=image', alt: '주간 식단표' }],
+    attachments: [],
+};
+
+test('weekly menu availability reflects the published period without inventing weekend closure', () => {
+    const current = weeklyMealResponse(weeklyDocument, 'dflex', '2026-10-26', fetchedAt);
+    assert.equal(current.isInSourceWeek, true);
+    assert.equal(current.status, 'available');
+    assert.equal(current.sourceDate, '2026-10-23');
+    assert.equal(current.restaurants[0].weeklyMenu.images[0].url, weeklyDocument.images[0].url);
+    assert.deepEqual(current.restaurants[0].meals, []);
+    for (const date of ['2026-10-25', '2026-10-31', '2027-01-01']) {
+        const response = weeklyMealResponse(weeklyDocument, 'dflex', date, fetchedAt);
+        assert.equal(response.isInSourceWeek, false);
+        assert.equal(response.status, 'unavailable');
+        assert.equal(response.restaurants[0].status, 'unavailable');
+        assert.equal(response.restaurants[0].weeklyMenu.title, weeklyDocument.title, 'the latest document remains explicitly dated reference material');
+    }
+    assert.throws(() => weeklyMealResponse({ ...weeklyDocument, week: { start: '2026-10-26', end: '2026-11-02' } }, 'dflex', '2026-10-26'), /Invalid weekly meal date/);
+});
+
+test('each weekly provider fetches only its own document and keeps source failures explicit', async () => {
+    const selected = [];
+    const route = routeWith(async () => { throw new Error('Sangrok must not be requested'); }, async (provider, date) => {
+        selected.push([provider, date]);
+        return weeklyDocument;
+    });
+    for (const provider of ['namsan', 'dflex']) {
+        const response = await route.GET(new Request(`https://app.test/api/meals?source=${provider}&date=2026-10-26`));
+        assert.equal(response.status, 200);
+        assert.match(response.headers.get('cache-control'), /s-maxage=300/);
+        const payload = await response.json();
+        assert.equal(payload.provider, provider);
+        assert.equal(payload.restaurants.length, 1);
+        assert.equal(payload.restaurants[0].id, provider);
+    }
+    assert.deepEqual(selected, [['namsan', '2026-10-26'], ['dflex', '2026-10-26']]);
+    const failing = routeWith(async () => { throw new Error('Unexpected daily source'); }, async () => { throw new Error('Upstream timeout'); });
+    const failure = await failing.GET(new Request('https://app.test/api/meals?source=namsan&date=2026-10-26'));
+    assert.equal(failure.status, 502);
+    assert.equal(failure.headers.get('cache-control'), 'no-store');
+    assert.equal((await failure.json()).success, false);
 });

@@ -54,6 +54,18 @@ test('built API routes reject unauthorized, SSRF and oversized requests before s
             assert.equal(response.status, 400);
             assert.equal(response.headers.get('cache-control'), 'no-store');
         });
+        await t.test('meal source and image routes reject unsupported or ambiguous inputs', async () => {
+            for (const path of [
+                '/api/meals?source=unknown',
+                '/api/meals?source=namsan&source=dflex',
+                '/api/meals?source=dflex&date=2026-02-30',
+                '/api/meals/image?' + new URLSearchParams({ source: 'namsan', url: 'https://127.0.0.1/cmmn/fileView' }),
+            ]) {
+                const response = await fetch(base + path);
+                assert.equal(response.status, 400);
+                assert.equal(response.headers.get('cache-control'), 'no-store');
+            }
+        });
         await t.test('notice detail category rejects unlisted or repeated values before upstream access', async () => {
             for (const query of ['category=all', 'category=', 'category=general&category=bid']) {
                 const response = await fetch(`${base}/api/scrape/216037?${query}`);

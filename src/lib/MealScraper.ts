@@ -1,6 +1,6 @@
 import axios from 'axios';
 import * as cheerio from 'cheerio';
-import type { Meal, MealRestaurant, MealStatus, MealsSuccess } from '../types/meals';
+import type { Meal, MealRestaurant, MealStatus, MealsSuccess, WeeklyMealDocument, WeeklyMealProvider } from '../types/meals';
 
 export const MEAL_SOURCE_URL = 'https://dgucoop.dongguk.edu:44649/store/store.php?w=4';
 const RESTAURANTS = [
@@ -17,6 +17,21 @@ export function seoulDate(now = new Date()): string {
 
 export function validMealDate(value: string): boolean {
     return /^\d{4}-\d{2}-\d{2}$/.test(value) && !Number.isNaN(Date.parse(`${value}T00:00:00+09:00`)) && seoulDate(new Date(`${value}T00:00:00+09:00`)) === value;
+}
+
+export function weeklyMealResponse(document: WeeklyMealDocument, provider: WeeklyMealProvider, date: string, fetchedAt = new Date().toISOString()): MealsSuccess {
+    if (!validMealDate(date) || !validMealDate(document.week.start) || !validMealDate(document.week.end) || document.week.end < document.week.start || Date.parse(document.week.end) - Date.parse(document.week.start) > 6 * 86_400_000) throw new Error('Invalid weekly meal date');
+    const isInSourceWeek = date >= document.week.start && date <= document.week.end;
+    const status = isInSourceWeek ? 'available' : 'unavailable';
+    return {
+        success: true, provider, status, campus: 'seoul', date,
+        sourceDate: document.publishedDate, sourceDateLabel: document.title,
+        sourceWeek: document.week, isInSourceWeek, sourceUrl: document.sourceUrl, fetchedAt,
+        restaurants: [{
+            id: provider, name: provider === 'namsan' ? '남산학사 식당' : 'D-flex',
+            status, sourceStatus: 'available', meals: [], weeklyMenu: document,
+        }],
+    };
 }
 
 export function mealSourceUrl(date: string): string {

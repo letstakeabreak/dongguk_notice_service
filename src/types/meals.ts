@@ -1,4 +1,15 @@
 export type MealStatus = 'available' | 'closed' | 'unavailable';
+export type MealProvider = 'sangrok' | 'namsan' | 'dflex';
+export type WeeklyMealProvider = Exclude<MealProvider, 'sangrok'>;
+
+export interface WeeklyMealDocument {
+    title: string;
+    publishedDate: string;
+    week: MealWeek;
+    sourceUrl: string;
+    images: { url: string; alt: string }[];
+    attachments: { name: string; url: string }[];
+}
 
 export interface Meal {
     period: string;
@@ -10,11 +21,12 @@ export interface Meal {
 }
 
 export interface MealRestaurant {
-    id: 'sangrok-3f' | 'sangrok-2f' | 'sangrok-1f';
+    id: 'sangrok-3f' | 'sangrok-2f' | 'sangrok-1f' | WeeklyMealProvider;
     name: string;
     status: MealStatus;
     sourceStatus: MealStatus;
     meals: Meal[];
+    weeklyMenu?: WeeklyMealDocument;
 }
 
 export interface MealWeek {
@@ -23,6 +35,7 @@ export interface MealWeek {
 }
 
 interface MealsMetadata {
+    provider?: MealProvider;
     campus: 'seoul';
     date: string;
     sourceUrl: string;

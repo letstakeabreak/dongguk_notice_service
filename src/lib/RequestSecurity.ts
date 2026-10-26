@@ -2,12 +2,18 @@ import { timingSafeEqual } from 'node:crypto';
 
 const UNIVERSITY_ORIGIN = 'https://www.dongguk.edu';
 const BID_ORIGIN = 'https://gm.dongguk.edu';
+const DORM_ORIGIN = 'https://dorm.dongguk.edu';
 export const MAX_ATTACHMENT_BYTES = 25 * 1024 * 1024;
 
 export function universityDownloadUrl(value: string): URL {
     if (value.length > 4096) throw new Error('Invalid download URL');
     const url = new URL(value);
-    const allowedOrigin = url.origin === UNIVERSITY_ORIGIN || (url.origin === BID_ORIGIN && /^\/gm\/files\/article\/bid\/\d{1,20}\/$/.test(url.searchParams.get('filepath') ?? ''));
+    const dormDownload = url.origin === DORM_ORIGIN && value.trim() === value && !value.includes('#') && value.startsWith(`${DORM_ORIGIN}/cmmn/fileDown.do?`) &&
+        [...url.searchParams.keys()].length === 3 && ['filename', 'filepath', 'filerealname'].every(key => url.searchParams.getAll(key).length === 1) &&
+        /^\/dorm\/files\/article\/food\/\d{1,20}\/$/.test(url.searchParams.get('filepath') ?? '') &&
+        /^[^\u0000-\u001f\u007f/\\]{1,256}\.pdf$/i.test(url.searchParams.get('filename') ?? '') &&
+        /^[A-Za-z0-9_-]{1,128}\.pdf$/i.test(url.searchParams.get('filerealname') ?? '');
+    const allowedOrigin = url.origin === UNIVERSITY_ORIGIN || (url.origin === BID_ORIGIN && /^\/gm\/files\/article\/bid\/\d{1,20}\/$/.test(url.searchParams.get('filepath') ?? '')) || dormDownload;
     if (!allowedOrigin || url.username || url.password ||
         url.pathname !== '/cmmn/fileDown.do' || url.hash) {
         throw new Error('Invalid download URL');
