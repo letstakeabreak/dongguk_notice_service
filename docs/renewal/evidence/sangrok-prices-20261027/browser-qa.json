@@ -1,0 +1,359 @@
+{
+  "local": {
+    "firstFloor": {
+      "overflow": false,
+      "restaurant": "상록원1층식당(솥앤누들)",
+      "rows": [
+        {
+          "name": "삼겹김치철판",
+          "price": "6,000원"
+        },
+        {
+          "name": "치즈불닭철판",
+          "price": "7,000원"
+        },
+        {
+          "name": "데리야끼치킨솥밥",
+          "price": "5,700원"
+        },
+        {
+          "name": "숯불삼겹솥밥",
+          "price": "5,700원"
+        },
+        {
+          "name": "우삼겹솥밥",
+          "price": "6,800원"
+        },
+        {
+          "name": "콘치즈솥밥",
+          "price": "5,000원"
+        },
+        {
+          "name": "명란아보카도솥밥",
+          "price": "6,000원"
+        },
+        {
+          "name": "참치마요솥밥",
+          "price": "5,500원"
+        },
+        {
+          "name": "철판돈가스",
+          "price": "7,000원"
+        },
+        {
+          "name": "낙지삼겹솥밥",
+          "price": "6,500원"
+        },
+        {
+          "name": "훈제연어솥밥",
+          "price": "7,000원"
+        },
+        {
+          "name": "꼬치어묵우동",
+          "price": "5,500원"
+        },
+        {
+          "name": "왕새우튀김우동",
+          "price": "5,800원"
+        },
+        {
+          "name": "얼큰김치어묵우동",
+          "price": "5,800원"
+        },
+        {
+          "name": "우동&돈까스set",
+          "price": "6,800원"
+        },
+        {
+          "name": "우동&알밥set",
+          "price": "6,800원"
+        },
+        {
+          "name": "돈코츠라멘",
+          "price": "6,500원"
+        }
+      ]
+    },
+    "mobileFirst": {
+      "rows": [
+        {
+          "name": "삼겹김치철판",
+          "nameWidth": 182,
+          "price": "6,000원",
+          "priceWidth": 82,
+          "right": 296
+        },
+        {
+          "name": "치즈불닭철판",
+          "nameWidth": 182,
+          "price": "7,000원",
+          "priceWidth": 82,
+          "right": 296
+        },
+        {
+          "name": "데리야끼치킨솥밥",
+          "nameWidth": 182,
+          "price": "5,700원",
+          "priceWidth": 82,
+          "right": 296
+        },
+        {
+          "name": "숯불삼겹솥밥",
+          "nameWidth": 182,
+          "price": "5,700원",
+          "priceWidth": 82,
+          "right": 296
+        },
+        {
+          "name": "우삼겹솥밥",
+          "nameWidth": 182,
+          "price": "6,800원",
+          "priceWidth": 82,
+          "right": 296
+        },
+        {
+          "name": "콘치즈솥밥",
+          "nameWidth": 182,
+          "price": "5,000원",
+          "priceWidth": 82,
+          "right": 296
+        },
+        {
+          "name": "명란아보카도솥밥",
+          "nameWidth": 182,
+          "price": "6,000원",
+          "priceWidth": 82,
+          "right": 296
+        },
+        {
+          "name": "참치마요솥밥",
+          "nameWidth": 182,
+          "price": "5,500원",
+          "priceWidth": 82,
+          "right": 296
+        },
+        {
+          "name": "철판돈가스",
+          "nameWidth": 182,
+          "price": "7,000원",
+          "priceWidth": 82,
+          "right": 296
+        },
+        {
+          "name": "낙지삼겹솥밥",
+          "nameWidth": 182,
+          "price": "6,500원",
+          "priceWidth": 82,
+          "right": 296
+        },
+        {
+          "name": "훈제연어솥밥",
+          "nameWidth": 182,
+          "price": "7,000원",
+          "priceWidth": 82,
+          "right": 296
+        },
+        {
+          "name": "꼬치어묵우동",
+          "nameWidth": 182,
+          "price": "5,500원",
+          "priceWidth": 82,
+          "right": 296
+        },
+        {
+          "name": "왕새우튀김우동",
+          "nameWidth": 182,
+          "price": "5,800원",
+          "priceWidth": 82,
+          "right": 296
+        },
+        {
+          "name": "얼큰김치어묵우동",
+          "nameWidth": 182,
+          "price": "5,800원",
+          "priceWidth": 82,
+          "right": 296
+        },
+        {
+          "name": "우동&돈까스set",
+          "nameWidth": 182,
+          "price": "6,800원",
+          "priceWidth": 82,
+          "right": 296
+        },
+        {
+          "name": "우동&알밥set",
+          "nameWidth": 182,
+          "price": "6,800원",
+          "priceWidth": 82,
+          "right": 296
+        },
+        {
+          "name": "돈코츠라멘",
+          "nameWidth": 182,
+          "price": "6,500원",
+          "priceWidth": 82,
+          "right": 296
+        }
+      ],
+      "scrollWidth": 320,
+      "theme": "light",
+      "width": 320
+    },
+    "mobileSecond": {
+      "commonPrice": "￦4,500",
+      "restaurant": "상록원2층식당",
+      "rows": [
+        {
+          "name": "통등심돈까스(돼지:국내산)",
+          "price": "6,000원",
+          "priceWidth": 82,
+          "right": 296
+        },
+        {
+          "name": "치즈오븐파스타 (한정판매)",
+          "price": "6,500원",
+          "priceWidth": 82,
+          "right": 296
+        },
+        {
+          "name": "수육국밥/순대국밥",
+          "price": "6,800원",
+          "priceWidth": 82,
+          "right": 296
+        },
+        {
+          "name": "얼큰국밥",
+          "price": "7,000원",
+          "priceWidth": 82,
+          "right": 296
+        }
+      ],
+      "scrollWidth": 320,
+      "theme": "dark"
+    }
+  },
+  "staged": {
+    "tuesday": {
+      "date": "10월 27일 화요일",
+      "rows": [
+        {
+          "name": "통등심돈까스(돼지:국내산)",
+          "price": "6,000원"
+        },
+        {
+          "name": "치즈오븐파스타 (한정판매)",
+          "price": "6,500원"
+        },
+        {
+          "name": "수육국밥/순대국밥",
+          "price": "6,800원"
+        },
+        {
+          "name": "얼큰국밥",
+          "price": "7,000원"
+        }
+      ]
+    },
+    "monday": {
+      "date": "10월 26일 월요일",
+      "rows": [
+        {
+          "name": "더블까스(새우까스&돈까스)&감자튀김(돼지:국내산)",
+          "price": "6,500원"
+        },
+        {
+          "name": "치즈오븐파스타 (한정판매)",
+          "price": "6,500원"
+        },
+        {
+          "name": "수육국밥/순대국밥",
+          "price": "6,800원"
+        },
+        {
+          "name": "얼큰국밥",
+          "price": "7,000원"
+        }
+      ]
+    }
+  },
+  "production": {
+    "restaurant": "상록원1층식당(솥앤누들)",
+    "rows": [
+      {
+        "name": "삼겹김치철판",
+        "price": "6,000원"
+      },
+      {
+        "name": "치즈불닭철판",
+        "price": "7,000원"
+      },
+      {
+        "name": "데리야끼치킨솥밥",
+        "price": "5,700원"
+      },
+      {
+        "name": "숯불삼겹솥밥",
+        "price": "5,700원"
+      },
+      {
+        "name": "우삼겹솥밥",
+        "price": "6,800원"
+      },
+      {
+        "name": "콘치즈솥밥",
+        "price": "5,000원"
+      },
+      {
+        "name": "명란아보카도솥밥",
+        "price": "6,000원"
+      },
+      {
+        "name": "참치마요솥밥",
+        "price": "5,500원"
+      },
+      {
+        "name": "철판돈가스",
+        "price": "7,000원"
+      },
+      {
+        "name": "낙지삼겹솥밥",
+        "price": "6,500원"
+      },
+      {
+        "name": "훈제연어솥밥",
+        "price": "7,000원"
+      },
+      {
+        "name": "꼬치어묵우동",
+        "price": "5,500원"
+      },
+      {
+        "name": "왕새우튀김우동",
+        "price": "5,800원"
+      },
+      {
+        "name": "얼큰김치어묵우동",
+        "price": "5,800원"
+      },
+      {
+        "name": "우동&돈까스set",
+        "price": "6,800원"
+      },
+      {
+        "name": "우동&알밥set",
+        "price": "6,800원"
+      },
+      {
+        "name": "돈코츠라멘",
+        "price": "6,500원"
+      }
+    ],
+    "overflow": false,
+    "desktop": {
+      "priceColumnWidth": 82,
+      "scrollWidth": 1280,
+      "width": 1280
+    }
+  }
+}

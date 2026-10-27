@@ -1,0 +1,23 @@
+
+> dongguk-notice-scraper@0.1.0 test:routes
+> node --test test/routes.integration.mjs
+
+▶ built API routes reject unauthorized, SSRF and oversized requests before side effects
+  ✔ cron rejects absent and incorrect credentials (3.489166ms)
+  ✔ attachment proxy rejects hostname, userinfo and path bypasses (4.3395ms)
+  ✔ subscription API rejects private endpoints and large request bodies (6.921334ms)
+  ✔ notice detail API rejects non-numeric identifiers (3.17975ms)
+  ✔ meal source and image routes reject unsupported or ambiguous inputs (14.367166ms)
+  ✔ meal refresh rejects missing authorization and malformed queries before collection (5.815917ms)
+  ✔ notice detail category rejects unlisted or repeated values before upstream access (3.745ms)
+  ✔ unconfigured push reports unavailable instead of accepting subscriptions (3.07425ms)
+  ✔ authenticated cron reports missing push configuration without contacting upstream (1.2085ms)
+✔ built API routes reject unauthorized, SSRF and oversized requests before side effects (261.52325ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 302.332875

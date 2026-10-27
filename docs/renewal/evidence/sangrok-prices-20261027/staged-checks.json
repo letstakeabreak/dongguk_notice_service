@@ -1,0 +1,107 @@
+{
+  "checkedAt": "2026-10-27T04:26:29.789Z",
+  "mode": "staged",
+  "result": "passed",
+  "sourceUrl": "https://dgucoop.dongguk.edu:44649/store/store.php?w=4&l=1&sday=1793026800&sdate=2",
+  "date": "2026-10-27",
+  "rows": [
+    {
+      "restaurant": "sangrok-2f",
+      "sharedPrices": [
+        "￦4,500"
+      ],
+      "items": [
+        {
+          "name": "통등심돈까스(돼지:국내산)",
+          "price": "6,000원"
+        },
+        {
+          "name": "치즈오븐파스타 (한정판매)",
+          "price": "6,500원"
+        },
+        {
+          "name": "수육국밥/순대국밥",
+          "price": "6,800원"
+        },
+        {
+          "name": "얼큰국밥",
+          "price": "7,000원"
+        }
+      ]
+    },
+    {
+      "restaurant": "sangrok-1f",
+      "sharedPrices": [],
+      "items": [
+        {
+          "name": "삼겹김치철판",
+          "price": "6,000원"
+        },
+        {
+          "name": "치즈불닭철판",
+          "price": "7,000원"
+        },
+        {
+          "name": "데리야끼치킨솥밥",
+          "price": "5,700원"
+        },
+        {
+          "name": "숯불삼겹솥밥",
+          "price": "5,700원"
+        },
+        {
+          "name": "우삼겹솥밥",
+          "price": "6,800원"
+        },
+        {
+          "name": "콘치즈솥밥",
+          "price": "5,000원"
+        },
+        {
+          "name": "명란아보카도솥밥",
+          "price": "6,000원"
+        },
+        {
+          "name": "참치마요솥밥",
+          "price": "5,500원"
+        },
+        {
+          "name": "철판돈가스",
+          "price": "7,000원"
+        },
+        {
+          "name": "낙지삼겹솥밥",
+          "price": "6,500원"
+        },
+        {
+          "name": "훈제연어솥밥",
+          "price": "7,000원"
+        },
+        {
+          "name": "꼬치어묵우동",
+          "price": "5,500원"
+        },
+        {
+          "name": "왕새우튀김우동",
+          "price": "5,800원"
+        },
+        {
+          "name": "얼큰김치어묵우동",
+          "price": "5,800원"
+        },
+        {
+          "name": "우동&돈까스set",
+          "price": "6,800원"
+        },
+        {
+          "name": "우동&알밥set",
+          "price": "6,800원"
+        },
+        {
+          "name": "돈코츠라멘",
+          "price": "6,500원"
+        }
+      ]
+    }
+  ]
+}
