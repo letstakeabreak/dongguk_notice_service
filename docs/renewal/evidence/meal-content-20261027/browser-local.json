@@ -1,0 +1,62 @@
+{
+  "checkedAt": "2026-10-27T04:47:02.895Z",
+  "headings": [
+    "솥밥",
+    "누들"
+  ],
+  "locale": "vi",
+  "mode": "local-final-build",
+  "overflow": false,
+  "priceColumnWidths": [
+    82,
+    82,
+    82,
+    82,
+    82,
+    82,
+    82,
+    82,
+    82,
+    82,
+    82,
+    82,
+    82,
+    82,
+    82,
+    82,
+    82
+  ],
+  "timeRows": [
+    {
+      "text": "Giờ phục vụ10:30~18:30",
+      "valueX": 108.015625,
+      "within": true
+    },
+    {
+      "text": "Giờ nghỉ15:00~16:00",
+      "valueX": 108.015625,
+      "within": true
+    },
+    {
+      "text": "Giờ phục vụ11:00~18:30",
+      "valueX": 108.015625,
+      "within": true
+    },
+    {
+      "text": "Giờ phục vụ12:00~18:30",
+      "valueX": 108.015625,
+      "within": true
+    },
+    {
+      "text": "Giờ phục vụ11:00~18:00",
+      "valueX": 108.015625,
+      "within": true
+    },
+    {
+      "text": "Giờ nghỉ14:30~15:30",
+      "valueX": 108.015625,
+      "within": true
+    }
+  ],
+  "width": 320
+}
