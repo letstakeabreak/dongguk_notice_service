@@ -4,6 +4,7 @@ import type { Locale, Messages } from "@/lib/i18n";
 import { NoticeIcon } from "@/components/notice/NoticeIcon";
 import { CustomSelect } from "@/components/notice/CustomSelect";
 import { mealDateLabel, sourceWeekDates } from "./dates";
+import { parseMealContent, parseMealEmphasis } from "@/lib/MealContent";
 
 const SOURCE_URLS: Record<MealProvider, string> = {
   sangrok: "https://dgucoop.dongguk.edu:44649/store/store.php?w=4",
@@ -14,18 +15,28 @@ const providerFor = (id: MealRestaurant["id"]): MealProvider => id === "namsan" 
 const menuImageUrl = (provider: WeeklyMealProvider, url: string) => "/api/meals/image?" + new URLSearchParams({ source: provider, url });
 const weekLabel = (menu: WeeklyMealDocument) => menu.week.start.replaceAll("-", ".") + " – " + menu.week.end.replaceAll("-", ".");
 
-function MealSection({ meal, t, showHours = false }: { meal: Meal; t: Messages; showHours?: boolean }) {
+function MealInline({ text }: { text: string }) {
+  return <>{parseMealEmphasis(text).map((part, index) => part.emphasis === "strong"
+    ? <strong key={index}>{part.text}</strong>
+    : part.emphasis === "em" ? <em key={index}>{part.text}</em> : <span key={index}>{part.text}</span>)}</>;
+}
+
+function MealSection({ meal, t, locale }: { meal: Meal; t: Messages; locale: Locale }) {
+  const timeLabels = { service: t.mealOperatingHours, break: t.mealBreakTime, "last-order": t.mealLastOrder, sale: t.mealSalesNotice };
   return (
     <section className="meal-section">
       <div className="meal-label-price" lang="ko">
         <h3>{[meal.period, meal.corner].filter(Boolean).join(" · ")}</h3>
         {meal.price && <span className="meal-price">{meal.price}</span>}
       </div>
-      {showHours && meal.hours.length > 0 && <p className="meal-meta" lang="ko">{meal.hours.join(" · ")}</p>}
-      {meal.status === "available" ? <ul className="meal-items" lang="ko">{meal.items.map((item, index) => {
-        const price = meal.itemPrices?.[index];
-        return <li className={price ? "meal-item-priced" : undefined} key={index + "-" + item}>
-          {price ? <><span>{item}</span><span className="meal-item-price">{price}</span></> : item}
+      {meal.status === "available" ? <ul className="meal-items" lang="ko">{parseMealContent(meal).map((line, index) => {
+        if (line.kind === "heading") return <li className="meal-content-heading" key={"heading-" + index}><h4><MealInline text={line.text} /></h4></li>;
+        if (line.kind === "time") return <li className="meal-time-row" key={"time-" + index}>
+          <span className="meal-time-label" lang={locale}>{timeLabels[line.timeType]}</span>
+          <span className="meal-time-value">{line.timeType === "sale" ? <strong><MealInline text={line.text} /></strong> : <MealInline text={line.text} />}</span>
+        </li>;
+        return <li className={line.price ? "meal-item-priced" : undefined} key={index + "-" + line.text}>
+          {line.price ? <><span><MealInline text={line.text} /></span><span className="meal-item-price">{line.price}</span></> : <MealInline text={line.text} />}
         </li>;
       })}</ul> : <p className="meal-meta">{meal.status === "closed" ? t.mealsClosed : t.mealsUnavailable}</p>}
     </section>
@@ -163,7 +174,7 @@ export function MealsView({ active, locale, t, refreshVersion, onRefresh, onLoad
             {!data?.isInSourceWeek && <p className="meal-state meal-reference-notice" role="status">{t.mealDateOutsideRange}<br />{t.mealLatestReference}</p>}
             {hasDailyMenu && restaurant && data ? <>
               {weeklyMenu.text?.method === "google-vision" && <p className="meal-meta">{t.mealRecognizedTextNote}</p>}
-              <div className="meal-sections" key={restaurant.id + "-" + data.date}>{restaurant.meals.map((meal, index) => <MealSection key={meal.period + "-" + meal.corner + "-" + index} meal={meal} t={t} showHours />)}</div>
+              <div className="meal-sections" key={restaurant.id + "-" + data.date}>{restaurant.meals.map((meal, index) => <MealSection key={meal.period + "-" + meal.corner + "-" + index} meal={meal} t={t} locale={locale} />)}</div>
               <details className="meal-original" key={provider + ":" + weeklyMenu.sourceUrl + ":" + refreshVersion}>
                 <summary className="text-action"><span>{t.mealOriginalWeeklyMenu}</span><NoticeIcon name="chevron" /></summary>
                 <div className="meal-original-content">
@@ -176,7 +187,7 @@ export function MealsView({ active, locale, t, refreshVersion, onRefresh, onLoad
               <WeeklyMenu key={provider + ":" + weeklyMenu.sourceUrl + ":" + refreshVersion} active={active} menu={weeklyMenu} provider={provider} restaurantName={restaurantName} t={t} />
             </>}
           </> : !data?.isInSourceWeek ? <p className="meal-state">{t.weekUnconfirmed}</p> : restaurant?.status !== "available" ? <p className="meal-state">{restaurant?.status === "closed" ? t.mealsClosed : t.mealsUnavailable}</p> : (
-            <div className="meal-sections" key={restaurant.id + "-" + data.date}>{restaurant.meals.map((meal, index) => <MealSection key={meal.period + "-" + meal.corner + "-" + index} meal={meal} t={t} />)}</div>
+            <div className="meal-sections" key={restaurant.id + "-" + data.date}>{restaurant.meals.map((meal, index) => <MealSection key={meal.period + "-" + meal.corner + "-" + index} meal={meal} t={t} locale={locale} />)}</div>
           )}
           <a className="text-action meal-source" href={sourceUrl} target="_blank" rel="noopener noreferrer"><NoticeIcon name="external" /><span>{t.mealSource}</span></a>
           <p className="meal-meta">{t.mealDisclaimer}</p>
