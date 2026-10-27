@@ -22,7 +22,12 @@ function MealSection({ meal, t, showHours = false }: { meal: Meal; t: Messages; 
         {meal.price && <span className="meal-price">{meal.price}</span>}
       </div>
       {showHours && meal.hours.length > 0 && <p className="meal-meta" lang="ko">{meal.hours.join(" · ")}</p>}
-      {meal.status === "available" ? <ul className="meal-items" lang="ko">{meal.items.map((item, index) => <li key={index + "-" + item}>{item}</li>)}</ul> : <p className="meal-meta">{meal.status === "closed" ? t.mealsClosed : t.mealsUnavailable}</p>}
+      {meal.status === "available" ? <ul className="meal-items" lang="ko">{meal.items.map((item, index) => {
+        const price = meal.itemPrices?.[index];
+        return <li className={price ? "meal-item-priced" : undefined} key={index + "-" + item}>
+          {price ? <><span>{item}</span><span className="meal-item-price">{price}</span></> : item}
+        </li>;
+      })}</ul> : <p className="meal-meta">{meal.status === "closed" ? t.mealsClosed : t.mealsUnavailable}</p>}
     </section>
   );
 }

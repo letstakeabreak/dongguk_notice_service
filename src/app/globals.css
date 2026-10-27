@@ -204,8 +204,10 @@ button:disabled { cursor: default; }
 .meal-sections { border-bottom: 1px solid var(--card-border); }
 .meal-label-price { display: flex; align-items: flex-start; gap: var(--space-8); font-size: 14px; font-weight: 500; line-height: 22px; }
 .meal-label-price h3 { flex: 1; min-width: 0; margin: 0; font-size: inherit; font-weight: inherit; line-height: inherit; word-break: keep-all; overflow-wrap: anywhere; }
-.meal-price { flex: 0 0 82px; color: var(--secondary); }
+.meal-price { flex: 0 0 82px; color: var(--secondary); text-align: right; font-variant-numeric: tabular-nums; }
 .meal-items { list-style: none; padding: 0; font-size: 16px; font-weight: 400; line-height: 28px; word-break: keep-all; overflow-wrap: anywhere; }
+.meal-item-priced { display: grid; grid-template-columns: minmax(0, 1fr) 82px; column-gap: var(--space-8); align-items: start; }
+.meal-item-price { color: var(--secondary); text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .meal-state { padding: var(--space-24) 0; border-block: 1px solid var(--card-border); font-size: 14px; line-height: 24px; color: var(--secondary); overflow-wrap: anywhere; }
 .meal-source { align-self: flex-start; }
 .meal-mobile-only { display: none; }

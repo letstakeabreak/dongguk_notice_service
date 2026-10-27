@@ -23,6 +23,8 @@ export interface Meal {
     corner: string;
     status: MealStatus;
     items: string[];
+    /** Optional prices aligned with items; notes and side dishes have null entries. */
+    itemPrices?: (string | null)[];
     price: string | null;
     hours: string[];
 }

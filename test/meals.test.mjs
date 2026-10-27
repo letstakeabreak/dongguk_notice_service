@@ -37,7 +37,7 @@ test('Sunday fixture preserves explicit closure and excludes the Ilsan restauran
     assert.ok(response.restaurants.every(restaurant => restaurant.name.startsWith('상록원')));
 });
 
-test('Monday fixture preserves original dishes, standalone and inline prices, origin notes and limited-sale time', () => {
+test('Monday fixture separates item prices while preserving shared prices, origin notes and limited-sale time', () => {
     const response = parseMealHtml(fixture('2026-10-26'), '2026-10-26', fetchedAt);
     const third = response.restaurants.find(restaurant => restaurant.id === 'sangrok-3f');
     const lunch = third.meals.find(meal => meal.period === '중식' && meal.corner === '집밥');
@@ -50,9 +50,60 @@ test('Monday fixture preserves original dishes, standalone and inline prices, or
     const second = response.restaurants.find(restaurant => restaurant.id === 'sangrok-2f');
     const western = second.meals.find(meal => meal.period === '중식' && meal.corner === '양식코너');
     assert.equal(western.price, null);
-    assert.ok(western.items.some(item => item.includes('6500원')));
+    assert.deepEqual(western.items, ['11:30~14:00', '더블까스(새우까스&돈까스)&감자튀김(돼지:국내산)', '치즈오븐파스타 (한정판매)']);
+    assert.deepEqual(western.itemPrices, [null, '6,500원', '6,500원']);
     assert.ok(western.hours.includes('11:30~14:00'));
-    assert.ok(response.restaurants.find(restaurant => restaurant.id === 'sangrok-1f').meals.some(meal => meal.items.includes('꼬치어묵우동 5,500원')));
+    const soup = second.meals.find(meal => meal.period === '중식' && meal.corner === '뚝배기코너');
+    assert.deepEqual(soup.items, ['11:00~14:00', '-더진국-', '수육국밥/순대국밥', '얼큰국밥', '(돈사골:국내산/돈육:외국산)']);
+    assert.deepEqual(soup.itemPrices, [null, null, '6,800원', '7,000원', null]);
+    const noodles = response.restaurants.find(restaurant => restaurant.id === 'sangrok-1f').meals.find(meal => meal.items.includes('****누들****'));
+    assert.equal(noodles.itemPrices[noodles.items.indexOf('꼬치어묵우동')], '5,500원');
+    const shared = second.meals.find(meal => meal.period === '중식' && meal.corner === '일품코너');
+    assert.equal(shared.price, '￦4,500');
+    assert.equal(shared.itemPrices, undefined);
+});
+
+test('first-floor prices stay aligned with all seventeen menu names without changing hours or origin notes', () => {
+    const first = parseMealHtml(fixture('2026-10-26'), '2026-10-26').restaurants.find(restaurant => restaurant.id === 'sangrok-1f');
+    assert.equal(first.meals.flatMap(meal => meal.itemPrices.filter(Boolean)).length, 17);
+    for (const meal of first.meals) {
+        assert.equal(meal.itemPrices.length, meal.items.length);
+        assert.equal(meal.price, null, 'one corner does not invent one shared price for differently priced items');
+        assert.equal(meal.items.some(item => /\d[\d,]*원/.test(item)), false);
+        for (const [index, item] of meal.items.entries()) {
+            if (/\d{1,2}:\d{2}|국내산|외국산|^\*\*\*\*/.test(item)) assert.equal(meal.itemPrices[index], null);
+        }
+    }
+    const rice = first.meals[0];
+    assert.deepEqual(rice.hours, ['10:30~18:30', '(15:00~16:00 휴게시간)', '11:00~18:30', '12:00~18:30']);
+    assert.equal(rice.itemPrices[rice.items.indexOf('콘치즈솥밥')], '5,000원');
+    assert.equal(rice.itemPrices[rice.items.indexOf('훈제연어솥밥')], '7,000원');
+    assert.ok(rice.items.at(-1).includes('명란-명태알:러시아산'));
+});
+
+test('ambiguous options, multiple prices and malformed or implausible currency tokens remain verbatim', () => {
+    const unchanged = [
+        '돈까스 6,000원 / 우동 5,500원', '추가 옵션 500원', '쿠폰 할인 500원',
+        '돈까스 1,00원', '돈까스 1,000,500원', '돈까스 0원', '돈까스 5,000원부터',
+        '돈까스 -5,000원', '돈까스 5.500원', '돈까스 6 500원',
+        '(쌀:국내산) 6,000원',
+    ];
+    for (const item of unchanged) {
+        const html = fixture('2026-10-26').replace('삼겹김치철판 6,000원', item);
+        const rice = parseMealHtml(html, '2026-10-26').restaurants.find(restaurant => restaurant.id === 'sangrok-1f').meals[0];
+        assert.ok(rice.items.includes(item), item);
+        assert.equal(rice.itemPrices[rice.items.indexOf(item)], null, item);
+    }
+});
+
+test('menu quantities and next-line amounts use the same item-price grammar in any restaurant column', () => {
+    const html = fixture('2026-10-26').replace('삼겹김치철판 6,000원', '왕새우 2마리 6,500원').replace('치즈불닭철판 7,000원', '왕새우 2마리<br>7,000원');
+    const rice = parseMealHtml(html, '2026-10-26').restaurants.find(restaurant => restaurant.id === 'sangrok-1f').meals[0];
+    assert.equal(rice.items[3], '왕새우 2마리');
+    assert.equal(rice.itemPrices[3], '6,500원');
+    assert.equal(rice.items[4], '왕새우 2마리');
+    assert.equal(rice.itemPrices[4], '7,000원');
+    assert.equal(rice.items.includes('7,000원'), false);
 });
 
 test('Saturday fixture does not infer every restaurant is closed from the weekend', () => {

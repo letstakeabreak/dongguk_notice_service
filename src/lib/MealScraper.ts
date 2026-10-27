@@ -1,5 +1,6 @@
 import axios from 'axios';
 import * as cheerio from 'cheerio';
+import { parseMealItemPrices } from './MealPrices.ts';
 import type { Meal, MealRestaurant, MealStatus, MealsSuccess, WeeklyMealDocument, WeeklyMealProvider } from '../types/meals';
 
 export const MEAL_SOURCE_URL = 'https://dgucoop.dongguk.edu:44649/store/store.php?w=4';
@@ -92,10 +93,11 @@ export function parseMealHtml(html: string, date: string, fetchedAt = new Date()
                 if (price) content.find('span').filter((_, element) => clean($(element).text()) === price).remove();
                 content.find('br').replaceWith('\n');
                 content.find('tr').append('\n');
-                const items = content.text().split('\n').map(clean).filter(Boolean);
+                const sourceItems = content.text().split('\n').map(clean).filter(Boolean);
+                const { items, itemPrices } = parseMealItemPrices(sourceItems);
                 if (!items.length && index >= corners.length) return;
                 const status: MealStatus = items.length ? items.every(item => item === '휴무') ? 'closed' : 'available' : 'unavailable';
-                meals.push({ period, corner: corners[index] || corners[0] || '', status, items, price, hours: items.filter(item => /\d{1,2}:\d{2}\s*[~～-]\s*\d{1,2}:\d{2}|\d{1,2}시부터/.test(item)) });
+                meals.push({ period, corner: corners[index] || corners[0] || '', status, items, ...(itemPrices ? { itemPrices } : {}), price, hours: items.filter(item => /\d{1,2}:\d{2}\s*[~～-]\s*\d{1,2}:\d{2}|\d{1,2}시부터/.test(item)) });
             });
         });
         const sourceStatus: MealStatus = meals.some(meal => meal.status === 'available') ? 'available' : meals.length && meals.every(meal => meal.status === 'closed') ? 'closed' : 'unavailable';
